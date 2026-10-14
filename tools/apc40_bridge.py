@@ -45,6 +45,7 @@ import json
 import threading
 import argparse
 from collections import deque
+import socket
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # Etat (liste des pages + leurs bindings note/canal), reecrit a chaque ajout/retrait/rebind depuis
@@ -265,18 +266,33 @@ def apc_watcher(needle, poll_interval=4):
 
 # ===================== Serveur web =====================
 HTML = """<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>APC40 Bridge</title>
 <style>
 body{font-family:-apple-system,sans-serif;background:#111;color:#eee;margin:0;padding:16px}
 h1{font-size:18px}
+h2{font-size:16px;margin:0 0 10px}
 .row{display:flex;gap:16px;flex-wrap:wrap}
-.box{background:#1c1c1c;border-radius:8px;padding:12px;flex:1;min-width:280px}
-table{width:100%;border-collapse:collapse;font-size:12px}
-td,th{padding:3px 6px;text-align:left;border-bottom:1px solid #333}
-.active{background:#264;font-weight:bold}
-input{width:60px;background:#222;color:#eee;border:1px solid #444;border-radius:4px;padding:2px 4px}
-button{background:#2a6;color:#fff;border:none;border-radius:4px;padding:4px 10px;cursor:pointer;margin:2px}
-button.danger{background:#a33}
+.box{background:#1c1c1c;border-radius:10px;padding:14px;flex:1;min-width:300px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.04em}
+td,th{padding:7px 8px;text-align:left;border-bottom:1px solid #2c2c2c}
+td.num{color:#888;width:24px}
+td.dev{color:#888;width:56px}
+tbody tr.active{background:#1f3d2a}
+tbody tr.active td.name::after{content:"active";margin-left:8px;font-size:11px;color:#7f7;border:1px solid #3a6;border-radius:8px;padding:1px 6px}
+input{background:#222;color:#eee;border:1px solid #444;border-radius:6px;padding:6px 8px;font-size:14px;box-sizing:border-box}
+input:focus{outline:none;border-color:#2a6;box-shadow:0 0 0 2px #2a64}
+input.small{width:64px}
+input.name{width:100%;min-width:120px}
+button{color:#fff;border:none;border-radius:6px;padding:7px 14px;cursor:pointer;font-size:13px;white-space:nowrap}
+button.add{background:#2a6}
+button.add:hover{background:#3b7}
+button.danger{background:transparent;color:#f88;border:1px solid #733}
+button.danger:hover{background:#a33;color:#fff}
+tfoot tr.newrow td{border-bottom:none;padding-top:12px}
+tfoot tr.newrow{background:#181f1a}
+tfoot td.hint{font-size:12px;color:#888;padding-top:2px}
 .log{max-height:400px;overflow:auto;font-family:monospace;font-size:11px}
 .log div.in{color:#7c7}
 .log div.out{color:#79f}
@@ -288,10 +304,21 @@ button.danger{background:#a33}
 <div class="row">
 <div class="box">
 <h2>Pages</h2>
-<table id="pages"><thead><tr><th>#</th><th>Page</th><th>Device</th><th>Note</th><th>Canal</th><th></th></tr></thead><tbody></tbody></table>
-<div style="margin-top:8px">
-<input id="newname" placeholder="Nom page"> <button onclick="addPage()">+ Ajouter</button>
-</div>
+<table id="pages">
+<thead><tr><th>#</th><th>Page</th><th>Device</th><th>Note</th><th>Canal</th><th></th></tr></thead>
+<tbody></tbody>
+<tfoot>
+<tr class="newrow">
+<td class="num" id="newnum"></td>
+<td><input id="newname" class="name" placeholder="Nom de la nouvelle page" autocomplete="off"></td>
+<td class="dev" id="newdev"></td>
+<td><input id="newnote" class="small" type="number" min="0" max="127" value="52"></td>
+<td><input id="newchan" class="small" type="number" min="1" max="16"></td>
+<td><button class="add" onclick="addPage()">+ Ajouter</button></td>
+</tr>
+<tr><td></td><td colspan="5" class="hint" id="adderr">Nom, note et canal du bouton qui affiche cette page, puis Entree ou + Ajouter.</td></tr>
+</tfoot>
+</table>
 </div>
 <div class="box">
 <h2>Journal MIDI (derniers messages)</h2>
@@ -299,22 +326,36 @@ button.danger{background:#a33}
 </div>
 </div>
 <script>
+const $ = id => document.getElementById(id);
+const HINT = $('adderr').textContent;
+let lastSig = '';
+function esc(s){ const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 async function refresh(){
   const r = await fetch('/state'); const s = await r.json();
-  const st = document.getElementById('apcstatus');
+  const st = $('apcstatus');
   if(s.apc_connected){ st.textContent = 'APC40 connecte (' + s.apc_port_name + ')'; st.className='ok'; }
   else { st.textContent = 'APC40 non detecte - branche-le et attends quelques secondes'; st.className='ko'; }
-  const tb = document.querySelector('#pages tbody'); tb.innerHTML='';
-  s.pages.forEach((p,i)=>{
-    const tr = document.createElement('tr');
-    if(i===s.current_page) tr.className='active';
-    tr.innerHTML = `<td>${i+1}</td><td>${p.name}</td><td>${p.device}</td>
-      <td><input value="${p.note}" onchange="rebind(${i},this.value,null)"></td>
-      <td><input value="${p.channel}" onchange="rebind(${i},null,this.value)"></td>
-      <td><button class="danger" onclick="removePage(${i})">Retirer</button></td>`;
-    tb.appendChild(tr);
-  });
-  const log = document.getElementById('log'); log.innerHTML='';
+  // Ne reconstruit le tableau que s'il a change, et jamais pendant qu'on tape dans une case
+  // (sinon la saisie est effacee toutes les 500 ms).
+  const tb = document.querySelector('#pages tbody');
+  const sig = JSON.stringify([s.pages, s.current_page]);
+  const f = document.activeElement, typing = f && f.tagName === 'INPUT' && tb.contains(f);
+  if(sig !== lastSig && !typing){
+    lastSig = sig; tb.innerHTML = '';
+    s.pages.forEach((p,i)=>{
+      const tr = document.createElement('tr');
+      if(i===s.current_page) tr.className='active';
+      tr.innerHTML = `<td class="num">${i+1}</td><td class="name">${esc(p.name)}</td><td class="dev">${p.device}</td>
+        <td><input class="small" type="number" min="0" max="127" value="${p.note}" onchange="rebind(${i},this.value,null)"></td>
+        <td><input class="small" type="number" min="1" max="16" value="${p.channel}" onchange="rebind(${i},null,this.value)"></td>
+        <td><button class="danger" onclick="removePage(${i})">Retirer</button></td>`;
+      tb.appendChild(tr);
+    });
+  }
+  $('newnum').textContent = s.pages.length + 1;
+  $('newdev').textContent = s.next_device;
+  if(!$('newchan').dataset.touched) $('newchan').value = Math.min(16, s.pages.length + 1);
+  const log = $('log'); log.innerHTML='';
   s.events.forEach(e=>{
     const d = document.createElement('div');
     d.className = e.dir.startsWith('apc40') ? 'in' : 'out';
@@ -322,23 +363,34 @@ async function refresh(){
     log.appendChild(d);
   });
 }
+function showErr(msg){ const e = $('adderr'); e.textContent = msg || HINT; e.style.color = msg ? '#f77' : ''; }
 async function addPage(){
-  const name = document.getElementById('newname').value.trim();
-  if(!name) return;
-  await fetch('/pages/add', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name})});
-  document.getElementById('newname').value=''; refresh();
+  const name = $('newname').value.trim();
+  const note = parseInt($('newnote').value), channel = parseInt($('newchan').value);
+  if(!name){ showErr('Donne un nom a la page.'); $('newname').focus(); return; }
+  if(!(note >= 0 && note <= 127)){ showErr('Note entre 0 et 127.'); $('newnote').focus(); return; }
+  if(!(channel >= 1 && channel <= 16)){ showErr('Canal entre 1 et 16.'); $('newchan').focus(); return; }
+  try {
+    const r = await fetch('/pages/add', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name, note, channel})});
+    const j = await r.json();
+    if(!r.ok || !j.ok) throw new Error(j.error || ('HTTP ' + r.status));
+  } catch(e) { showErr('Ajout impossible : ' + e.message); return; }
+  showErr(''); $('newname').value = ''; $('newnote').value = 52; delete $('newchan').dataset.touched;
+  $('newname').focus(); refresh();
 }
 async function removePage(i){
   await fetch('/pages/remove', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({index:i})});
-  refresh();
+  lastSig = ''; refresh();
 }
 async function rebind(i, note, channel){
   const body = {index:i};
   if(note!==null) body.note = parseInt(note);
   if(channel!==null) body.channel = parseInt(channel);
   await fetch('/pages/bind', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
-  refresh();
+  lastSig = ''; refresh();
 }
+$('newchan').addEventListener('input', () => { $('newchan').dataset.touched = '1'; });
+document.querySelector('tfoot').addEventListener('keydown', e => { if(e.key === 'Enter') addPage(); });
 setInterval(refresh, 500); refresh();
 </script>
 </body></html>"""
@@ -361,6 +413,7 @@ class Handler(BaseHTTPRequestHandler):
             body = HTML.encode('utf-8')
             self.send_response(200)
             self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Cache-Control', 'no-store')
             self.send_header('Content-Length', str(len(body)))
             self.end_headers()
             self.wfile.write(body)
@@ -373,6 +426,7 @@ class Handler(BaseHTTPRequestHandler):
                     "events": list(ST.events),
                     "apc_connected": ST.apc_connected,
                     "apc_port_name": ST.apc_port_name,
+                    "next_device": ST.next_device,
                 })
         else:
             self._json({"error": "not found"}, 404)
@@ -384,7 +438,21 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             data = {}
         if self.path == '/pages/add':
-            idx = add_page(data.get("name", "PAGE"))
+            name = str(data.get("name", "")).strip()
+            try:
+                note = int(data.get("note", DEFAULT_SWITCH_NOTE))
+                channel = int(data["channel"]) if data.get("channel") is not None else None
+            except (TypeError, ValueError):
+                self._json({"ok": False, "error": "note/canal invalides"}, 400)
+                return
+            if not name or not 0 <= note <= 127 or (channel is not None and not 1 <= channel <= 16):
+                self._json({"ok": False, "error": "nom vide, note hors 0-127 ou canal hors 1-16"}, 400)
+                return
+            try:
+                idx = add_page(name, note=note, channel=channel)
+            except Exception as e:
+                self._json({"ok": False, "error": str(e)}, 500)
+                return
             self._json({"ok": True, "index": idx})
         elif self.path == '/pages/remove':
             ok = remove_page(int(data.get("index", -1)))
@@ -400,6 +468,15 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"ok": ok}, 200 if ok else 400)
         else:
             self._json({"error": "not found"}, 404)
+
+
+class DualStackServer(ThreadingHTTPServer):
+    # Ecoute en IPv6 ET IPv4 : "localhost" peut se resoudre en ::1 (Safari...), pas seulement 127.0.0.1.
+    address_family = socket.AF_INET6
+
+    def server_bind(self):
+        self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
+        super().server_bind()
 
 
 def main():
@@ -421,7 +498,7 @@ def main():
 
     # Le serveur web demarre toujours, meme si l'APC40 n'est pas (encore) branche : c'est le seul
     # moyen de superviser/diagnostiquer l'etat de connexion depuis l'interface.
-    server = ThreadingHTTPServer(('0.0.0.0', args.http_port), Handler)
+    server = DualStackServer(('::', args.http_port), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     print("Interface web : http://localhost:%d" % args.http_port)
 
