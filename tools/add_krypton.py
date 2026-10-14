@@ -196,6 +196,32 @@ def button_block(page, num, line, col, fname, title, rgb=None, img=None, speed=F
     return L
 
 
+# Boutons existants deplaces pour que la ligne Krypton soit sous les autres machines (COULEUR L4)
+# et que les deux blocs de 4 colonnes de Sweetlight aient 5 rangees pleines (une ligne vide dans un
+# bloc fait disparaitre les lignes en dessous a l'affichage).
+MOVE_EXISTING = {("COULEUR", n + ".gpj"): 5 for n in ("COMPACT_ARC_EN_CIEL", "LYRE_ARC_EN_CIEL", "MINIBEAM_ARC_EN_CIEL")}
+
+
+def fixtures_of(model):
+    txt = open(os.path.join(BASE, "fixtures.ini"), encoding="utf-8-sig").read()
+    fx = []
+    for _, b in ini_blocks(txt):
+        kv = dict(re.findall(r"(?m)^(\w+) = (.*)$", b))
+        if kv.get("model") == model: fx.append((int(kv.get("address", 0)), int(kv["id"]), kv["name"]))
+    return [(fid, nm) for _, fid, nm in sorted(fx)]
+
+
+def write_scene_model(fname, model, fixtures, chans_xml):
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', '', '<Scene>', '  <Fixtures>']
+    out += ['    <Fixture id="%d" name="%s" model="%s"/>' % (fid, nm, model) for fid, nm in fixtures]
+    out += ['  </Fixtures>', '  <Steps>', '    <Step length="500">']
+    for fid, _ in fixtures:
+        out += ['      <Fixture id="%d">' % fid] + chans_xml + ['      </Fixture>']
+    out += ['    </Step>', '  </Steps>', '</Scene>']
+    open(os.path.join(SCENES, fname), "w", encoding="utf-8").write("\n".join(out) + "\n")
+    return fname
+
+
 def update_live(adds):
     """adds = {page: [(line, col, fname, title, rgb, img, speed)]}. Retire les boutons KR_* existants
     de chaque page, verifie que les cases sont libres, ajoute, renumerote."""
@@ -212,6 +238,13 @@ def update_live(adds):
         head = re.match(r"(?ms)^\[page%s\]\n(.*?)(?=^\[page%s_button|\Z)" % (pn, pn), seg).group(1)
         btns = re.findall(r"(?ms)^\[page%s_button\d+\]\n(.*?)(?=^\[page%s_button|\Z)" % (pn, pn), seg)
         keep = [b for b in btns if not re.search(r"(?m)^name = KR_", b)]
+        # Reorganisation (page COULEUR) : les boutons existants listes dans MOVE_EXISTING changent
+        # de ligne (une seule fois : s'ils sont deja a la nouvelle place, rien ne change). Leur MIDI
+        # n'est pas lie a la position (appris sur un fader de l'APC40), il reste tel quel.
+        for k, b in enumerate(keep):
+            nm = re.search(r"(?m)^name = (.*)$", b).group(1)
+            if (page, nm) in MOVE_EXISTING:
+                keep[k] = re.sub(r"(?m)^line = \d+", "line = %d" % MOVE_EXISTING[(page, nm)], b, count=1)
         busy = {(int(re.search(r"(?m)^line = (\d+)", b).group(1)), int(re.search(r"(?m)^column = (\d+)", b).group(1)))
                 for b in keep}
         new = []
@@ -223,6 +256,25 @@ def update_live(adds):
         seg2 = "[page%s]\n%s" % (pn, head) + "".join("[page%s_button%d]\n%s" % (pn, k, b) for k, b in enumerate(allb, 1))
         text = text[:start] + seg2 + text[end:]
     open(LIVE, "wb").write((b"\xef\xbb\xbf" if bom else b"") + text.encode("utf-8"))
+
+
+def check_gaps():
+    """Sweetlight affiche une page en 2 blocs de 4 colonnes ; dans un bloc, une ligne vide entre deux
+    lignes occupees fait disparaitre les lignes du dessous. Signale ces trous (toutes les pages)."""
+    t = open(LIVE, encoding="utf-8-sig").read()
+    sec = re.findall(r"(?ms)^\[([^\]\n]+)\]\n(.*?)(?=^\[|\Z)", t)
+    names = {n: re.search(r"(?m)^name = (.*)$", b).group(1) for n, b in sec if re.fullmatch(r"page\d+", n)}
+    lines = {}
+    for n, b in sec:
+        m = re.fullmatch(r"(page\d+)_button\d+", n)
+        if m:
+            ln = int(re.search(r"(?m)^line = (\d+)", b).group(1)); col = int(re.search(r"(?m)^column = (\d+)", b).group(1))
+            lines.setdefault((names[m.group(1)], 0 if col <= 4 else 1), set()).add(ln)
+    for (page, blk), ls in sorted(lines.items()):
+        holes = [l for l in range(1, max(ls)) if l not in ls]
+        if holes:
+            print("  attention : page %s, colonnes %s : ligne(s) %s vide(s) -> les lignes en dessous ne "
+                  "s'afficheront pas dans Sweetlight" % (page, "1-4" if blk == 0 else "5-8", holes))
 
 
 def main():
@@ -250,14 +302,26 @@ def main():
     on = [("shutter", SHUTTER_OPEN), ("dimmer", 255), ("dimmer_fine", 0)]
     adds = {p: [] for p in PAGE_DEVICE}
 
-    # COULEUR : ligne 5 = les 8 couleurs (memes colonnes que les autres machines) ; ligne 4 col 4 =
-    # roue en rotation (a cote des arc-en-ciel). Les 5 autres filtres (CTC, bleus, magenta, vert
-    # fonce) sont sur la page COULEUR+ avec ceux des autres machines (tools/add_couleur_plus.py).
+    # COULEUR : L1-L3 Compact/Lyres/Minibeams (existants), L4 = Krypton (8 couleurs, memes
+    # colonnes), L5 = arc-en-ciel existants (deplaces, cf MOVE_EXISTING) + Krypton auto + NOIR par
+    # famille. Les 5 autres filtres du Krypton sont sur COULEUR+ (tools/add_couleur_plus.py).
     for c, (nm, v) in enumerate(COLORS, start=1):
         f = write_scene("KR_COULEUR_%s.scex" % nm, ids, on + [("color", v), ("color_fine", 0)])
-        adds["COULEUR"].append((5, c, f, "KR_COULEUR_%s" % nm, COLOR_RGB[nm], None, False))
+        adds["COULEUR"].append((4, c, f, "KR_COULEUR_%s" % nm, COLOR_RGB[nm], None, False))
     f = write_scene("KR_COULEUR_AUTO.scex", ids, on + [("color", COLOR_AUTO)])
-    adds["COULEUR"].append((4, 4, f, "KR_COULEUR_AUTO", None, None, False))
+    adds["COULEUR"].append((5, 4, f, "KR_COULEUR_AUTO", None, None, False))
+    # NOIR par famille (fichiers KR_NOIR_* : geres par ce script comme tout ce qui commence par KR_)
+    x = lambda i, n: '        <Channel index="%d" name="%s" value="0"/>' % (i, n)
+    for c, (model, title, chans) in enumerate([
+            ("JB systems Accu-Compact", "COMPACT_NOIR", [x(0, "dimmer")]),
+            ("Lyre Ali express", "LYRE_NOIR", [x(6, "dimmer")]),
+            ("minibeamstpotled", "MINIBEAM_NOIR", [x(5, "dimmer")])], start=5):
+        fx = fixtures_of(model)
+        if fx:
+            f = write_scene_model("KR_NOIR_%s.scex" % title.split("_")[0], model, fx, chans)
+            adds["COULEUR"].append((5, c, f, title, 0, None, False))
+    f = write_scene("KR_NOIR.scex", ids, [("shutter", 0), ("dimmer", 0)])
+    adds["COULEUR"].append((5, 8, f, "KR_NOIR", 0, None, False))
 
     # GOBO : ligne 2 = ouvert + 7 gobos (vraies images) ; ligne 3 = rotations
     for c, (nm, v, im) in enumerate(GOBOS, start=1):
@@ -289,15 +353,18 @@ def main():
         f = write_scene("KR_%s.scex" % nm, ids, chans)
         adds["FX"].append((5, c, f, "KR_%s" % nm, None, icon(ic) if ic else None, False))
 
-    # MOUVEMENT : lignes 4-5 = les 14 courbes + position centre
+    # MOUVEMENT : 14 courbes + centre dans les cases libres, en remplissant d'abord la ligne 3 du
+    # bloc gauche (vide chez toi : sinon les lignes 4-5 de ce bloc ne s'affichent pas)
+    cells = [(3, 1), (3, 2), (3, 3), (3, 4), (3, 6)] + [(4, c) for c in range(1, 9)] + [(5, 1), (5, 5)]   # centre en (5,5) : les 2 blocs ont 5 rangees
     for k, (curve, nm) in enumerate(MOVES):
         f = write_gpj(curve, "KR_" + nm, gen)
-        adds["MOUVEMENT"].append((4 + k // 8, 1 + k % 8, f, "KR_" + nm, None, move_img(curve), True))
+        adds["MOUVEMENT"].append(cells[k] + (f, "KR_" + nm, None, move_img(curve), True))
     f = write_scene("KR_CENTRE.scex", ids, [("pan", 128), ("upan", 0), ("tilt", 128), ("utilt", 0),
                                             ("pantilt_speed", 0)])
-    adds["MOUVEMENT"].append((5, 7, f, "KR_CENTRE", None, None, False))
+    adds["MOUVEMENT"].append(cells[len(MOVES)] + (f, "KR_CENTRE", None, None, False))
 
     update_live(adds)
+    check_gaps()
     n = sum(len(v) for v in adds.values())
     missing = [p for v in adds.values() for (_, _, _, _, _, im, _) in v if im and not os.path.exists(im)]
     print("add_krypton : %d Krypton (adresses %s), %d boutons ajoutes dans %s" %
