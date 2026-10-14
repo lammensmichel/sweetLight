@@ -65,6 +65,44 @@ GRID_NOTE_MIN, GRID_NOTE_MAX = 0, 39   # notes des boutons de grille (5 lignes x
 DEFAULT_SWITCH_NOTE = 52               # doit matcher buttonstabN_midi_note par defaut dans generate_page.py
 DEFAULT_DATA_ON, DEFAULT_DATA_OFF = 1, 0  # LED du bouton de page (= buttonstabN_midiout_data/_off)
 LEARN_TIMEOUT = 15                     # s : "Apprendre" abandonne sans appui sur l'APC40
+# Palette des pads RGB de l'APC40 mkII : velocity (= Data On/Off) -> (#RRGGBB, nom). Valeurs du
+# protocole Akai ("Velocity to RGB Color Chart", identique sur toute la gamme APC mk2), verifiees le
+# 2026-10-14. Ne s'applique qu'aux pads de la grille (notes 0-39) et Scene Launch (82-86) ; les
+# boutons Clip Stop (52) n'ont qu'une LED : 0 eteint, 1 allume, 2 clignote.
+APC_PALETTE = [
+    ("000000", "éteint"), ("1E1E1E", "gris très sombre"), ("7F7F7F", "gris"), ("FFFFFF", "blanc"),
+    ("FF4C4C", "rouge clair"), ("FF0000", "rouge"), ("590000", "rouge sombre"), ("190000", "rouge très sombre"),
+    ("FFBD6C", "orange clair"), ("FF5400", "orange"), ("591D00", "orange sombre"), ("271B00", "brun très sombre"),
+    ("FFFF4C", "jaune clair"), ("FFFF00", "jaune"), ("595900", "jaune sombre"), ("191900", "jaune très sombre"),
+    ("88FF4C", "vert clair"), ("54FF00", "vert"), ("1D5900", "vert sombre"), ("142B00", "vert très sombre"),
+    ("4CFF4C", "vert clair"), ("00FF00", "vert"), ("005900", "vert sombre"), ("001900", "vert très sombre"),
+    ("4CFF5E", "vert clair"), ("00FF19", "vert"), ("00590D", "vert sombre"), ("001902", "vert très sombre"),
+    ("4CFF88", "vert clair"), ("00FF55", "vert"), ("00591D", "vert sombre"), ("001F12", "turquoise très sombre"),
+    ("4CFFB7", "turquoise clair"), ("00FF99", "turquoise"), ("005935", "turquoise sombre"), ("001912", "turquoise très sombre"),
+    ("4CC3FF", "bleu clair"), ("00A9FF", "bleu"), ("004152", "turquoise sombre"), ("001019", "bleu très sombre"),
+    ("4C88FF", "bleu clair"), ("0055FF", "bleu"), ("001D59", "bleu sombre"), ("000819", "bleu très sombre"),
+    ("4C4CFF", "bleu clair"), ("0000FF", "bleu"), ("000059", "bleu sombre"), ("000019", "bleu très sombre"),
+    ("874CFF", "violet clair"), ("5400FF", "violet"), ("190064", "violet sombre"), ("0F0030", "violet très sombre"),
+    ("FF4CFF", "rose clair"), ("FF00FF", "rose"), ("590059", "rose sombre"), ("190019", "rose très sombre"),
+    ("FF4C87", "rose clair"), ("FF0054", "rose"), ("59001D", "rose sombre"), ("220013", "rose très sombre"),
+    ("FF1500", "rouge"), ("993500", "orange brûlé"), ("795100", "ocre"), ("436400", "vert olive"),
+    ("033900", "vert très sombre"), ("005735", "turquoise sombre"), ("00547F", "bleu sombre"), ("0000FF", "bleu"),
+    ("00454F", "turquoise sombre"), ("2500CC", "violet"), ("7F7F7F", "gris"), ("202020", "gris très sombre"),
+    ("FF0000", "rouge"), ("BDFF2D", "jaune-vert"), ("AFED06", "jaune-vert"), ("64FF09", "vert"),
+    ("108B00", "vert"), ("00FF87", "turquoise"), ("00A9FF", "bleu"), ("002AFF", "bleu"),
+    ("3F00FF", "violet"), ("7A00FF", "violet"), ("B21A7D", "rose framboise"), ("402100", "brun"),
+    ("FF4A00", "orange"), ("88E106", "vert"), ("72FF15", "vert"), ("00FF00", "vert"),
+    ("3BFF26", "vert"), ("59FF71", "vert clair"), ("38FFCC", "turquoise clair"), ("5B8AFF", "bleu clair"),
+    ("3151C6", "bleu"), ("877FE9", "bleu clair"), ("D31DFF", "violet"), ("FF005D", "rose"),
+    ("FF7F00", "orange"), ("B9B000", "jaune olive"), ("90FF00", "vert"), ("835D07", "ocre"),
+    ("392B00", "jaune très sombre"), ("144C10", "vert sombre"), ("0D5038", "turquoise sombre"), ("15152A", "bleu très sombre"),
+    ("16205A", "bleu sombre"), ("693C1C", "brun"), ("A8000A", "rouge"), ("DE513D", "rouge"),
+    ("D86A1C", "orange"), ("FFE126", "jaune"), ("9EE12F", "vert"), ("67B50F", "vert"),
+    ("1E1E30", "gris bleuté sombre"), ("DCFF6B", "vert clair"), ("80FFBD", "vert clair"), ("9A99FF", "lavande"),
+    ("8E66FF", "violet clair"), ("404040", "gris sombre"), ("757575", "gris"), ("E0FFFF", "blanc bleuté"),
+    ("A00000", "rouge"), ("350000", "rouge très sombre"), ("1AD000", "vert"), ("074200", "vert sombre"),
+    ("B9B000", "jaune olive"), ("3F3100", "jaune très sombre"), ("B35F00", "orange"), ("4B1502", "brun rouge"),
+]
 
 lock = threading.Lock()
 
@@ -339,6 +377,17 @@ td.acts{white-space:nowrap;text-align:right}
 td.acts button{margin-left:6px}
 input.flash{animation:flash 1.2s}
 @keyframes flash{0%{background:#fb3;color:#111}100%{background:#222}}
+button.sw{background:#222;border:1px solid #444;color:#eee;padding:5px 9px;display:inline-flex;align-items:center;gap:6px;min-width:64px}
+button.sw:hover{border-color:#888}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid #555;flex:none}
+select{background:#222;color:#eee;border:1px solid #444;border-radius:6px;padding:6px;font-size:13px}
+#palette{position:fixed;display:none;z-index:10;background:#1a1a1a;border:1px solid #555;border-radius:10px;padding:10px;box-shadow:0 8px 30px #000a}
+#palette .ph{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#aaa;margin-bottom:8px;gap:12px}
+#palette .grid{display:grid;grid-template-columns:repeat(16,22px);gap:3px}
+#palette .grid div{width:22px;height:22px;border-radius:4px;cursor:pointer;border:1px solid #333;box-sizing:border-box}
+#palette .grid div:hover{outline:2px solid #fff}
+#palette .grid div.cur{outline:2px solid #fb3}
+#palette .info{font-size:12px;color:#ddd;margin-top:8px;min-height:16px}
 tfoot tr.newrow td{border-bottom:none;padding-top:12px}
 tfoot tr.newrow{background:#181f1a}
 tfoot td.hint{font-size:12px;color:#888;padding-top:2px}
@@ -363,8 +412,8 @@ tfoot td.hint{font-size:12px;color:#888;padding-top:2px}
 <td class="dev" id="newdev"></td>
 <td><input id="newchan" class="small" type="number" min="1" max="16"></td>
 <td><input id="newnote" class="small" type="number" min="0" max="127" value="52"></td>
-<td><input id="newon" class="small" type="number" min="0" max="127" value="1"></td>
-<td><input id="newoff" class="small" type="number" min="0" max="127" value="0"></td>
+<td><input id="newon" type="hidden" value="1"><span id="newon-ui"></span></td>
+<td><input id="newoff" type="hidden" value="0"><span id="newoff-ui"></span></td>
 <td class="acts"><button class="learn" id="learn-new" onclick="learn('new')">Apprendre</button><button class="add" onclick="addPage()">+ Ajouter</button></td>
 </tr>
 <tr><td></td><td colspan="7" class="hint" id="adderr">Nom de la page, puis Apprendre (appuie sur le bouton de l'APC40 qui affichera la page) et + Ajouter.</td></tr>
@@ -376,7 +425,56 @@ tfoot td.hint{font-size:12px;color:#888;padding-top:2px}
 <div class="log" id="log"></div>
 </div>
 </div>
+<div id="palette"><div class="ph"><span id="paltitle"></span><button class="learn" onclick="closePal()">Fermer</button></div>
+<div class="grid" id="palgrid"></div><div class="info" id="palinfo">Survole une couleur, clique pour la choisir.</div></div>
 <script>
+// Palette Akai des pads RGB : index = velocity = Data On/Off.
+const PAL = __PALETTE__;
+const isRGB = n => (n >= 0 && n <= 39) || (n >= 82 && n <= 86);
+// Boutons a LED simple : Clip Stop (52) a aussi le clignotement, les autres seulement on/off.
+const singleOpts = n => n === 52 ? [[0,'Éteint'],[1,'Allumé'],[2,'Clignote']] : [[0,'Éteint'],[1,'Allumé']];
+// Cellule Data On / Data Off : nuancier si pad RGB, sinon liste deroulante. `attrs` dit ou ecrire
+// le choix : data-row/data-key (page existante) ou data-input (ligne d'ajout).
+function ledCell(note, v, attrs){
+  if(isRGB(note)){
+    const [hex, name] = PAL[v] || ['000000', '?'];
+    return `<button class="sw" ${attrs} title="${v} · ${name}" onclick="openPal(this)"><span class="dot" style="background:#${hex}"></span>${v}</button>`;
+  }
+  const opts = singleOpts(note);
+  if(!opts.some(o => o[0] === v)) opts.push([v, String(v)]);
+  return `<select ${attrs} onchange="pickLed(this, parseInt(this.value))">` +
+    opts.map(([val, lab]) => `<option value="${val}"${val === v ? ' selected' : ''}>${lab}</option>`).join('') + '</select>';
+}
+let palBtn = null;
+function openPal(btn){
+  palBtn = btn;
+  const cur = parseInt(btn.textContent), key = btn.dataset.key || (btn.dataset.input === 'newon' ? 'data_on' : 'data_off');
+  $('paltitle').textContent = (key === 'data_on' ? 'Data On' : 'Data Off') + ' — couleur du pad';
+  $('palgrid').innerHTML = PAL.map(([hex, name], i) =>
+    `<div style="background:#${hex}" class="${i === cur ? 'cur' : ''}" title="${i} · ${name} · #${hex}"
+      onmouseenter="$('palinfo').textContent='${i} · ${name} · #${hex}'" onclick="pickLed(palBtn, ${i})"></div>`).join('');
+  const p = $('palette'), r = btn.getBoundingClientRect();
+  p.style.display = 'block';
+  p.style.left = Math.max(8, Math.min(r.left, innerWidth - p.offsetWidth - 8)) + 'px';
+  p.style.top = (r.bottom + 6 + p.offsetHeight > innerHeight ? Math.max(8, r.top - p.offsetHeight - 6) : r.bottom + 6) + 'px';
+}
+function closePal(){ $('palette').style.display = 'none'; palBtn = null; }
+document.addEventListener('mousedown', e => {
+  if(palBtn && !$('palette').contains(e.target) && e.target.closest('button.sw') !== palBtn) closePal();
+});
+function pickLed(el, v){
+  if(el.dataset.input){ $(el.dataset.input).value = v; $(el.dataset.input).dataset.touched = '1'; renderNewLeds(); }
+  else rebind(parseInt(el.dataset.row), el.dataset.key, v);
+  if(el === palBtn) closePal();
+}
+function renderNewLeds(){
+  const note = parseInt($('newnote').value);
+  // Valeurs par defaut adaptees au type de bouton tant que l'utilisateur n'a rien choisi.
+  if(!$('newon').dataset.touched) $('newon').value = isRGB(note) ? 21 : 1;
+  if(!$('newoff').dataset.touched) $('newoff').value = 0;
+  $('newon-ui').innerHTML = ledCell(note, parseInt($('newon').value), 'data-input="newon"');
+  $('newoff-ui').innerHTML = ledCell(note, parseInt($('newoff').value), 'data-input="newoff"');
+}
 const $ = id => document.getElementById(id);
 const HINT = $('adderr').textContent;
 let lastSig = '', lastLearnId = null, learnWanted = null, apcConnected = false;
@@ -391,7 +489,7 @@ async function refresh(){
   // (sinon la saisie est effacee toutes les 500 ms).
   const tb = document.querySelector('#pages tbody');
   const sig = JSON.stringify([s.pages, s.current_page, s.learn && s.learn.target]);
-  const f = document.activeElement, typing = f && f.tagName === 'INPUT' && tb.contains(f);
+  const f = document.activeElement, typing = f && (f.tagName === 'INPUT' || f.tagName === 'SELECT') && tb.contains(f);
   if(sig !== lastSig && !typing){
     lastSig = sig; tb.innerHTML = '';
     s.pages.forEach((p,i)=>{
@@ -399,13 +497,15 @@ async function refresh(){
       const learning = s.learn && s.learn.target === i;
       tr.className = (i===s.current_page ? 'active' : '') + (learning ? ' learning' : '');
       const f = (k, lo, hi) => `<td><input class="small" type="number" min="${lo}" max="${hi}" value="${p[k]}" onchange="rebind(${i},'${k}',this.value)"></td>`;
+      const led = k => `<td>${ledCell(p.note, p[k], `data-row="${i}" data-key="${k}"`)}</td>`;
       tr.innerHTML = `<td class="num">${i+1}</td><td class="name">${esc(p.name)}</td><td class="dev">${p.device}</td>
-        ${f('channel',1,16)}${f('note',0,127)}${f('data_on',0,127)}${f('data_off',0,127)}
+        ${f('channel',1,16)}${f('note',0,127)}${led('data_on')}${led('data_off')}
         <td class="acts"><button class="learn${learning ? ' on' : ''}" onclick="learn(${i})">${learning ? 'Appuie sur l’APC40…' : 'Apprendre'}</button><button class="danger" onclick="removePage(${i})">Retirer</button></td>`;
       tb.appendChild(tr);
     });
   }
   $('newnum').textContent = s.pages.length + 1;
+  if(!$('newon-ui').contains(document.activeElement) && !$('newoff-ui').contains(document.activeElement) && !palBtn) renderNewLeds();
   $('newdev').textContent = s.next_device;
   if(!$('newchan').dataset.touched) $('newchan').value = Math.min(16, s.pages.length + 1);
   // Apprendre : bouton de la ligne d'ajout + resultat (remplit les cases de la ligne d'ajout)
@@ -449,7 +549,8 @@ async function addPage(){
     const j = await r.json();
     if(!r.ok || !j.ok) throw new Error(j.error || ('HTTP ' + r.status));
   } catch(e) { showErr('Ajout impossible : ' + e.message); return; }
-  showErr(''); $('newname').value = ''; $('newnote').value = 52; $('newon').value = 1; $('newoff').value = 0; delete $('newchan').dataset.touched;
+  showErr(''); $('newname').value = ''; $('newnote').value = 52;
+  ['newchan','newon','newoff'].forEach(id => delete $(id).dataset.touched); renderNewLeds();
   $('newname').focus(); refresh();
 }
 async function removePage(i){
@@ -491,7 +592,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == '/':
-            body = HTML.encode('utf-8')
+            body = HTML.replace('__PALETTE__', json.dumps(APC_PALETTE, ensure_ascii=False)).encode('utf-8')
             self.send_response(200)
             self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Cache-Control', 'no-store')
