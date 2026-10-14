@@ -8,3 +8,4 @@ apc40_bridge/logs/
 apc40_bridge/.venv/
 usb-tools/build/
 usb-tools/logs/
+usb-tools/lancer-sweetlight.sh

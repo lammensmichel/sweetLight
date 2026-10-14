@@ -1,0 +1,112 @@
+# Vieux Mac (lumières) — mode d'emploi
+
+MacBook Pro 2012 (`MacBookPro10,1`), **macOS 10.15 Catalina**, utilisateur `light-mimi`,
+adresse `192.168.129.27`. Il pilote les lumières avec Sweetlight ; le Mac récent sert au son.
+
+Ce qui tourne dessus :
+
+| Quoi | Rôle | Démarre tout seul |
+|---|---|---|
+| Sweetlight 9.4.7 (Intel) + correctif Catalina | le logiciel lumière | oui, une fois le D512S connecté |
+| VirtualHere 5.4.5 | utilise le boîtier **D512S** branché sur le Raspberry Pi (`192.168.129.47`) | oui |
+| Pont APC40 (`apc40_bridge/`) | APC40 mkII ↔ pages Sweetlight, interface http://localhost:8090 | oui |
+
+---
+
+## 1. Mettre à jour après des changements (git pull)
+
+Dans **Terminal**, sur le vieux Mac :
+
+```bash
+cd ~/workspace/sweetLight
+git stash push --include-untracked -m "avant pull $(date +%F)"   # met de côté les fichiers modifiés sur ce Mac
+git pull
+```
+
+- `git stash` est nécessaire : des fichiers ont été copiés sur ce Mac à la main, et Sweetlight
+  avait modifié la vieille copie `Generaliste/` du dépôt ; sans ça, `git pull` refuse.
+  Rien n'est perdu : `git stash list` / `git stash show -p` pour revoir ce qui a été mis de côté.
+- Le dépôt est **privé** : `git pull` demande de se connecter à GitHub (compte `lammensmichel`).
+
+### Ensuite, selon ce qui a changé
+
+| Si le pull a modifié… | À lancer sur le vieux Mac |
+|---|---|
+| `apc40_bridge/` (pont APC40) | `apc40_bridge/start.command --no-open` |
+| `usb-tools/demarrage-auto-vieux-mac.command` | `usb-tools/demarrage-auto-vieux-mac.command` |
+| `assets/` (images des boutons) | rien : déjà utilisées directement depuis le dépôt |
+| tes shows / pages / Krypton | rien ici : voir § 2 (se fait depuis le Mac récent) |
+
+En cas de doute, lancer les deux premières lignes ne fait aucun mal.
+
+> Les fichiers de `usb-tools/build/` (Sweetlight Intel, bibliothèque corrigée, VirtualHere) ne sont
+> **pas** dans git : ils sont fabriqués sur le Mac récent (`usb-tools/preparer-cle-usb.command`) et
+> copiés par clé USB ou `scp`. Inutile d'y toucher tant que Sweetlight fonctionne.
+
+---
+
+## 2. Mettre à jour les shows (pages, boutons, scènes, images)
+
+Les shows se modifient sur le **Mac récent**, puis se recopient vers le vieux Mac. Sur le **Mac récent** :
+
+```bash
+~/workspace/sweetLight/usb-tools/synchro-shows-vieux-mac.command --quitter
+```
+
+Le script sauvegarde l'ancien contenu (`~/TheLightingController-sauvegarde-<date>.tgz` sur le vieux Mac),
+copie les shows, corrige les chemins des images, puis relance Sweetlight sur le vieux Mac.
+
+**Ne pas modifier les shows directement sur le vieux Mac** : la prochaine synchro les remplace.
+
+---
+
+## 3. À faire une seule fois
+
+### Ouverture de session automatique (sinon rien ne démarre seul après un redémarrage)
+Préférences Système → **Utilisateurs et groupes** → cadenas → **Options** →
+**Ouverture de session automatique : light-mimi**.
+Vérification : `defaults read /Library/Preferences/com.apple.loginwindow autoLoginUser`
+doit afficher `light-mimi`.
+
+### Les 6 MAC 250 Krypton
+Sur l'afficheur de chaque machine : mode **16-bit Extended** (17 canaux) et adresse DMX :
+
+| Krypton | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Adresse | 281 | 298 | 315 | 332 | 349 | 366 |
+
+Ce sont des lampes à décharge : d'abord **KR_LAMPE_ON** (page FX, ligne 5), attendre quelques
+secondes, puis couleurs / gobos / mouvements.
+
+### Réserver les adresses dans la box
+Bail DHCP fixe pour le Pi (`192.168.129.47`) et le vieux Mac (`192.168.129.27`) : si elles changent,
+VirtualHere et l'accès SSH ne les trouvent plus.
+
+---
+
+## 4. Le boîtier D512S : VirtualHere ou Art-Net
+
+Le D512S (sur le Pi) ne sert qu'à une solution à la fois. Depuis un Mac :
+
+```bash
+ssh sweetlight-pi sudo d512s-mode.sh status        # mode actuel
+ssh sweetlight-pi sudo d512s-mode.sh virtualhere   # solution 1 (actuelle) : le vieux Mac l'utilise en USB
+ssh sweetlight-pi sudo d512s-mode.sh artnet        # solution 2 : Sweetlight envoie de l'Art-Net au Pi
+```
+
+L'Enttec Open DMX branché sur le Pi reçoit toujours l'Art-Net (univers 1 dans Sweetlight).
+Moniteur du Pi : http://192.168.129.47:9090/
+
+---
+
+## 5. Dépannage
+
+| Problème | Où regarder / quoi faire |
+|---|---|
+| Sweetlight ne voit pas le D512S | VirtualHere : le D512S doit être « In-use by you ». Sinon clic droit → Use. Puis relancer Sweetlight. |
+| « usb library not available » dans Sweetlight | correctif Catalina absent : relancer `bash usb-tools/commun/installer-sweetlight-catalina.sh usb-tools/logs/sweetlight-catalina.log` (Sweetlight fermé) |
+| L'APC40 ne fait rien | http://localhost:8090 (APC40 détecté ?) et `apc40_bridge/logs/bridge.log` |
+| Rien ne démarre après un redémarrage | ouverture de session automatique (§ 3), puis `usb-tools/demarrage-auto-vieux-mac.command` |
+| Images de boutons manquantes | relancer la synchro depuis le Mac récent (§ 2) : elle liste les images introuvables |
+
+Journaux : `usb-tools/logs/` (installations, synchro, démarrage auto) et `apc40_bridge/logs/bridge.log`.
