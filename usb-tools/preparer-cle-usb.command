@@ -5,6 +5,7 @@
 # Prepare dans usb-tools/build/ (hors git) :
 #   - SweetLight_Mac.dmg          version Intel officielle de Sweetlight V9
 #   - efk_usb.dylib + iokit_compat.dylib   correctif Catalina (voir commun/iokit_compat.c)
+#   - mac-recent.pub              cle SSH publique du Mac recent (acces au vieux Mac)
 #   - VirtualHere.dmg             client VirtualHere 5.4.5 (mars 2023, Intel, macOS 10.10+), copie
 #                                 archivee par web.archive.org, verifiee : signee + notarisee par
 #                                 VirtualHere Pty. Ltd. (N8C8ZTN347) et empreinte SHA-256 fixe
@@ -64,6 +65,11 @@ MNT="$(hdiutil attach -nobrowse -readonly -noautoopen "$BUILD/VirtualHere.dmg" |
 spctl -a -t exec "$MNT/VirtualHere.app" 2>/dev/null || { hdiutil detach "$MNT" -quiet; die "VirtualHere.app : signature refusee"; }
 hdiutil detach "$MNT" -quiet
 echo "VirtualHere.dmg verifie (signe et notarise par VirtualHere Pty. Ltd.)"
+
+step "Cle SSH du Mac recent (pour autoriser-ssh-vieux-mac.command)"
+[ -f "$HOME/.ssh/id_ed25519.pub" ] || ssh-keygen -t ed25519 -N "" -f "$HOME/.ssh/id_ed25519" -C "$(whoami)@$(hostname -s)"
+cp "$HOME/.ssh/id_ed25519.pub" "$BUILD/mac-recent.pub"
+echo "cle publique copiee dans build/mac-recent.pub"
 
 step "Termine"
 ls -lh "$BUILD"

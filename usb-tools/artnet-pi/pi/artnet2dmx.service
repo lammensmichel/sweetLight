@@ -1,0 +1,27 @@
+[Unit]
+Description=Art-Net -> Enttec Open DMX USB (noeud DMX512)
+Documentation=file:/usr/local/share/artnet2dmx/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# -u 0  : port-address Art-Net ecoute (mets ici l'univers configure dans Sweetlight)
+# -f 40 : trames DMX par seconde
+# -n    : nom affiche dans l'autodetection Sweetlight
+ExecStart=/usr/local/bin/artnet2dmx -d /dev/dmx0 -u 0 -f 40 -n PiDMX
+Restart=always
+RestartSec=2
+
+# acces au port serie sans root
+User=pi
+Group=dialout
+# autorise la priorite temps-reel douce (SCHED_FIFO) demandee par le programme
+AmbientCapabilities=CAP_SYS_NICE
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
