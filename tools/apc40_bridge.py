@@ -63,6 +63,8 @@ except ImportError:
 DEFAULT_PAGES = ["DJ LIVE", "COULEUR", "GOBO", "MANUEL", "STROBE", "FX", "MOUVEMENT"]
 GRID_NOTE_MIN, GRID_NOTE_MAX = 0, 39   # notes des boutons de grille (5 lignes x 8 colonnes)
 DEFAULT_SWITCH_NOTE = 52               # doit matcher buttonstabN_midi_note par defaut dans generate_page.py
+DEFAULT_DATA_ON, DEFAULT_DATA_OFF = 1, 0  # LED du bouton de page (= buttonstabN_midiout_data/_off)
+LEARN_TIMEOUT = 15                     # s : "Apprendre" abandonne sans appui sur l'APC40
 
 lock = threading.Lock()
 
@@ -79,6 +81,10 @@ class State:
         self.next_device = 0   # 0-indexe cote Sweetlight (page1=device0, page2=device1...)
         self.apc_connected = False   # APC40 physique detecte et ouvert (cf apc_watcher)
         self.apc_port_name = None
+        # "Apprendre" : le prochain appui sur l'APC40 remplit canal/data de cette ligne
+        # (index de page, ou "new" = ligne d'ajout) ; learn_result = dernier appui appris.
+        self.learn = None              # {"target": idx|"new", "since": time.time()}
+        self.learn_result = None       # {"target":..., "note":..., "channel":..., "id": n}
 
     def log(self, direction, dev_name, msg):
         note = msg[1] if len(msg) > 1 else None
@@ -122,7 +128,8 @@ def make_led_cb(page):
 
 def save_config():
     try:
-        data = {"pages": [{"name": p["name"], "note": p["note"], "channel": p["channel"]} for p in ST.pages]}
+        data = {"pages": [{"name": p["name"], "note": p["note"], "channel": p["channel"],
+                           "data_on": p["data_on"], "data_off": p["data_off"]} for p in ST.pages]}
         with open(CONFIG_PATH, 'w', encoding='utf-8') as fh:
             json.dump(data, fh, indent=2)
     except Exception as e:
@@ -140,7 +147,8 @@ def load_config():
     return None
 
 
-def add_page(name, note=DEFAULT_SWITCH_NOTE, channel=None, _save=True):
+def add_page(name, note=DEFAULT_SWITCH_NOTE, channel=None, data_on=DEFAULT_DATA_ON,
+             data_off=DEFAULT_DATA_OFF, _save=True):
     with lock:
         idx = len(ST.pages)
         device = ST.next_device        # 0-indexe (device MIDI reel cote Sweetlight)
@@ -154,9 +162,10 @@ def add_page(name, note=DEFAULT_SWITCH_NOTE, channel=None, _save=True):
         from_sw.open_virtual_port("SweetLight-P%d-%s-Out" % (page_num, name))
         from_sw.ignore_types(sysex=False, timing=False, active_sense=False)
         page = {"name": name, "device": device, "note": note, "channel": channel,
-                "to_sw": to_sw, "from_sw": from_sw, "led_cache": {}}
+                "data_on": data_on, "data_off": data_off, "to_sw": to_sw, "from_sw": from_sw, "led_cache": {}}
         from_sw.set_callback(make_led_cb(page))
         ST.pages.append(page)
+        send_switch_leds()
     if _save: save_config()
     return idx
 
@@ -175,8 +184,21 @@ def remove_page(idx):
             ST.current_page -= 1
         if ST.current_page >= len(ST.pages):
             ST.current_page = max(0, len(ST.pages) - 1)
+        if ST.real_out is not None:
+            ST.real_out.send_message([0x90 | (p["channel"] - 1), p["note"], p["data_off"]])
+        send_switch_leds()
     save_config()
     return True
+
+
+def send_switch_leds():
+    """Allume (data_on) le bouton de la page active sur l'APC40, eteint (data_off) les autres.
+    Appeler avec `lock` tenu."""
+    if ST.real_out is None:
+        return
+    for i, p in enumerate(ST.pages):
+        val = p["data_on"] if i == ST.current_page else p["data_off"]
+        ST.real_out.send_message([0x90 | ((p["channel"] - 1) & 0x0F), p["note"] & 0x7F, val & 0x7F])
 
 
 def on_physical(event, _data=None):
@@ -187,6 +209,22 @@ def on_physical(event, _data=None):
         status = msg[0] & 0xF0
         note = msg[1] if len(msg) > 1 else None
         chan = (msg[0] & 0x0F) + 1
+        if ST.learn is not None and time.time() - ST.learn["since"] > LEARN_TIMEOUT:
+            ST.learn = None
+        if ST.learn is not None and status == 0x90 and len(msg) > 2 and msg[2] > 0:
+            # Mode "Apprendre" : cet appui sert a remplir canal/data, il n'est ni route ni
+            # interprete comme un changement de page.
+            target = ST.learn["target"]
+            ST.learn = None
+            ST.learn_result = {"target": target, "note": note, "channel": chan,
+                               "id": (ST.learn_result or {}).get("id", 0) + 1}
+            if target != "new" and 0 <= target < len(ST.pages):
+                ST.pages[target]["note"], ST.pages[target]["channel"] = note, chan
+            ST.log("apc40->appris", "Apprendre", msg)
+            if target != "new":
+                send_switch_leds()
+                threading.Thread(target=save_config, daemon=True).start()
+            return
         matched_switch = None
         if status in (0x90, 0x80):
             for i, p in enumerate(ST.pages):
@@ -201,6 +239,7 @@ def on_physical(event, _data=None):
             # pas chaque bouton individuellement).
             ST.current_page = matched_switch
             ST.log("apc40->observe", "Global (reel)", msg)
+            send_switch_leds()
             if ST.real_out is not None:
                 cache = ST.pages[matched_switch]["led_cache"]
                 for n in range(GRID_NOTE_MIN, GRID_NOTE_MAX + 1):
@@ -245,6 +284,7 @@ def apc_watcher(needle, poll_interval=4):
                         ST.real_in, ST.real_out = real_in, real_out
                         ST.apc_connected = True
                         ST.apc_port_name = in_ports[ii]
+                        send_switch_leds()
                     print("APC40 physique trouve : IN[%d]=%s  OUT[%d]=%s" % (ii, in_ports[ii], oi, out_ports[oi]))
                 except Exception as e:
                     print("Erreur a l'ouverture de l'APC40 :", e)
@@ -290,6 +330,15 @@ button.add{background:#2a6}
 button.add:hover{background:#3b7}
 button.danger{background:transparent;color:#f88;border:1px solid #733}
 button.danger:hover{background:#a33;color:#fff}
+button.learn{background:#333;color:#ddd;border:1px solid #555}
+button.learn:hover{background:#444}
+button.learn.on{background:#c80;color:#111;border-color:#fb3;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+tr.learning{outline:2px solid #fb3;outline-offset:-2px}
+td.acts{white-space:nowrap;text-align:right}
+td.acts button{margin-left:6px}
+input.flash{animation:flash 1.2s}
+@keyframes flash{0%{background:#fb3;color:#111}100%{background:#222}}
 tfoot tr.newrow td{border-bottom:none;padding-top:12px}
 tfoot tr.newrow{background:#181f1a}
 tfoot td.hint{font-size:12px;color:#888;padding-top:2px}
@@ -305,18 +354,20 @@ tfoot td.hint{font-size:12px;color:#888;padding-top:2px}
 <div class="box">
 <h2>Pages</h2>
 <table id="pages">
-<thead><tr><th>#</th><th>Page</th><th>Device</th><th>Note</th><th>Canal</th><th></th></tr></thead>
+<thead><tr><th>#</th><th>Page</th><th>Device</th><th>Canal</th><th>Data</th><th>Data On</th><th>Data Off</th><th></th></tr></thead>
 <tbody></tbody>
 <tfoot>
 <tr class="newrow">
 <td class="num" id="newnum"></td>
-<td><input id="newname" class="name" placeholder="Nom de la nouvelle page" autocomplete="off"></td>
+<td><input id="newname" class="name" placeholder="Nouvelle page" autocomplete="off"></td>
 <td class="dev" id="newdev"></td>
-<td><input id="newnote" class="small" type="number" min="0" max="127" value="52"></td>
 <td><input id="newchan" class="small" type="number" min="1" max="16"></td>
-<td><button class="add" onclick="addPage()">+ Ajouter</button></td>
+<td><input id="newnote" class="small" type="number" min="0" max="127" value="52"></td>
+<td><input id="newon" class="small" type="number" min="0" max="127" value="1"></td>
+<td><input id="newoff" class="small" type="number" min="0" max="127" value="0"></td>
+<td class="acts"><button class="learn" id="learn-new" onclick="learn('new')">Apprendre</button><button class="add" onclick="addPage()">+ Ajouter</button></td>
 </tr>
-<tr><td></td><td colspan="5" class="hint" id="adderr">Nom, note et canal du bouton qui affiche cette page, puis Entree ou + Ajouter.</td></tr>
+<tr><td></td><td colspan="7" class="hint" id="adderr">Nom de la page, puis Apprendre (appuie sur le bouton de l'APC40 qui affichera la page) et + Ajouter.</td></tr>
 </tfoot>
 </table>
 </div>
@@ -328,33 +379,54 @@ tfoot td.hint{font-size:12px;color:#888;padding-top:2px}
 <script>
 const $ = id => document.getElementById(id);
 const HINT = $('adderr').textContent;
-let lastSig = '';
+let lastSig = '', lastLearnId = null, learnWanted = null, apcConnected = false;
 function esc(s){ const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 async function refresh(){
   const r = await fetch('/state'); const s = await r.json();
   const st = $('apcstatus');
+  apcConnected = s.apc_connected;
   if(s.apc_connected){ st.textContent = 'APC40 connecte (' + s.apc_port_name + ')'; st.className='ok'; }
   else { st.textContent = 'APC40 non detecte - branche-le et attends quelques secondes'; st.className='ko'; }
   // Ne reconstruit le tableau que s'il a change, et jamais pendant qu'on tape dans une case
   // (sinon la saisie est effacee toutes les 500 ms).
   const tb = document.querySelector('#pages tbody');
-  const sig = JSON.stringify([s.pages, s.current_page]);
+  const sig = JSON.stringify([s.pages, s.current_page, s.learn && s.learn.target]);
   const f = document.activeElement, typing = f && f.tagName === 'INPUT' && tb.contains(f);
   if(sig !== lastSig && !typing){
     lastSig = sig; tb.innerHTML = '';
     s.pages.forEach((p,i)=>{
       const tr = document.createElement('tr');
-      if(i===s.current_page) tr.className='active';
+      const learning = s.learn && s.learn.target === i;
+      tr.className = (i===s.current_page ? 'active' : '') + (learning ? ' learning' : '');
+      const f = (k, lo, hi) => `<td><input class="small" type="number" min="${lo}" max="${hi}" value="${p[k]}" onchange="rebind(${i},'${k}',this.value)"></td>`;
       tr.innerHTML = `<td class="num">${i+1}</td><td class="name">${esc(p.name)}</td><td class="dev">${p.device}</td>
-        <td><input class="small" type="number" min="0" max="127" value="${p.note}" onchange="rebind(${i},this.value,null)"></td>
-        <td><input class="small" type="number" min="1" max="16" value="${p.channel}" onchange="rebind(${i},null,this.value)"></td>
-        <td><button class="danger" onclick="removePage(${i})">Retirer</button></td>`;
+        ${f('channel',1,16)}${f('note',0,127)}${f('data_on',0,127)}${f('data_off',0,127)}
+        <td class="acts"><button class="learn${learning ? ' on' : ''}" onclick="learn(${i})">${learning ? 'Appuie sur l’APC40…' : 'Apprendre'}</button><button class="danger" onclick="removePage(${i})">Retirer</button></td>`;
       tb.appendChild(tr);
     });
   }
   $('newnum').textContent = s.pages.length + 1;
   $('newdev').textContent = s.next_device;
   if(!$('newchan').dataset.touched) $('newchan').value = Math.min(16, s.pages.length + 1);
+  // Apprendre : bouton de la ligne d'ajout + resultat (remplit les cases de la ligne d'ajout)
+  const ln = $('learn-new'), lnOn = s.learn && s.learn.target === 'new';
+  ln.className = 'learn' + (lnOn ? ' on' : '');
+  ln.textContent = lnOn ? "Appuie sur l'APC40… (" + s.learn.remaining + ' s)' : 'Apprendre';
+  document.querySelector('tfoot tr.newrow').classList.toggle('learning', !!lnOn);
+  const lr = s.learn_result;
+  if(lr && lr.id !== lastLearnId){
+    if(lastLearnId !== null){
+      if(lr.target === 'new'){
+        $('newnote').value = lr.note; $('newchan').value = lr.channel; $('newchan').dataset.touched = '1';
+        ['newnote','newchan'].forEach(id => { $(id).classList.remove('flash'); void $(id).offsetWidth; $(id).classList.add('flash'); });
+      }
+      showErr('');
+      $('adderr').textContent = 'Appris : canal ' + lr.channel + ', data ' + lr.note + '.';
+    }
+    lastLearnId = lr.id;
+  } else if(lastLearnId === null) lastLearnId = lr ? lr.id : 0;
+  if(learnWanted && !s.learn && !(lr && lr.id !== learnWanted.prevId)){ learnWanted = null; showErr('Rien recu de l’APC40 : apprentissage annule.'); }
+  if(learnWanted && lr && lr.id !== learnWanted.prevId) learnWanted = null;
   const log = $('log'); log.innerHTML='';
   s.events.forEach(e=>{
     const d = document.createElement('div');
@@ -367,25 +439,34 @@ function showErr(msg){ const e = $('adderr'); e.textContent = msg || HINT; e.sty
 async function addPage(){
   const name = $('newname').value.trim();
   const note = parseInt($('newnote').value), channel = parseInt($('newchan').value);
+  const data_on = parseInt($('newon').value), data_off = parseInt($('newoff').value);
   if(!name){ showErr('Donne un nom a la page.'); $('newname').focus(); return; }
   if(!(note >= 0 && note <= 127)){ showErr('Note entre 0 et 127.'); $('newnote').focus(); return; }
   if(!(channel >= 1 && channel <= 16)){ showErr('Canal entre 1 et 16.'); $('newchan').focus(); return; }
+  if(!(data_on >= 0 && data_on <= 127 && data_off >= 0 && data_off <= 127)){ showErr('Data On / Off entre 0 et 127.'); return; }
   try {
-    const r = await fetch('/pages/add', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name, note, channel})});
+    const r = await fetch('/pages/add', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name, note, channel, data_on, data_off})});
     const j = await r.json();
     if(!r.ok || !j.ok) throw new Error(j.error || ('HTTP ' + r.status));
   } catch(e) { showErr('Ajout impossible : ' + e.message); return; }
-  showErr(''); $('newname').value = ''; $('newnote').value = 52; delete $('newchan').dataset.touched;
+  showErr(''); $('newname').value = ''; $('newnote').value = 52; $('newon').value = 1; $('newoff').value = 0; delete $('newchan').dataset.touched;
   $('newname').focus(); refresh();
 }
 async function removePage(i){
   await fetch('/pages/remove', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({index:i})});
   lastSig = ''; refresh();
 }
-async function rebind(i, note, channel){
-  const body = {index:i};
-  if(note!==null) body.note = parseInt(note);
-  if(channel!==null) body.channel = parseInt(channel);
+async function learn(target){
+  // Re-cliquer sur le bouton qui clignote annule.
+  const cancel = learnWanted && learnWanted.target === target;
+  if(!cancel && !apcConnected){ showErr("APC40 non detecte : branche-le pour utiliser Apprendre."); return; }
+  learnWanted = cancel ? null : {target, prevId: lastLearnId};
+  await fetch('/pages/learn', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({target: cancel ? null : target})});
+  if(!cancel) { showErr(''); $('adderr').textContent = "Appuie sur le bouton de l'APC40 a associer..."; }
+  lastSig = ''; refresh();
+}
+async function rebind(i, key, value){
+  const body = {index:i}; body[key] = parseInt(value);
   await fetch('/pages/bind', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
   lastSig = ''; refresh();
 }
@@ -422,11 +503,16 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({
                     "current_page": ST.current_page,
                     "pages": [{"name": p["name"], "device": p["device"], "note": p["note"],
-                               "channel": p["channel"]} for p in ST.pages],
+                               "channel": p["channel"], "data_on": p["data_on"],
+                               "data_off": p["data_off"]} for p in ST.pages],
                     "events": list(ST.events),
                     "apc_connected": ST.apc_connected,
                     "apc_port_name": ST.apc_port_name,
                     "next_device": ST.next_device,
+                    "learn": ({"target": ST.learn["target"],
+                               "remaining": max(0, int(LEARN_TIMEOUT - (time.time() - ST.learn["since"])))}
+                              if ST.learn and time.time() - ST.learn["since"] <= LEARN_TIMEOUT else None),
+                    "learn_result": ST.learn_result,
                 })
         else:
             self._json({"error": "not found"}, 404)
@@ -442,18 +528,33 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 note = int(data.get("note", DEFAULT_SWITCH_NOTE))
                 channel = int(data["channel"]) if data.get("channel") is not None else None
+                d_on = int(data.get("data_on", DEFAULT_DATA_ON))
+                d_off = int(data.get("data_off", DEFAULT_DATA_OFF))
             except (TypeError, ValueError):
-                self._json({"ok": False, "error": "note/canal invalides"}, 400)
+                self._json({"ok": False, "error": "valeurs invalides"}, 400)
                 return
-            if not name or not 0 <= note <= 127 or (channel is not None and not 1 <= channel <= 16):
-                self._json({"ok": False, "error": "nom vide, note hors 0-127 ou canal hors 1-16"}, 400)
+            if (not name or not 0 <= note <= 127 or (channel is not None and not 1 <= channel <= 16)
+                    or not 0 <= d_on <= 127 or not 0 <= d_off <= 127):
+                self._json({"ok": False, "error": "nom vide, data/data on/off hors 0-127 ou canal hors 1-16"}, 400)
                 return
             try:
-                idx = add_page(name, note=note, channel=channel)
+                idx = add_page(name, note=note, channel=channel, data_on=d_on, data_off=d_off)
             except Exception as e:
                 self._json({"ok": False, "error": str(e)}, 500)
                 return
             self._json({"ok": True, "index": idx})
+        elif self.path == '/pages/learn':
+            # {"target": index de page | "new"} lance l'apprentissage ; {"target": null} l'annule.
+            target = data.get("target")
+            with lock:
+                if target is None:
+                    ST.learn = None
+                    ok = True
+                else:
+                    ok = target == "new" or (isinstance(target, int) and 0 <= target < len(ST.pages))
+                    if ok:
+                        ST.learn = {"target": target, "since": time.time()}
+            self._json({"ok": ok, "apc_connected": ST.apc_connected}, 200 if ok else 400)
         elif self.path == '/pages/remove':
             ok = remove_page(int(data.get("index", -1)))
             self._json({"ok": ok})
@@ -462,8 +563,13 @@ class Handler(BaseHTTPRequestHandler):
                 i = int(data.get("index", -1))
                 ok = 0 <= i < len(ST.pages)
                 if ok:
-                    if "note" in data: ST.pages[i]["note"] = int(data["note"])
-                    if "channel" in data: ST.pages[i]["channel"] = int(data["channel"])
+                    p = ST.pages[i]
+                    if ST.real_out is not None:  # eteint l'ancien bouton avant de changer
+                        ST.real_out.send_message([0x90 | (p["channel"] - 1), p["note"], p["data_off"]])
+                    for k, lo, hi in (("note", 0, 127), ("channel", 1, 16), ("data_on", 0, 127), ("data_off", 0, 127)):
+                        if k in data:
+                            p[k] = max(lo, min(hi, int(data[k])))
+                    send_switch_leds()
             if ok: save_config()
             self._json({"ok": ok}, 200 if ok else 400)
         else:
@@ -489,7 +595,9 @@ def main():
     if saved:
         print("Etat precedent charge depuis %s (%d pages)." % (CONFIG_PATH, len(saved)))
         for p in saved:
-            add_page(p["name"], note=p.get("note", DEFAULT_SWITCH_NOTE), channel=p.get("channel"), _save=False)
+            add_page(p["name"], note=p.get("note", DEFAULT_SWITCH_NOTE), channel=p.get("channel"),
+                     data_on=p.get("data_on", DEFAULT_DATA_ON), data_off=p.get("data_off", DEFAULT_DATA_OFF),
+                     _save=False)
         save_config()  # (re)cree apc40_pages.json dans le repo, y compris apres migration
     else:
         for i, name in enumerate(DEFAULT_PAGES, start=1):

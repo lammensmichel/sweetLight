@@ -3,37 +3,58 @@
     {
       "name": "DJ LIVE",
       "note": 52,
-      "channel": 1
+      "channel": 1,
+      "data_on": 1,
+      "data_off": 0
     },
     {
       "name": "COULEUR",
       "note": 52,
-      "channel": 2
+      "channel": 2,
+      "data_on": 1,
+      "data_off": 0
     },
     {
       "name": "GOBO",
       "note": 52,
-      "channel": 3
+      "channel": 3,
+      "data_on": 1,
+      "data_off": 0
     },
     {
       "name": "MANUEL",
       "note": 52,
-      "channel": 4
+      "channel": 4,
+      "data_on": 1,
+      "data_off": 0
     },
     {
       "name": "STROBE",
       "note": 52,
-      "channel": 5
+      "channel": 5,
+      "data_on": 1,
+      "data_off": 0
     },
     {
       "name": "FX",
       "note": 52,
-      "channel": 6
+      "channel": 6,
+      "data_on": 1,
+      "data_off": 0
     },
     {
       "name": "MOUVEMENT",
       "note": 52,
-      "channel": 7
+      "channel": 7,
+      "data_on": 1,
+      "data_off": 0
+    },
+    {
+      "name": "PAR ADJ",
+      "note": 52,
+      "channel": 8,
+      "data_on": 1,
+      "data_off": 0
     }
   ]
 }
