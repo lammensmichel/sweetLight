@@ -38,6 +38,11 @@ if ! osascript -e 'tell application "System Events" to get the name of every log
 fi
 
 open -a /Applications/VirtualHere.app
+# Adresse du Pi en dur : apres un redemarrage du Pi, la recherche automatique (Bonjour) peut ne
+# pas le retrouver ; avec l'adresse, VirtualHere se reconnecte tout seul (verifie le 2026-10-14).
+sleep 5
+/Applications/VirtualHere.app/Contents/MacOS/VirtualHere -t "MANUAL HUB ADD,${PI_ADDR:-192.168.129.47}:7575" >/dev/null 2>&1 \
+  && log "serveur VirtualHere du Pi ajoute : ${PI_ADDR:-192.168.129.47}:7575"
 open "x-apple.systempreferences:com.apple.preference.security?General"
 log "VirtualHere lance. A FAIRE MAINTENANT :"
 log "  1. Preferences Securite (ouvertes) : si un message 'logiciel systeme ... bloque' apparait,"

@@ -74,6 +74,8 @@ write_agent com.sweetlight.virtualhere "<dict><key>SuccessfulExit</key><false/><
 write_agent com.sweetlight.app "<false/>" "$DIR/lancer-sweetlight.sh"
 
 sleep 3
+# Adresse du Pi en dur (Bonjour ne le retrouve pas toujours apres un redemarrage du Pi).
+"$VH" -t "MANUAL HUB ADD,${PI_ADDR:-192.168.129.47}:7575" >/dev/null 2>&1 && log "serveur VirtualHere du Pi : ${PI_ADDR:-192.168.129.47}:7575"
 pgrep -x VirtualHere | head -1 >/dev/null && log "VirtualHere : en marche"
 launchctl print "$DOMAIN/com.sweetlight.apc40bridge" >/dev/null 2>&1 \
   && log "pont APC40 : service en place" || log "pont APC40 : service absent -> lance apc40_bridge/start.command"
