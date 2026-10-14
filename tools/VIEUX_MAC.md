@@ -13,6 +13,27 @@ Ce qui tourne dessus :
 
 ---
 
+## À faire pour terminer l'installation (dans l'ordre)
+
+- [ ] **Empêcher la mise en veille** (sinon les lumières et l'accès à distance se coupent) :
+      Préférences Système → **Économiseur d'énergie** → cocher « Empêcher la suspension d'activité
+      automatique lorsque l'écran est éteint » (onglet Adaptateur secteur) et décocher « Suspendre
+      l'activité des disques durs ».
+- [ ] **Ouverture de session automatique** : voir § 3.
+- [ ] **Mettre à jour le dépôt** : les commandes du § 1 (`git stash` puis `git pull`).
+- [ ] **Redémarrer le vieux Mac** puis vérifier, sans rien toucher, que VirtualHere, Sweetlight
+      (avec le D512S) et le pont APC40 se relancent seuls. Prévenir Claude : il vérifie à distance.
+- [ ] **Brancher l'APC40 mkII sur le vieux Mac** : le pont le détecte seul (http://localhost:8090).
+- [ ] **Régler les 6 Krypton** (adresse + mode 16-bit Extended) : voir § 3, puis tester
+      KR_LAMPE_ON, couleurs, gobos, mouvements ; signaler s'ils partent trop loin ou à l'envers.
+- [ ] **Réserver les adresses** du Pi et du vieux Mac dans la box : voir § 3.
+- [ ] **Changer le mot de passe du Raspberry Pi** (`raspberry` est connu de tous) :
+      `ssh sweetlight-pi passwd` depuis un Mac (les clés SSH continuent de marcher).
+- [ ] (facultatif) L'image `roue-chromatique.png` (dossier Images) manque sur les deux Macs : la
+      remettre dans `~/Pictures/dj/` ou changer l'image du bouton dans Sweetlight.
+
+---
+
 ## 1. Mettre à jour après des changements (git pull)
 
 Dans **Terminal**, sur le vieux Mac :
