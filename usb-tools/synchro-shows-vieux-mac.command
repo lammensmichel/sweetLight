@@ -41,8 +41,13 @@ log "vieux Mac : home $R_HOME, depot $R_REPO"
 if $SSH "$DEST" 'pgrep -f TheLightingController.app >/dev/null'; then
   [ -n "$QUIT" ] || fail "Sweetlight est ouvert sur le vieux Mac : ferme-le (il reecrit ses fichiers en quittant), ou relance avec --quitter"
   log "fermeture de Sweetlight sur le vieux Mac"
-  $SSH "$DEST" 'osascript -e "quit app \"TheLightingController\"" >/dev/null 2>&1; for i in $(seq 1 20); do pgrep -f TheLightingController.app >/dev/null || exit 0; sleep 1; done; exit 1' \
-    || fail "Sweetlight ne se ferme pas sur le vieux Mac (une fenetre attend peut-etre une reponse)"
+  # 1) fermeture normale ; 2) sinon arret du processus (macOS peut bloquer la demande de fermeture
+  # envoyee par SSH) : sans risque ici, le show du vieux Mac est de toute facon remplace par la copie.
+  $SSH "$DEST" '(osascript -e "quit app \"TheLightingController\"" >/dev/null 2>&1 &) ; for i in $(seq 1 10); do pgrep -f TheLightingController.app >/dev/null || exit 0; sleep 1; done
+    pkill -TERM -f TheLightingController.app; for i in $(seq 1 10); do pgrep -f TheLightingController.app >/dev/null || exit 0; sleep 1; done
+    pkill -KILL -f TheLightingController.app; sleep 1; ! pgrep -f TheLightingController.app >/dev/null' \
+    || fail "Sweetlight ne se ferme pas sur le vieux Mac"
+  RELANCER=1
 fi
 
 BK="TheLightingController-sauvegarde-$(date +%Y%m%d-%H%M%S).tgz"
@@ -75,4 +80,5 @@ if [ -n "$MISSING" ]; then
 else
   log "toutes les images des boutons sont trouvees"
 fi
+[ -n "${RELANCER:-}" ] && $SSH "$DEST" 'open -a /Applications/SweetLight/TheLightingController.app' && log "Sweetlight relance sur le vieux Mac"
 log "OK : shows synchronises sur $DEST (sauvegarde : ~/$BK)"
