@@ -12,6 +12,32 @@
   <Steps>
     <Step length="500">
       <Fixture id="1791498420">
+        <Channel index="8" name="focus" value="255"/>
+        <Channel index="9" name="focus_fine" value="255"/>
+      </Fixture>
+      <Fixture id="1791498421">
+        <Channel index="8" name="focus" value="255"/>
+        <Channel index="9" name="focus_fine" value="255"/>
+      </Fixture>
+      <Fixture id="1791498422">
+        <Channel index="8" name="focus" value="255"/>
+        <Channel index="9" name="focus_fine" value="255"/>
+      </Fixture>
+      <Fixture id="1791498423">
+        <Channel index="8" name="focus" value="255"/>
+        <Channel index="9" name="focus_fine" value="255"/>
+      </Fixture>
+      <Fixture id="1791498424">
+        <Channel index="8" name="focus" value="255"/>
+        <Channel index="9" name="focus_fine" value="255"/>
+      </Fixture>
+      <Fixture id="1791498425">
+        <Channel index="8" name="focus" value="255"/>
+        <Channel index="9" name="focus_fine" value="255"/>
+      </Fixture>
+    </Step>
+    <Step length="500">
+      <Fixture id="1791498420">
         <Channel index="8" name="focus" value="0"/>
         <Channel index="9" name="focus_fine" value="0"/>
       </Fixture>
