@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Corrige les master faders du show (faders 1, 2 et 4 de l'APC40) - re-executable.
+
+  - "Puissance faisceau" : l'intensite de TOUTES les machines a faisceau, Krypton et PAR ADJ compris
+  - "Vitesse"            : + la vitesse pan/tilt des Krypton (a tester : chez Martin, valeur haute = lent)
+  - "Hazer Fan"          : liste videe - le bouton HAZER_FAN_STEP, sur le meme fader physique, fait le
+                           travail (sinon double commande : la ventilation montait au carre), comme Fog
+Le reste de live.ini n'est pas touche. Usage : python3 tools/fix_master_faders.py [dossier_du_show]
+"""
+import os, re, sys, subprocess
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(os.path.dirname(SCRIPT_DIR), "v2")
+LIVE = os.path.join(BASE, "Live", "live.ini")
+POWER = {"Lyre Ali express": "dimmer", "JB systems Accu-Compact": "dimmer", "minibeamstpotled": "dimmer",
+         "MAC250_KRYPTON": "dimmer", "par adj ": "dimmer"}
+SPEED = {"Lyre Ali express": "motor speed", "minibeamstpotled": "pantilt_speed", "MAC250_KRYPTON": "pantilt_speed"}
+
+
+def ids_by_model():
+    t = open(os.path.join(BASE, "fixtures.ini"), encoding="utf-8-sig").read()
+    out = {}
+    for b in re.findall(r"(?ms)^\[[^\]\n]+\]\n(.*?)(?=^\[|\Z)", t):
+        kv = dict(re.findall(r"(?m)^(\w+) = (.*)$", b))
+        if "model" in kv: out.setdefault(kv["model"], []).append((int(kv["address"]), kv["id"]))
+    return {m: [i for _, i in sorted(v)] for m, v in out.items()}
+
+
+def main():
+    if os.path.realpath(BASE).startswith(os.path.realpath(os.path.expanduser("~/TheLightingController")) + os.sep):
+        if subprocess.run(["pgrep", "-f", "MacOS/TheLightingController"], capture_output=True).returncode == 0:
+            sys.exit("fix_master_faders : Sweetlight est ouvert : ferme-le d'abord")
+        if subprocess.call([os.path.join(SCRIPT_DIR, "save_show.sh"), "Sauvegarde avant fix_master_faders.py"]) != 0:
+            sys.exit("fix_master_faders : sauvegarde impossible")
+    ids = ids_by_model()
+    raw = open(LIVE, "rb").read(); bom = raw.startswith(b"\xef\xbb\xbf")
+    t = raw.decode("utf-8-sig", errors="replace")
+
+    def fader_index(caption):
+        m = re.search(r"(?m)^caption_fader(\d+) = %s$" % re.escape(caption), t)
+        if not m: sys.exit("fix_master_faders : fader '%s' introuvable" % caption)
+        return m.group(1)
+
+    def set_list(n, value):
+        nonlocal t
+        t = re.sub(r"(?m)^(v8_master_fader%s = ).*$" % n, lambda m: m.group(1) + value, t, count=1)
+
+    def build(table):
+        return "".join("%s,%s|" % (i, ch) for model, ch in table.items() for i in ids.get(model, []))
+
+    set_list(fader_index("Puissance faisceau"), build(POWER))
+    set_list(fader_index("Vitesse"), build(SPEED))
+    set_list(fader_index("Hazer Fan"), "")
+    open(LIVE, "wb").write((b"\xef\xbb\xbf" if bom else b"") + t.encode("utf-8"))
+    print("fix_master_faders : Puissance = %d machines, Vitesse = %d machines, Hazer Fan = bouton seul" %
+          (sum(len(ids.get(m, [])) for m in POWER), sum(len(ids.get(m, [])) for m in SPEED)))
+
+
+if __name__ == "__main__":
+    main()
