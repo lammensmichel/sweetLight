@@ -201,8 +201,10 @@ def make_led_cb(page):
 
 def save_config():
     try:
-        data = {"pages": [{"name": p["name"], "note": p["note"], "channel": p["channel"],
-                           "data_on": p["data_on"], "data_off": p["data_off"]} for p in ST.pages]}
+        data = {"pages": [dict({"name": p["name"], "note": p["note"], "channel": p["channel"],
+                                "data_on": p["data_on"], "data_off": p["data_off"]},
+                               **({"sl_device": p["sl_device"]} if p.get("sl_device") is not None else {}))
+                          for p in ST.pages]}
         with open(CONFIG_PATH, 'w', encoding='utf-8') as fh:
             json.dump(data, fh, indent=2)
     except Exception as e:
@@ -322,7 +324,9 @@ def refresh_grid():
     if ST.real_out is None or not ST.pages:
         return
     p = ST.pages[ST.current_page]
-    base = LED_DEFAULTS.get(p["device"], {})
+    # sl_device : numero du peripherique MIDI cote Sweetlight quand il differe de celui du pont (ex.
+    # PAR ADJ : port P8 du pont = 10e peripherique de Sweetlight, le 8e etant l'APC40 lui-meme)
+    base = LED_DEFAULTS.get(p.get("sl_device", p["device"]), {})
     for n in range(GRID_NOTE_MIN, GRID_NOTE_MAX + 1):
         ST.real_out.send_message(p["led_cache"].get(n) or base.get(n) or [0x90, n, 0])
 
@@ -888,6 +892,8 @@ def main():
             add_page(p["name"], note=p.get("note", DEFAULT_SWITCH_NOTE), channel=p.get("channel"),
                      data_on=p.get("data_on", DEFAULT_DATA_ON), data_off=p.get("data_off", DEFAULT_DATA_OFF),
                      _save=False)
+            if p.get("sl_device") is not None:
+                ST.pages[-1]["sl_device"] = int(p["sl_device"])
         save_config()  # (re)cree apc40_pages.json dans le repo, y compris apres migration
     else:
         log.warning("Aucune page sauvegardee : creation des %d pages par defaut.", len(DEFAULT_PAGES))
