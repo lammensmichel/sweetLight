@@ -10,9 +10,18 @@
  * - Genere en continu la trame DMX512 (BREAK + MAB + start code + 512 canaux)
  *   sur le port serie a 250000 bauds 8N2, cadence reglable (~40 Hz).
  *
- * Aucune dependance externe : uniquement libc + ioctls Linux.
+ * Sortie optionnelle EFK D512S (boitier USB de Sweetlight, VID:PID 1069:1044), option -D :
+ * protocole releve par capture usbmon de Sweetlight 9.4.7 -> D512S (2026-10-14) : configuration 1,
+ * son unique interface (numero 1, lu dans le descripteur), puis par trame 512 octets de DMX BRUT (octet 0 = canal 1, pas de start code, pas
+ * d'en-tete, pas de chiffrement) ecrits DEUX fois sur l'EP bulk 0x01, suivis d'une lecture de
+ * 512 octets sur l'EP bulk 0x82 (entree DMX). Aucune requete "vendor". Le D512S tourne dans son
+ * propre thread : l'Enttec et le D512S sont independants (l'un peut etre absent).
+ * Le fichier <etat>.d512s-off (cf -s) fait lacher le D512S (bascule vers VirtualHere,
+ * voir d512s-mode.sh).
  *
- * Build :  gcc -O2 -Wall -pthread -o artnet2dmx artnet2dmx.c
+ * Dependances : libftdi1 (Enttec, -L), libusb-1.0 (D512S).
+ *
+ * Build :  make
  *
  * Usage :  ./artnet2dmx [options]
  *   -d <dev>        peripherique serie          (defaut /dev/ttyUSB0)
@@ -48,6 +57,7 @@
 #include <asm/ioctls.h>     /* TCGETS2, TCSETS2, TIOCSBRK, TIOCCBRK */
 #include <linux/serial.h>   /* struct serial_struct, ASYNC_LOW_LATENCY */
 #include <libftdi1/ftdi.h>  /* mode -L : acces USB direct + BREAK materiel */
+#include <libusb-1.0/libusb.h>  /* sortie D512S (-D) */
 
 #ifndef TIOCSBRK
 #define TIOCSBRK 0x5427
@@ -88,6 +98,16 @@ static bool     o_base1    = false;        /* -1 : numerotation 1-indexee (style
 static int      o_http     = 9090;         /* port moniteur web, 0 = desactive  */
 static const char *o_state = NULL;         /* fichier ou persister l'univers    */
 static char     o_name[18] = "PiDMX";
+
+/* sortie D512S (-D) : univers propre, tampon propre */
+#define D512S_VID 0x1069
+#define D512S_PID 0x1044
+static int      o_d512s_univ = -1;         /* -1 = desactive                    */
+static uint8_t  g_dmx2[DMX_SLOTS];
+static uint64_t g_last_rx2_ms = 0;
+static int      g_d512s_ok = 0;            /* 1 = D512S ouvert et trames OK     */
+static char     g_d512s_off[300] = "";     /* fichier-interrupteur (<etat>.d512s-off) */
+static int      g_d512s_if = 1;            /* numero d'interface (lu dans le descripteur) */
 
 static struct ftdi_context *g_ftdi = NULL;
 
@@ -361,6 +381,129 @@ static void *dmx_thread(void *arg)
 }
 
 /* ------------------------------------------------------------------ */
+/*  Thread D512S (libusb) : meme logique de signal que l'Enttec        */
+/* ------------------------------------------------------------------ */
+
+static bool d512s_disabled(void)
+{
+    return g_d512s_off[0] && access(g_d512s_off, F_OK) == 0;
+}
+
+static void d512s_release(libusb_device_handle **h, bool zero)
+{
+    if (!*h) return;
+    if (zero) {
+        uint8_t z[DMX_SLOTS]; int tr;
+        memset(z, 0, sizeof z);
+        libusb_bulk_transfer(*h, 0x01, z, DMX_SLOTS, &tr, 500);
+        libusb_bulk_transfer(*h, 0x01, z, DMX_SLOTS, &tr, 500);
+    }
+    libusb_release_interface(*h, g_d512s_if);
+    libusb_close(*h);
+    *h = NULL;
+    g_d512s_ok = 0;
+}
+
+static void *d512s_thread(void *arg)
+{
+    (void)arg;
+    libusb_context *ctx = NULL;
+    if (libusb_init(&ctx) != 0) {
+        fprintf(stderr, "artnet2dmx: D512S : libusb_init a echoue, sortie D512S desactivee\n");
+        return NULL;
+    }
+    libusb_device_handle *h = NULL;
+    const long period_us = 1000000L / (o_fps > 0 ? o_fps : 40);
+    uint8_t local[DMX_SLOTS], in[DMX_SLOTS];
+    bool blacked = false, said_missing = false, said_off = false;
+    memset(local, 0, sizeof local);
+
+    while (g_run) {
+        if (d512s_disabled()) {                    /* bascule vers VirtualHere */
+            if (h) { d512s_release(&h, false); }
+            if (!said_off) {
+                fprintf(stderr, "artnet2dmx: D512S lache (%s present : mode VirtualHere)\n", g_d512s_off);
+                said_off = true;
+            }
+            sleep_us(1000000);
+            continue;
+        }
+        said_off = false;
+
+        if (!h) {
+            h = libusb_open_device_with_vid_pid(ctx, D512S_VID, D512S_PID);
+            if (!h) {
+                if (!said_missing)
+                    fprintf(stderr, "artnet2dmx: D512S introuvable (1069:1044) - debranche, ou pris "
+                                    "par VirtualHere (sudo d512s-mode.sh artnet) ; nouvel essai chaque seconde\n");
+                said_missing = true;
+                sleep_us(1000000);
+                continue;
+            }
+            libusb_set_auto_detach_kernel_driver(h, 1);
+            int r = libusb_set_configuration(h, 1);
+            if (r != 0 && r != LIBUSB_ERROR_BUSY)
+                fprintf(stderr, "artnet2dmx: D512S : set_configuration : %s\n", libusb_error_name(r));
+            /* le D512S a une seule interface, numerotee 1 (pas 0) : on la lit */
+            struct libusb_config_descriptor *cd = NULL;
+            if (libusb_get_active_config_descriptor(libusb_get_device(h), &cd) == 0 && cd) {
+                if (cd->bNumInterfaces > 0 && cd->interface[0].num_altsetting > 0)
+                    g_d512s_if = cd->interface[0].altsetting[0].bInterfaceNumber;
+                libusb_free_config_descriptor(cd);
+            }
+            r = libusb_claim_interface(h, g_d512s_if);
+            if (r != 0) {
+                if (!said_missing)
+                    fprintf(stderr, "artnet2dmx: D512S occupe (%s) - VirtualHere l'utilise-t-il ? "
+                                    "(sudo d512s-mode.sh artnet)\n", libusb_error_name(r));
+                said_missing = true;
+                libusb_close(h); h = NULL;
+                sleep_us(2000000);
+                continue;
+            }
+            said_missing = false;
+            fprintf(stderr, "artnet2dmx: D512S ouvert (interface %d), univers Art-Net %d\n",
+                    g_d512s_if, o_d512s_univ);
+        }
+
+        uint64_t t0 = now_ms();
+        pthread_mutex_lock(&g_lock);
+        uint64_t last = g_last_rx2_ms;
+        bool have_signal = (o_timeout <= 0) || (last != 0 && (t0 - last) < (uint64_t)o_timeout);
+        if (have_signal || !o_blackout)
+            memcpy(local, g_dmx2, DMX_SLOTS);
+        pthread_mutex_unlock(&g_lock);
+        if (!have_signal && o_blackout) {
+            if (!blacked) { memset(local, 0, sizeof local); blacked = true; }
+        } else {
+            blacked = false;
+        }
+
+        /* comme Sweetlight : la trame deux fois, puis lecture de l'entree DMX */
+        int tr = 0;
+        int r = libusb_bulk_transfer(h, 0x01, local, DMX_SLOTS, &tr, 1000);
+        if (r == 0) r = libusb_bulk_transfer(h, 0x01, local, DMX_SLOTS, &tr, 1000);
+        if (r == 0) {
+            int r2 = libusb_bulk_transfer(h, 0x82, in, DMX_SLOTS, &tr, 50);
+            if (r2 != 0 && r2 != LIBUSB_ERROR_TIMEOUT && r2 != LIBUSB_ERROR_OVERFLOW) r = r2;
+        }
+        if (r != 0) {
+            fprintf(stderr, "artnet2dmx: D512S : erreur USB %s - reconnexion\n", libusb_error_name(r));
+            d512s_release(&h, false);
+            sleep_us(500000);
+            continue;
+        }
+        g_d512s_ok = 1;
+
+        long rest = period_us - (long)(now_ms() - t0) * 1000;
+        if (rest > 2000) sleep_us(rest);
+    }
+    d512s_release(&h, true);
+    libusb_exit(ctx);
+    return NULL;
+}
+
+/* ------------------------------------------------------------------ */
 /*  Reseau : Art-Net                                                  */
 /* ------------------------------------------------------------------ */
 
@@ -399,12 +542,22 @@ static void send_pollreply(int sock, const struct sockaddr_in *to)
     r[24] = 0x50; r[25] = 0x1a;             /* ESTA code "PI" ~ perso */
 
     snprintf((char *)(r + 26), 18, "%s", o_name);        /* ShortName  */
-    snprintf((char *)(r + 44), 64, "artnet2dmx %s univ %d", o_name, o_universe); /* LongName */
+    if (o_d512s_univ >= 0)
+        snprintf((char *)(r + 44), 64, "artnet2dmx %s Enttec univ %d + D512S univ %d",
+                 o_name, o_universe, o_d512s_univ);                        /* LongName */
+    else
+        snprintf((char *)(r + 44), 64, "artnet2dmx %s univ %d", o_name, o_universe);
 
     r[173] = 1;                             /* NumPorts = 1 */
     r[174] = 0x80;                          /* PortType[0] : sortie DMX512 */
     r[182] = 0x80;                          /* GoodOutput[0] : donnees transmises */
     r[190] = (uint8_t)(o_universe & 0x0f);  /* SwOut[0] */
+    if (o_d512s_univ >= 0) {                /* 2e port : le D512S */
+        r[173] = 2;
+        r[175] = 0x80;
+        r[183] = 0x80;
+        r[191] = (uint8_t)(o_d512s_univ & 0x0f);
+    }
     r[212] = 1;                             /* Style : StNode */
 
     sendto(sock, r, sizeof(r), 0, (const struct sockaddr *)to, sizeof(*to));
@@ -440,7 +593,8 @@ static const char HTML_PAGE[] =
 "<span class=k>source</span> <b id=src>-</b>"
 "<span class=k>paquets/s</span> <b id=pps>0</b>"
 "<span class=k>signal</span> <b id=sig>-</b>"
-"<span class=k>interface</span> <b id=dev>-</b></header>"
+"<span class=k>interface</span> <b id=dev>-</b>"
+"<span class=k>D512S</span> <b id=d5>-</b></header>"
 "<div id=grid></div>"
 "<script>"
 "const U=document.getElementById('uni'),D=document.getElementById('dsel');"
@@ -472,6 +626,9 @@ static const char HTML_PAGE[] =
 "const dv=document.getElementById('dev');"
 "dv.textContent=j.dev+(j.devok?' \\u2014 connectee':' \\u2014 DECONNECTEE');"
 "dv.className=j.devok?'ok':'no';"
+"const d5=document.getElementById('d5');"
+"if(j.d512s<0){d5.textContent='desactive';d5.className='k';}"
+"else{d5.textContent='univers '+j.d512s+(j.d512sok?' \\u2014 connecte':' \\u2014 DECONNECTE / VirtualHere');d5.className=j.d512sok?'ok':'no';}"
 "const s=document.getElementById('sig');const live=j.pps>0&&j.age<3000;"
 "if(live){s.textContent='OK ('+j.age+'ms)';s.className='ok';}"
 "else{s.textContent=j.total?'PERDU \\u2014 trame figee':'aucun signal';s.className='no';}"
@@ -591,11 +748,12 @@ static void *http_thread(void *arg)
             char j[5200];
             int jl = snprintf(j, sizeof j,
                 "{\"u\":%d,\"src\":\"%s\",\"pps\":%u,\"age\":%llu,\"total\":%llu,"
-                "\"dev\":\"%s\",\"devok\":%d,\"dmx\":[",
+                "\"dev\":\"%s\",\"devok\":%d,\"d512s\":%d,\"d512sok\":%d,\"dmx\":[",
                 o_base1 ? o_universe + 1 : o_universe,
                 src, pps, (unsigned long long)age,
                 (unsigned long long)total,
-                o_libftdi ? "libftdi 0403:6001" : o_dev, g_dev_ok);
+                o_libftdi ? "libftdi 0403:6001" : o_dev, g_dev_ok,
+                o_d512s_univ, g_d512s_ok);
             for (int i = 0; i < DMX_SLOTS; i++)
                 jl += snprintf(j + jl, sizeof j - jl, "%s%d", i ? "," : "", snap[i]);
             jl += snprintf(j + jl, sizeof j - jl, "]}");
@@ -643,13 +801,17 @@ static int artnet_loop(int serial_fd)
     if (pthread_create(&th, NULL, dmx_thread, &sfd) != 0) {
         perror("pthread_create"); close(sock); return -1;
     }
+    pthread_t d2th;
+    bool have_d512s = false;
+    if (o_d512s_univ >= 0 && pthread_create(&d2th, NULL, d512s_thread, NULL) == 0)
+        have_d512s = true;
     bool have_http = false;
     if (o_http > 0 && pthread_create(&hth, NULL, http_thread, NULL) == 0)
         have_http = true;
 
     fprintf(stderr,
-        "artnet2dmx: pret. dev=%s univers=%d fps=%d timeout=%ldms %s\n",
-        o_dev, o_universe, o_fps, o_timeout,
+        "artnet2dmx: pret. dev=%s univers=%d D512S=%s fps=%d timeout=%ldms %s\n",
+        o_dev, o_universe, o_d512s_univ >= 0 ? "oui" : "non", o_fps, o_timeout,
         o_blackout ? "(blackout si perte)" : "(fige si perte)");
 
     uint8_t buf[1024];
@@ -678,7 +840,21 @@ static int artnet_loop(int serial_fd)
                     seen_n++;
                     fprintf(stderr, "artnet2dmx: ArtDmx de %s univers %d%s\n",
                             inet_ntoa(from.sin_addr), port_addr,
-                            port_addr == o_universe ? " (PRIS EN COMPTE)" : " (ignore, pas mon univers)");
+                            (port_addr == o_universe || port_addr == o_d512s_univ)
+                                ? " (PRIS EN COMPTE)" : " (ignore, pas mon univers)");
+                }
+                if (o_d512s_univ >= 0 && port_addr == o_d512s_univ) {   /* sortie D512S */
+                    int len = (buf[16] << 8) | buf[17];
+                    if (len > DMX_SLOTS) len = DMX_SLOTS;
+                    if (len > (int)(n - 18)) len = (int)(n - 18);
+                    if (len > 0) {
+                        pthread_mutex_lock(&g_lock);
+                        memcpy(g_dmx2, buf + 18, len);
+                        if (len < DMX_SLOTS) memset(g_dmx2 + len, 0, DMX_SLOTS - len);
+                        g_last_rx2_ms = now_ms();
+                        if (port_addr != o_universe) g_pkts++;   /* compte une fois par paquet */
+                        pthread_mutex_unlock(&g_lock);
+                    }
                 }
                 if (port_addr == o_universe) {
                     int len = (buf[16] << 8) | buf[17];
@@ -727,6 +903,7 @@ static int artnet_loop(int serial_fd)
 
     g_run = 0;
     pthread_join(th, NULL);
+    if (have_d512s) pthread_join(d2th, NULL);
     if (have_http) pthread_join(hth, NULL);
     close(sock);
     return 0;
@@ -749,13 +926,15 @@ static void usage(const char *p)
       "  -p <port>  moniteur web HTTP (defaut 9090, 0=desactive)\n"
       "  -s <fic>   fichier d'etat (univers/sortie modifiables depuis le web, persistants)\n"
       "  -n <nom>   nom du noeud (ArtPollReply, defaut PiDMX)\n"
+      "  -D <n>     active la sortie EFK D512S (USB 1069:1044) sur le port-address Art-Net n\n"
+      "             (peut etre le meme que -u : les deux boitiers sortent alors le meme DMX)\n"
       "  -v         verbeux\n", p);
 }
 
 int main(int argc, char **argv)
 {
     int c;
-    while ((c = getopt(argc, argv, "d:u:f:t:z1Lp:s:n:vh")) != -1) {
+    while ((c = getopt(argc, argv, "d:u:f:t:z1Lp:s:n:D:vh")) != -1) {
         switch (c) {
         case 'd': snprintf(o_dev, sizeof o_dev, "%s", optarg); break;
         case '1': o_base1 = true; break;
@@ -767,6 +946,7 @@ int main(int argc, char **argv)
         case 'p': o_http = atoi(optarg); break;
         case 's': o_state = optarg; break;
         case 'n': snprintf(o_name, sizeof(o_name), "%s", optarg); break;
+        case 'D': o_d512s_univ = atoi(optarg); break;
         case 'v': o_verbose = true; break;
         case 'h': usage(argv[0]); return 0;
         default:  usage(argv[0]); return 2;
@@ -775,16 +955,22 @@ int main(int argc, char **argv)
     load_state();                 /* le fichier d'etat (web) prime sur -u/-d */
     if (o_fps < 1)  o_fps = 1;
     if (o_fps > 44) o_fps = 44;
-    if (o_universe < 0 || o_universe > 32767) {
+    if (o_universe < 0 || o_universe > 32767 || o_d512s_univ > 32767) {
         fprintf(stderr, "univers hors bornes\n"); return 2;
     }
+    if (o_state) snprintf(g_d512s_off, sizeof g_d512s_off, "%s.d512s-off", o_state);
 
     signal(SIGINT,  on_sig);
     signal(SIGTERM, on_sig);
     signal(SIGPIPE, SIG_IGN);
 
     int fd = serial_open(o_dev);
-    if (fd < 0) return 1;
+    if (fd < 0) {
+        if (o_d512s_univ < 0) return 1;
+        /* l'Enttec peut etre absent : le D512S fonctionne quand meme, l'Enttec sera
+         * rouvert par son thread des qu'il est branche */
+        fprintf(stderr, "artnet2dmx: Enttec absent au demarrage, on continue (D512S actif)\n");
+    }
 
     /* essaie une priorite temps-reel douce (ignore si pas le droit) */
     struct sched_param sp = { .sched_priority = 20 };

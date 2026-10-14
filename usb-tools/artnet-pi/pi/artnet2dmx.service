@@ -1,19 +1,21 @@
 [Unit]
-Description=Art-Net -> Enttec Open DMX USB (noeud DMX512)
+Description=Art-Net -> DMX512 (Enttec Open DMX USB + EFK D512S)
 Documentation=file:/usr/local/share/artnet2dmx/README.md
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-# -u 0  : port-address Art-Net ecoute (mets ici l'univers configure dans Sweetlight)
+# -u 0  : port-address Art-Net de l'Enttec (= univers 1 dans Sweetlight, cf -1)
+# -D 0  : sortie D512S sur le meme univers (les deux boitiers sortent le meme DMX)
 # -f 40 : trames DMX par seconde
 # -n    : nom affiche dans l'autodetection Sweetlight
-ExecStart=/usr/local/bin/artnet2dmx -d /dev/dmx0 -u 0 -f 40 -n PiDMX
+# Bascule du D512S entre Art-Net et VirtualHere : sudo d512s-mode.sh artnet|virtualhere
+ExecStart=/usr/local/bin/artnet2dmx -L -1 -d /dev/dmx0 -u 0 -D 0 -f 40 -n PiDMX -s /var/lib/artnet2dmx/state
 Restart=always
 RestartSec=2
 
-# acces au port serie sans root
+# acces au port serie / USB sans root
 User=pi
 Group=dialout
 # autorise la priorite temps-reel douce (SCHED_FIFO) demandee par le programme
@@ -22,6 +24,7 @@ NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
 PrivateTmp=true
+ReadWritePaths=/var/lib/artnet2dmx
 
 [Install]
 WantedBy=multi-user.target

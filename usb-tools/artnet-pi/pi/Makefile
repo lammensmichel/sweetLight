@@ -1,6 +1,6 @@
 CC      ?= gcc
 CFLAGS  ?= -O2 -Wall -Wextra -pthread -I/usr/include/libftdi1
-LIBS    ?= -lftdi1
+LIBS    ?= -lftdi1 -lusb-1.0
 PREFIX  ?= /usr/local
 
 all: artnet2dmx

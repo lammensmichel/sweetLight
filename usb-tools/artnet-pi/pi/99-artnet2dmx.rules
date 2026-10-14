@@ -3,3 +3,5 @@
 #  - latency_timer a 1 ms pour reduire la latence de sortie
 SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", SYMLINK+="dmx0"
 ACTION=="add", SUBSYSTEM=="usb-serial", DRIVER=="ftdi_sio", ATTR{latency_timer}="1"
+# EFK D512S (boitier USB Sweetlight, 1069:1044) : acces libusb pour le service (groupe dialout)
+SUBSYSTEM=="usb", ATTRS{idVendor}=="1069", ATTRS{idProduct}=="1044", MODE="0660", GROUP="dialout"
