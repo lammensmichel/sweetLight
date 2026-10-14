@@ -12,6 +12,14 @@
 set -e
 
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+
+# Le Mac recent est la reference : les shows y sont modifies puis recopies vers le vieux Mac
+# (usb-tools/synchro-shows-vieux-mac.command). Sur le vieux Mac, ce fichier desactive la sauvegarde
+# git (sinon son historique diverge de celui du Mac recent et "git pull" echoue).
+if [ -e "$HOME/.sweetlight-pas-de-sauvegarde-git" ]; then
+  echo "save_show : desactive sur ce Mac (~/.sweetlight-pas-de-sauvegarde-git) - rien a faire."
+  exit 0
+fi
 SRC="$HOME/TheLightingController"
 DEST="$REPO_DIR/TheLightingController"
 MSG="${1:-Sauvegarde Sweetlight}"
