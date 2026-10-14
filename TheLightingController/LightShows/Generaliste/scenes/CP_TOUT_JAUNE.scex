@@ -26,6 +26,14 @@
     <Fixture id="1791498423" name="MAC250_KRYPTON #4" model="MAC250_KRYPTON"/>
     <Fixture id="1791498424" name="MAC250_KRYPTON #5" model="MAC250_KRYPTON"/>
     <Fixture id="1791498425" name="MAC250_KRYPTON #6" model="MAC250_KRYPTON"/>
+    <Fixture id="1791498412" name="par adj " model="par adj "/>
+    <Fixture id="1791498413" name="par adj  #2" model="par adj "/>
+    <Fixture id="1791498414" name="par adj  #3" model="par adj "/>
+    <Fixture id="1791498415" name="par adj  #4" model="par adj "/>
+    <Fixture id="1791498416" name="par adj  #5" model="par adj "/>
+    <Fixture id="1791498417" name="par adj  #6" model="par adj "/>
+    <Fixture id="1791498418" name="par adj  #7" model="par adj "/>
+    <Fixture id="1791498419" name="par adj  #8" model="par adj "/>
   </Fixtures>
   <Steps>
     <Step length="500">
@@ -208,6 +216,70 @@
         <Channel index="2" name="dimmer_fine" value="0"/>
         <Channel index="3" name="color" value="22"/>
         <Channel index="4" name="color_fine" value="0"/>
+      </Fixture>
+      <Fixture id="1791498412">
+        <Channel index="0" name="red" value="255"/>
+        <Channel index="1" name="green" value="255"/>
+        <Channel index="2" name="blue" value="0"/>
+        <Channel index="3" name="amber" value="0"/>
+        <Channel index="4" name="dimmer" value="255"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498413">
+        <Channel index="0" name="red" value="255"/>
+        <Channel index="1" name="green" value="255"/>
+        <Channel index="2" name="blue" value="0"/>
+        <Channel index="3" name="amber" value="0"/>
+        <Channel index="4" name="dimmer" value="255"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498414">
+        <Channel index="0" name="red" value="255"/>
+        <Channel index="1" name="green" value="255"/>
+        <Channel index="2" name="blue" value="0"/>
+        <Channel index="3" name="amber" value="0"/>
+        <Channel index="4" name="dimmer" value="255"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498415">
+        <Channel index="0" name="red" value="255"/>
+        <Channel index="1" name="green" value="255"/>
+        <Channel index="2" name="blue" value="0"/>
+        <Channel index="3" name="amber" value="0"/>
+        <Channel index="4" name="dimmer" value="255"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498416">
+        <Channel index="0" name="red" value="255"/>
+        <Channel index="1" name="green" value="255"/>
+        <Channel index="2" name="blue" value="0"/>
+        <Channel index="3" name="amber" value="0"/>
+        <Channel index="4" name="dimmer" value="255"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498417">
+        <Channel index="0" name="red" value="255"/>
+        <Channel index="1" name="green" value="255"/>
+        <Channel index="2" name="blue" value="0"/>
+        <Channel index="3" name="amber" value="0"/>
+        <Channel index="4" name="dimmer" value="255"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498418">
+        <Channel index="0" name="red" value="255"/>
+        <Channel index="1" name="green" value="255"/>
+        <Channel index="2" name="blue" value="0"/>
+        <Channel index="3" name="amber" value="0"/>
+        <Channel index="4" name="dimmer" value="255"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498419">
+        <Channel index="0" name="red" value="255"/>
+        <Channel index="1" name="green" value="255"/>
+        <Channel index="2" name="blue" value="0"/>
+        <Channel index="3" name="amber" value="0"/>
+        <Channel index="4" name="dimmer" value="255"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
       </Fixture>
     </Step>
   </Steps>
