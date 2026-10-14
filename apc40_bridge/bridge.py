@@ -264,6 +264,69 @@ def remove_page(idx):
     return True
 
 
+# LED "au repos" de chaque bouton, lues dans le show Sweetlight (live.ini) : Sweetlight n'envoie la
+# couleur d'une LED que quand le bouton change d'etat ; sans ca, une page jamais touchee depuis le
+# demarrage du pont restait noire sur l'APC40 (constate sur la page COULEUR+).
+LED_DEFAULTS = {}          # device MIDI Sweetlight -> {note: [status, note, data_off]}
+_LED_SRC = {"path": None, "mtime": None}
+
+
+def show_live_ini():
+    base = os.path.expanduser("~/TheLightingController")
+    proj = None
+    try:
+        for line in open(os.path.join(base, "param.ini"), encoding="utf-8-sig", errors="replace"):
+            if line.startswith("PROJECT"):
+                proj = line.split("=", 1)[1].strip()
+    except OSError:
+        return None
+    if not proj:
+        return None
+    d = proj if os.path.isabs(proj) else os.path.join(base, "LightShows", proj)
+    return os.path.join(d, "Live", "live.ini")
+
+
+def load_led_defaults():
+    """(Re)lit live.ini si son chemin ou sa date ont change."""
+    path = show_live_ini()
+    if not path or not os.path.isfile(path):
+        return
+    mtime = os.path.getmtime(path)
+    if (path, mtime) == (_LED_SRC["path"], _LED_SRC["mtime"]):
+        return
+    import re
+    text = open(path, encoding="utf-8-sig", errors="replace").read()
+    defaults = {}
+    for body in re.findall(r"(?ms)^\[page\d+_button\d+\]\n(.*?)(?=^\[|\Z)", text):
+        kv = dict(re.findall(r"(?m)^(\w+) = (.*)$", body))
+        try:
+            if kv.get("trigger_midiout_type", "0") != "0":
+                continue                       # LED pilotee en CC (fader...) : pas une case de la grille
+            dev, note = int(kv["trigger_midiout_device"]), int(kv["trigger_midiout_note"])
+            ch, off = int(kv["trigger_midiout_channel"]), int(kv["trigger_midiout_data_off"])
+        except (KeyError, ValueError):
+            continue
+        if GRID_NOTE_MIN <= note <= GRID_NOTE_MAX and off >= 0:
+            defaults.setdefault(dev, {})[note] = [0x90 | ((ch - 1) & 0x0F), note, off & 0x7F]
+    with lock:
+        LED_DEFAULTS.clear(); LED_DEFAULTS.update(defaults)
+        _LED_SRC.update(path=path, mtime=mtime)
+        refresh_grid()
+    log.info("LED de repos lues dans %s : %s", path,
+             ", ".join("device %d = %d" % (d, len(v)) for d, v in sorted(defaults.items())) or "aucune")
+
+
+def refresh_grid():
+    """Reaffiche les 40 pads de la page active : dernier etat recu de Sweetlight, sinon LED de
+    repos du show, sinon eteint. Appeler avec `lock` tenu."""
+    if ST.real_out is None or not ST.pages:
+        return
+    p = ST.pages[ST.current_page]
+    base = LED_DEFAULTS.get(p["device"], {})
+    for n in range(GRID_NOTE_MIN, GRID_NOTE_MAX + 1):
+        ST.real_out.send_message(p["led_cache"].get(n) or base.get(n) or [0x90, n, 0])
+
+
 def send_switch_leds():
     """Allume (data_on) le bouton de la page active sur l'APC40, eteint (data_off) les autres.
     Appeler avec `lock` tenu."""
@@ -323,10 +386,7 @@ def _on_physical(event):
             ST.log("apc40->observe", "Global (reel)", msg)
             log.info("Page active : %s", ST.pages[matched_switch]["name"])
             send_switch_leds()
-            if ST.real_out is not None:
-                cache = ST.pages[matched_switch]["led_cache"]
-                for n in range(GRID_NOTE_MIN, GRID_NOTE_MAX + 1):
-                    ST.real_out.send_message(cache.get(n, [0x90, n, 0]))
+            refresh_grid()
         elif status in (0x90, 0x80) and note is not None and GRID_NOTE_MIN <= note <= GRID_NOTE_MAX:
             name = ST.pages[ST.current_page]["name"] if ST.pages else "?"
             ST.log("apc40->page", name, msg)
@@ -370,6 +430,7 @@ def apc_watcher(needle, poll_interval=4):
                         ST.apc_connected = True
                         ST.apc_port_name = in_ports[ii]
                         send_switch_leds()
+                        refresh_grid()
                     log.info("APC40 connecte : entree '%s', sortie '%s'", in_ports[ii], out_ports[oi])
                 except Exception:
                     log.exception("Impossible d'ouvrir l'APC40 ('%s') - un autre logiciel l'utilise-t-il en "
@@ -387,6 +448,10 @@ def apc_watcher(needle, poll_interval=4):
                         if h: h.close_port()
                     except Exception:
                         pass
+        try:
+            load_led_defaults()        # relit live.ini s'il a change (Sweetlight l'a enregistre)
+        except Exception:
+            log.exception("Lecture des LED de repos dans le show Sweetlight impossible :")
         time.sleep(poll_interval)
 
 
