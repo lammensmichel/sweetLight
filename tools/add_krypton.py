@@ -45,6 +45,7 @@ KR_OTHER = [c for c in KR_CH.split(",") if c not in ("pan", "upan", "tilt", "uti
 
 # Valeurs DMX (manuel, 16-bit Extended)
 SHUTTER_OPEN, LAMP_ON, LAMP_OFF, RESET = 35, 232, 252, 212
+LAMP_STEP_MS = 5000                       # une lampe toutes les 5 s (recommandation Martin)
 STROBE = {"LENT": 72, "MOYEN": 61, "RAPIDE": 50}           # 50 = rapide ... 72 = lent
 COLORS = [("BLANC", 0), ("ROUGE", 77), ("ORANGE", 110), ("JAUNE", 22),
           ("VERT", 55), ("BLEU", 99), ("VIOLET", 132), ("ROSE", 44)]   # memes colonnes que COULEUR
@@ -95,6 +96,21 @@ def write_scene(fname, ids, chans):
     for fid, _ in ids:
         out += ['      <Fixture id="%d">' % fid] + [chan(n, v) for n, v in chans] + ['      </Fixture>']
     out += ['    </Step>', '  </Steps>', '</Scene>']
+    open(os.path.join(SCENES, fname), "w", encoding="utf-8").write("\n".join(out) + "\n")
+    return fname
+
+
+def write_scene_steps(fname, ids, steps):
+    """steps = [(duree_ms, [canaux de la machine 0, canaux de la machine 1, ...])]."""
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', '', '<Scene>', '  <Fixtures>']
+    out += ['    <Fixture id="%d" name="%s" model="%s"/>' % (fid, nm, KR_MODEL) for fid, nm in ids]
+    out += ['  </Fixtures>', '  <Steps>']
+    for length, per in steps:
+        out.append('    <Step length="%d">' % length)
+        for (fid, _), chans in zip(ids, per):
+            out += ['      <Fixture id="%d">' % fid] + [chan(n, v) for n, v in chans] + ['      </Fixture>']
+        out.append('    </Step>')
+    out += ['  </Steps>', '</Scene>']
     open(os.path.join(SCENES, fname), "w", encoding="utf-8").write("\n".join(out) + "\n")
     return fname
 
@@ -345,13 +361,25 @@ def main():
         f = write_scene("KR_STROBE_%s.scex" % nm, ids, [("shutter", STROBE[nm]), ("dimmer", 255)])
         adds["STROBE"].append((4, c, f, "KR_STROBE_%s" % nm, None, icon("strobe.png"), False))
 
-    # FX : ligne 5 = lampe (decharge : allumer ~5 s avant usage), reset, noir
-    for c, (nm, chans, ic) in enumerate([("LAMPE_ON", [("shutter", LAMP_ON)], "lamp_on.png"),
-                                         ("LAMPE_OFF", [("shutter", LAMP_OFF)], "lamp_off.png"),
-                                         ("RESET", [("shutter", RESET)], None),
-                                         ("NOIR", [("shutter", 0), ("dimmer", 0)], None)], start=1):
-        f = write_scene("KR_%s.scex" % nm, ids, chans)
-        adds["FX"].append((5, c, f, "KR_%s" % nm, None, icon(ic) if ic else None, False))
+    # LAMPE (manuel Martin, "Lamp power") : lamp-on = 228-237 sur le canal 1 ; ne JAMAIS allumer
+    # plusieurs lampes a la fois (pic de courant : disjoncteur / lampes qui ne s'allument pas) -> une
+    # lampe toutes les 5 s, puis obturateur ouvert. Lamp-off et reset : a MAINTENIR 5 s ; une lampe
+    # eteinte ne se rallume pas avant 8 min. Encore mieux : menu du Krypton ALON = DMX (allumage auto,
+    # decale selon l'adresse). Pas de fader Vitesse sur ces scenes (le timing doit rester exact).
+    steps = []
+    for k in range(len(ids)):
+        steps.append((LAMP_STEP_MS, [[("shutter", LAMP_ON if j == k else SHUTTER_OPEN)] for j in range(len(ids))]))
+    steps.append((60000, [[("shutter", SHUTTER_OPEN)] for _ in ids]))
+    lamp = [("LAMPE_ON", write_scene_steps("KR_LAMPE_ON.scex", ids, steps), "lamp_on.png", "KR_LAMPE_ON"),
+            ("LAMPE_OFF", write_scene("KR_LAMPE_OFF.scex", ids, [("shutter", LAMP_OFF)]), "lamp_off.png",
+             "KR_LAMPE_OFF_5s"),
+            ("RESET", write_scene("KR_RESET.scex", ids, [("shutter", RESET)]), None, "KR_RESET_5s")]
+    # FX ligne 5 : lampe, reset, noir ; MANUEL ligne 5 : les memes boutons lampe (reglages de la machine)
+    for c, (nm, f, ic, title) in enumerate(lamp, start=1):
+        adds["FX"].append((5, c, f, title, None, icon(ic) if ic else None, False))
+        adds["MANUEL"].append((5, c, f, title, None, icon(ic) if ic else None, False))
+    f = write_scene("KR_NOIR.scex", ids, [("shutter", 0), ("dimmer", 0)])
+    adds["FX"].append((5, 4, f, "KR_NOIR", None, None, False))
 
     # MOUVEMENT : 14 courbes + centre dans les cases libres, en remplissant d'abord la ligne 3 du
     # bloc gauche (vide chez toi : sinon les lignes 4-5 de ce bloc ne s'affichent pas)

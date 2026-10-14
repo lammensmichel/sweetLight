@@ -96,8 +96,15 @@ Sur l'afficheur de chaque machine : mode **16-bit Extended** (17 canaux) et adre
 |---|---|---|---|---|---|---|
 | Adresse | 281 | 298 | 315 | 332 | 349 | 366 |
 
-Ce sont des lampes à décharge : d'abord **KR_LAMPE_ON** (page FX, ligne 5), attendre quelques
-secondes, puis couleurs / gobos / mouvements.
+Ce sont des lampes à décharge (manuel Martin, « Lamp power ») :
+- **Le plus simple** : dans le menu de chaque Krypton, **ALON = DMX** (« Automatic Lamp On ») : la
+  lampe s'allume toute seule dès qu'elle reçoit du DMX, en décalant les allumages selon l'adresse, et
+  s'éteint 15 min après la perte du signal. Plus besoin de bouton.
+- Sinon **KR_LAMPE_ON** (pages MANUEL et FX, ligne 5) : allume les 6 lampes **une par une, toutes les
+  5 s** (~30 s). Ne jamais allumer toutes les lampes en même temps : le pic de courant peut faire
+  sauter le disjoncteur ou empêcher l'allumage.
+- **KR_LAMPE_OFF_5s** et **KR_RESET_5s** : laisser le bouton actif **5 secondes**. Une lampe éteinte
+  ne peut pas être rallumée avant **8 minutes**.
 
 ### Réserver les adresses dans la box
 Bail DHCP fixe pour le Pi (`192.168.129.47`) et le vieux Mac (`192.168.129.27`) : si elles changent,
