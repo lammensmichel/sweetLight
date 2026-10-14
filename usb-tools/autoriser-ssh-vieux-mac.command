@@ -3,7 +3,7 @@
 # qui travaille dessus) de se connecter en SSH au vieux Mac, sans mot de passe, pour installer et
 # verifier Sweetlight / VirtualHere / Art-Net a distance.
 #   1. active "Session a distance" (serveur SSH de macOS)
-#   2. autorise la cle publique du Mac recent (build/mac-recent.pub, copiee par preparer-cle-usb.command)
+#   2. autorise la cle publique du Mac recent (cles/mac-recent.pub, dans git)
 #   3. affiche l'adresse a donner : ssh <utilisateur>@<adresse>
 # Pour retirer l'acces : supprime la ligne "sweetlight-mac-recent" de ~/.ssh/authorized_keys et
 # decoche Preferences Systeme > Partage > Session a distance.
@@ -15,8 +15,9 @@ LOG="$DIR/logs/ssh-vieux-mac.log"
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" | tee -a "$LOG"; }
 fail() { log "ECHEC : $*"; read -r -p "Entree pour fermer..." _; exit 1; }
 
-PUB="$DIR/build/mac-recent.pub"
-[ -s "$PUB" ] || fail "build/mac-recent.pub absent : relance preparer-cle-usb.command sur le Mac recent."
+PUB="$DIR/cles/mac-recent.pub"
+[ -s "$PUB" ] || PUB="$DIR/build/mac-recent.pub"
+[ -s "$PUB" ] || fail "cle publique du Mac recent absente (usb-tools/cles/mac-recent.pub) : fais un git pull."
 
 log "1. activation de la Session a distance (mot de passe administrateur demande)"
 if sudo systemsetup -getremotelogin 2>/dev/null | grep -qi ": On"; then
