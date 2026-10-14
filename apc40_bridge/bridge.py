@@ -727,7 +727,8 @@ class Handler(BaseHTTPRequestHandler):
                     "current_page": ST.current_page,
                     "pages": [{"name": p["name"], "device": p["device"], "note": p["note"],
                                "channel": p["channel"], "data_on": p["data_on"],
-                               "data_off": p["data_off"]} for p in ST.pages],
+                               "data_off": p["data_off"], "sl_device": p.get("sl_device", p["device"])}
+                              for p in ST.pages],
                     "events": list(ST.events),
                     "apc_connected": ST.apc_connected,
                     "apc_port_name": ST.apc_port_name,
