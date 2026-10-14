@@ -10,24 +10,144 @@
     <Fixture id="1791498425" name="MAC250_KRYPTON #6" model="MAC250_KRYPTON"/>
   </Fixtures>
   <Steps>
-    <Step length="500">
+    <Step length="5000">
       <Fixture id="1791498420">
         <Channel index="0" name="shutter" value="232"/>
+      </Fixture>
+      <Fixture id="1791498421">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498422">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498423">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498424">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498425">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+    </Step>
+    <Step length="5000">
+      <Fixture id="1791498420">
+        <Channel index="0" name="shutter" value="35"/>
       </Fixture>
       <Fixture id="1791498421">
         <Channel index="0" name="shutter" value="232"/>
       </Fixture>
       <Fixture id="1791498422">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498423">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498424">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498425">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+    </Step>
+    <Step length="5000">
+      <Fixture id="1791498420">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498421">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498422">
         <Channel index="0" name="shutter" value="232"/>
+      </Fixture>
+      <Fixture id="1791498423">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498424">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498425">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+    </Step>
+    <Step length="5000">
+      <Fixture id="1791498420">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498421">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498422">
+        <Channel index="0" name="shutter" value="35"/>
       </Fixture>
       <Fixture id="1791498423">
         <Channel index="0" name="shutter" value="232"/>
       </Fixture>
       <Fixture id="1791498424">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498425">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+    </Step>
+    <Step length="5000">
+      <Fixture id="1791498420">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498421">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498422">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498423">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498424">
         <Channel index="0" name="shutter" value="232"/>
       </Fixture>
       <Fixture id="1791498425">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+    </Step>
+    <Step length="5000">
+      <Fixture id="1791498420">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498421">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498422">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498423">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498424">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498425">
         <Channel index="0" name="shutter" value="232"/>
+      </Fixture>
+    </Step>
+    <Step length="60000">
+      <Fixture id="1791498420">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498421">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498422">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498423">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498424">
+        <Channel index="0" name="shutter" value="35"/>
+      </Fixture>
+      <Fixture id="1791498425">
+        <Channel index="0" name="shutter" value="35"/>
       </Fixture>
     </Step>
   </Steps>
