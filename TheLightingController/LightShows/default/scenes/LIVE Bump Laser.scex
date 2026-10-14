@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1736355282" name="laser rgb" model="laser rgb"/>
+  </Fixtures>
+  <Steps>
+    <Step length="500">
+      <Fixture id="1736355282">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="red" value="0"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="30"/>
+        <Channel index="7" name="pattern selection" value="40"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>

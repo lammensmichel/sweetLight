@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1783985303" name="machine étincelles" model="machine étincelles"/>
+    <Fixture id="1783985304" name="machine étincelles #2" model="machine étincelles"/>
+    <Fixture id="1783985305" name="machine étincelles #3" model="machine étincelles"/>
+  </Fixtures>
+  <Steps>
+    <Step length="500">
+      <Fixture id="1783985303">
+        <Channel index="0" name="dimmer" value="255" fade="1"/>
+        <Channel index="2" name="Heating" value="100"/>
+      </Fixture>
+      <Fixture id="1783985304">
+        <Channel index="0" name="dimmer" value="255" fade="1"/>
+        <Channel index="2" name="Heating" value="100"/>
+      </Fixture>
+      <Fixture id="1783985305">
+        <Channel index="0" name="dimmer" value="255" fade="1"/>
+        <Channel index="2" name="Heating" value="100"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>
