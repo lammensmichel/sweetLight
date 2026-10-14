@@ -161,7 +161,11 @@ def main():
     new = []
     for (line, col), (title, curve, trans, pts) in zip(free, NEW):
         write_curve(curve, trans, pts)
-        img = thumbnail(curve)
+        try:
+            img = thumbnail(curve)
+        except ImportError:                    # pas de Pillow (vieux Mac) : vignette deja dans le depot
+            img = os.path.join(ASSETS, "moves", curve + ".png")
+            if not os.path.isfile(img): die("Pillow absent et vignette %s introuvable" % img)
         f = write_gpj("MV_TOUT_" + title, curve, trans, pts, fx)
         new.append(button(line, col, f, "TOUT_" + title, img))
     allb = keep + new
