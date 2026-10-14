@@ -9,6 +9,7 @@ Grille 5 x 8 = les 40 pads de l'APC40 (meme case a l'ecran et sur l'APC40) :
   L4  chenillards : un par un, aller-retour, remplissage, centre->ext, ext->centre, deux par deux,
       vague, chenillard arc-en-ciel
   L5  effets de couleur : arc-en-ciel, arc-en-ciel decale, police, feu, disco, etoiles, fondu, aleatoire
++ page STROBE ligne 5 : ADJ_STROBE_LENT / MOYEN / RAPIDE (comme les autres familles)
 
 Lignes 3-4 (sauf blinder / chenillard arc-en-ciel) ne pilotent QUE l'intensite (+ strobe) : elles
 prennent la couleur choisie en L1/L2 (ROUGE puis CHENILLARD = chenillard rouge). Les effets animes
@@ -159,6 +160,41 @@ def button(line, col, fname, title, rgb, anim):
     return s
 
 
+def strobe_page(fx):
+    """Page STROBE, ligne 5 : strobe ADJ lent / moyen / rapide (comme les autres familles, L1-L4).
+    Intensite + strobe seulement : garde la couleur choisie. MIDI device 4 (page STROBE du pont)."""
+    icon = os.path.join(os.path.dirname(SCRIPT_DIR), "assets", "icons", "strobe.png")
+    t = open(LIVE, encoding="utf-8-sig").read()
+    m = re.search(r"(?m)^\[page(\d+)\]\nname = STROBE\n", t)
+    if not m: return
+    pn = m.group(1)
+    nxt = re.compile(r"(?m)^\[(?!page%s_button)" % pn).search(t, m.end())
+    start, end = m.start(), (nxt.start() if nxt else len(t))
+    seg = t[start:end]
+    head = re.match(r"(?ms)^\[page%s\]\n(.*?)(?=^\[page%s_button|\Z)" % (pn, pn), seg).group(1)
+    keep = [b for b in re.findall(r"(?ms)^\[page%s_button\d+\]\n(.*?)(?=^\[|\Z)" % pn, seg)
+            if not re.search(r"(?m)^name = ADJFX_", b)]
+    busy = {(int(re.search(r"(?m)^line = (\d+)", b).group(1)), int(re.search(r"(?m)^column = (\d+)", b).group(1)))
+            for b in keep}
+    new = []
+    for col, (nm, v) in enumerate([("LENT", 40), ("MOYEN", 120), ("RAPIDE", 220)], start=1):
+        if (5, col) in busy: continue
+        f = write_scene("ADJFX_ADJ_STROBE_%s.scex" % nm, fx, [(500, [{"dimmer": 255, "strobe_effect": v}] * len(fx))])
+        note = col - 1                                    # ligne 5 : notes 0-7
+        new.append("line = 5\ncolumn = %d\nname = %s\ntitle = ADJ_STROBE_%s\nimgpath = %s\nmasterspeedfader = 0\n"
+                   "trigger_midi_device = 4\ntrigger_midi_channel = 1\ntrigger_midi_type = 0\ntrigger_midi_note = %d\n"
+                   "trigger_midi_control = 0\ntrigger_midiout_device = 4\ntrigger_midiout_channel = 1\n"
+                   "trigger_midiout_type = 0\ntrigger_midiout_note = %d\ntrigger_midiout_data = 3\n"
+                   "trigger_midiout_data_off = 1\n" % (col, f, nm, icon, note, note))
+    allb = keep + new
+    head = re.sub(r"(?m)^nb_buttons = \d+", "nb_buttons = %d" % len(allb), head)
+    t = t[:start] + "[page%s]\n%s" % (pn, head) + "".join(
+        "[page%s_button%d]\n%s" % (pn, k, b) for k, b in enumerate(allb, 1)) + t[end:]
+    raw = open(LIVE, "rb").read(); bom = raw.startswith(b"\xef\xbb\xbf")
+    open(LIVE, "wb").write((b"\xef\xbb\xbf" if bom else b"") + t.encode("utf-8"))
+    print("  page STROBE : %d strobes ADJ (ligne 5)" % len(new))
+
+
 def main():
     if not os.path.isfile(LIVE): sys.exit("add_adj_effets : introuvable : " + LIVE)
     if os.path.realpath(BASE).startswith(os.path.realpath(os.path.expanduser("~/TheLightingController")) + os.sep):
@@ -204,6 +240,7 @@ def main():
     t = t[:start] + "[page%s]\n%s" % (pn, head) + "".join(
         "[page%s_button%d]\n%s" % (pn, k, b) for k, b in enumerate(allb, 1)) + t[end:]
     open(LIVE, "wb").write((b"\xef\xbb\xbf" if bom else b"") + t.encode("utf-8"))
+    strobe_page(fx)
     print("add_adj_effets : %d PAR ADJ, %d boutons existants ranges, %d couleurs/effets ajoutes" %
           (len(fx), sum(1 for b in keep if re.search(r"(?m)^name = (.*)$", b).group(1) in MOVE), len(new)))
 

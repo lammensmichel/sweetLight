@@ -29,6 +29,7 @@ PAGE = "COULEUR+"
 PAGE_DEVICE = 8          # 9e peripherique MIDI de Sweetlight (P1..P7 = 0..6, APC40 = 7)
 
 COMPACT, LYRE, MINIBEAM, KR = "JB systems Accu-Compact", "Lyre Ali express", "minibeamstpotled", "MAC250_KRYPTON"
+ADJ = "par adj "                         # PAR ADJ : seulement dans les boutons TOUT_* (leur page ADJ a ses couleurs)
 
 # (nom, Compact RGBWA, Lyre RGBW, Minibeam (rainbow_color, dimmer), Krypton color, couleur bouton)
 # Minibeam : roue a positions fixes (generate_page.MINIBEAM_COLOR_VAL) -> la plus proche.
@@ -77,6 +78,12 @@ def lyre_c(c):
 def minibeam_c(c):
     val, dim = c
     return [ch(5, "dimmer", dim), ch(7, "rainbow_color", val), ch(8, "gobo", 0)]
+
+
+def adj_c(c):  # meme melange que le Compact (R, V, B, ambre ; pas de blanc)
+    r, g, b, w, a = c
+    return [ch(0, "red", r), ch(1, "green", g), ch(2, "blue", b), ch(3, "amber", a), ch(4, "dimmer", 255),
+            ch(5, "strobe_effect", 0)]
 
 
 def kr_c(v):  # canaux 16-bit Extended (cf add_krypton.py)
@@ -154,19 +161,20 @@ def main():
         if subprocess.call([os.path.join(SCRIPT_DIR, "save_show.sh"), "Sauvegarde avant add_couleur_plus.py"]) != 0:
             die("sauvegarde impossible : rien n'a ete modifie")
     fx = fixtures_by_model()
-    fam = [(COMPACT, compact_c, 1), (LYRE, lyre_c, 2), (MINIBEAM, minibeam_c, 3), (KR, kr_c, 4)]
+    fam = [(COMPACT, compact_c, 1), (LYRE, lyre_c, 2), (MINIBEAM, minibeam_c, 3), (KR, kr_c, 4), (ADJ, adj_c, None)]
     present = [(m, f, ln) for m, f, ln in fam if fx.get(m)]
     for m, _, _ in fam:
         if not fx.get(m): print("  (pas de %s dans ce show : ligne laissee vide)" % m)
     for f in os.listdir(SCENES):
         if f.startswith("CP_"): os.remove(os.path.join(SCENES, f))
 
-    idx = {COMPACT: 1, LYRE: 2, MINIBEAM: 3, KR: 4}
+    idx = {COMPACT: 1, LYRE: 2, MINIBEAM: 3, KR: 4, ADJ: 1}       # ADJ : couleur du Compact
     btns = []
     # colonnes 1-5 : couleurs en plus, une ligne par machine + ligne 5 = toutes
     for c, row in enumerate(EXTRA, start=1):
         nm, rgb = row[0], row[5]
         for m, func, ln in present:
+            if ln is None: continue                      # pas de ligne a part (ADJ) : seulement TOUT_*
             short = {COMPACT: "COMPACT", LYRE: "LYRE", MINIBEAM: "MINIBEAM", KR: "KR"}[m]
             f = write_scene("CP_%s_%s.scex" % (short, nm), [(m, fx[m], func(row[idx[m]]))])
             btns.append(button(ln, c, f, "%s_%s" % (short, nm), rgb))

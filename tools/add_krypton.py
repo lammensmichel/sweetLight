@@ -62,7 +62,10 @@ GOBOS = [("OUVERT", 46, "kr_open")] + [("GOBO%d" % k, v, "kr_g%d" % k)
 GOBO_ROT = [("ROT_D_LENT", 15), ("ROT_D_MOYEN", 60), ("ROT_D_RAPIDE", 120), ("ROT_STOP", 0),
             ("ROT_G_LENT", 245), ("ROT_G_MOYEN", 190), ("ROT_G_RAPIDE", 135), ("SECOUE", None)]
 PRISM = [("PRISME_OFF", 0), ("PRISME", 84), ("PRISME_ROT_LENT", 75), ("PRISME_ROT_RAPIDE", 25)]
-FOCUS = [("FOCUS_LOIN", 0), ("FOCUS_MOYEN", 110), ("FOCUS_PRES", 220)]
+# Boutons-faders relies a un fader physique de l'APC40 : titre -> (canal MIDI, controle). Les faders
+# de piste envoient le CC 7 sur le canal 1-8 ; le 8 est libre (3-7 : hazer, rotation, arc-en-ciel).
+FADER_CC = {"KR_FOCUS": (8, 7)}
+APC_DEVICE = 7                           # l'APC40 lui-meme dans la liste MIDI de Sweetlight
 
 # Courbes de la page MOUVEMENT (memes que les lyres/minibeams), amplitude identique
 MOVES = [("circle_cw", "CERCLE"), ("eight_small", "HUIT_PETIT"), ("eight", "HUIT"), ("wave", "VAGUE"),
@@ -209,6 +212,14 @@ def button_block(page, num, line, col, fname, title, rgb=None, img=None, speed=F
           "trigger_midiout_channel = 1", "trigger_midiout_type = 0", "trigger_midiout_note = %d" % note,
           "trigger_midiout_data = %d" % on, "trigger_midiout_data_off = %d" % off]
     if speed: L += ["speed_slider = yes", "preset_step = 5"]
+    if title in FADER_CC:                     # bouton-fader pilote par un fader physique de l'APC40
+        ch, cc = FADER_CC[title]
+        L = [l for l in L if not l.startswith(("trigger_midi", "masterspeedfader"))]
+        L += ["trigger_midi_device = %d" % APC_DEVICE, "trigger_midi_channel = %d" % ch, "trigger_midi_type = 1",
+              "trigger_midi_note = %d" % cc, "trigger_midi_control = 0", "trigger_midiout_device = %d" % APC_DEVICE,
+              "trigger_midiout_channel = %d" % ch, "trigger_midiout_type = 1", "trigger_midiout_note = %d" % cc,
+              "trigger_midiout_data = -1", "trigger_midiout_data_off = -1", "fade_in = yes", "fader = yes",
+              "preset_step = 128"]
     return L
 
 
@@ -352,9 +363,11 @@ def main():
     for c, (nm, v) in enumerate(PRISM, start=1):
         f = write_scene("KR_%s.scex" % nm, ids, [("prism", v)])
         adds["MANUEL"].append((3, c, f, "KR_%s" % nm, None, None, False))
-    for c, (nm, v) in enumerate(FOCUS, start=1):
-        f = write_scene("KR_%s.scex" % nm, ids, [("focus", v), ("focus_fine", 0)])
-        adds["MANUEL"].append((4, c, f, "KR_%s" % nm, None, None, False))
+    # Focus : un bouton-FADER (comme HAZER_FOG_STEP) - scene a 2 pas, le curseur glisse de l'un a
+    # l'autre : pres (2 m, 255) -> loin (infini, 0). Pilote par le fader de piste 8 de l'APC40.
+    f = write_scene_steps("KR_FOCUS.scex", ids, [(500, [[("focus", 255), ("focus_fine", 255)] for _ in ids]),
+                                                 (500, [[("focus", 0), ("focus_fine", 0)] for _ in ids])])
+    adds["MANUEL"].append((4, 1, f, "KR_FOCUS", None, None, False))
 
     # STROBE : ligne 4 = lent / moyen / rapide (comme les 3 autres familles)
     for c, nm in enumerate(["LENT", "MOYEN", "RAPIDE"], start=1):
