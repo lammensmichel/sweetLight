@@ -751,6 +751,8 @@ def check_port_free(port):
 
 class DualStackServer(ThreadingHTTPServer):
     def handle_error(self, request, client_address):
+        if isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError)):
+            return  # le navigateur (ou start.command) a raccroche avant la reponse : sans gravite
         log.error("Erreur en traitant une requete de l'interface web (%s) :\n%s",
                   client_address[0], traceback.format_exc().rstrip())
 
