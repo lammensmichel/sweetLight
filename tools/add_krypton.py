@@ -10,7 +10,7 @@ a deja ajoute (boutons/scenes/generateurs "KR_*", fixtures MAC250_KRYPTON) puis 
 Ce qu'il ajoute (meme logique que les autres machines) :
   - 6 fixtures MAC250_KRYPTON (mode 16-bit Extended, 17 canaux) aux adresses KR_ADDR,
     profil assets/fixtures/MAC250_KRYPTON.txt, position dans la vue 2D
-  - scenes KR_* : les 13 couleurs de la roue (+ rotation auto), gobos (+ rotation), prisme, focus, strobe, lampe on/off, reset
+  - scenes KR_* : couleurs de la roue (8 ici + 5 sur COULEUR+), gobos (+ rotation), prisme, focus, strobe, lampe on/off, reset
   - generateurs KR_*.gpj : les 15 courbes pan/tilt de la page MOUVEMENT
   - boutons dans les pages COULEUR, GOBO, MANUEL, STROBE, FX, MOUVEMENT (cases libres), avec MIDI
     APC40 (device = page, note = (5-ligne)*8 + colonne-1, LED) comme generate_page.py
@@ -250,14 +250,14 @@ def main():
     on = [("shutter", SHUTTER_OPEN), ("dimmer", 255), ("dimmer_fine", 0)]
     adds = {p: [] for p in PAGE_DEVICE}
 
-    # COULEUR : ligne 5 = les 8 couleurs (memes colonnes que les autres machines) ;
-    # ligne 4 col 4-8 = les 5 autres filtres de la roue (toute la roue est donc disponible)
+    # COULEUR : ligne 5 = les 8 couleurs (memes colonnes que les autres machines) ; ligne 4 col 4 =
+    # roue en rotation (a cote des arc-en-ciel). Les 5 autres filtres (CTC, bleus, magenta, vert
+    # fonce) sont sur la page COULEUR+ avec ceux des autres machines (tools/add_couleur_plus.py).
     for c, (nm, v) in enumerate(COLORS, start=1):
         f = write_scene("KR_COULEUR_%s.scex" % nm, ids, on + [("color", v), ("color_fine", 0)])
         adds["COULEUR"].append((5, c, f, "KR_COULEUR_%s" % nm, COLOR_RGB[nm], None, False))
-    for c, (nm, v) in enumerate(COLORS_EXTRA, start=4):
-        f = write_scene("KR_COULEUR_%s.scex" % nm, ids, on + [("color", v), ("color_fine", 0)])
-        adds["COULEUR"].append((4, c, f, "KR_COULEUR_%s" % nm, COLOR_RGB[nm], None, False))
+    f = write_scene("KR_COULEUR_AUTO.scex", ids, on + [("color", COLOR_AUTO)])
+    adds["COULEUR"].append((4, 4, f, "KR_COULEUR_AUTO", None, None, False))
 
     # GOBO : ligne 2 = ouvert + 7 gobos (vraies images) ; ligne 3 = rotations
     for c, (nm, v, im) in enumerate(GOBOS, start=1):
@@ -281,12 +281,11 @@ def main():
         f = write_scene("KR_STROBE_%s.scex" % nm, ids, [("shutter", STROBE[nm]), ("dimmer", 255)])
         adds["STROBE"].append((4, c, f, "KR_STROBE_%s" % nm, None, icon("strobe.png"), False))
 
-    # FX : ligne 5 = lampe (decharge : allumer ~5 s avant usage), reset, noir, roue en rotation
+    # FX : ligne 5 = lampe (decharge : allumer ~5 s avant usage), reset, noir
     for c, (nm, chans, ic) in enumerate([("LAMPE_ON", [("shutter", LAMP_ON)], "lamp_on.png"),
                                          ("LAMPE_OFF", [("shutter", LAMP_OFF)], "lamp_off.png"),
                                          ("RESET", [("shutter", RESET)], None),
-                                         ("NOIR", [("shutter", 0), ("dimmer", 0)], None),
-                                         ("COULEUR_AUTO", on + [("color", COLOR_AUTO)], None)], start=1):
+                                         ("NOIR", [("shutter", 0), ("dimmer", 0)], None)], start=1):
         f = write_scene("KR_%s.scex" % nm, ids, chans)
         adds["FX"].append((5, c, f, "KR_%s" % nm, None, icon(ic) if ic else None, False))
 
