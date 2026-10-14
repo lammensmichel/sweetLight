@@ -35,7 +35,8 @@ page 1 = device 0, page 2 = device 1, ... Le device suivant (= nombre de pages) 
 utilise directement par Sweetlight pour les faders/changement de page (REAL_APC_DEVICE dans
 generate_page.py doit valoir le meme nombre de pages).
 
-Lancement : python3 apc40_bridge.py [nom_a_chercher_dans_les_ports] [--http-port 8090]
+Lancement : apc40_bridge/start.command (service macOS + journal logs/bridge.log), ou a la main :
+python3 -u bridge.py [nom_a_chercher_dans_les_ports] [--http-port 8090]
 Par defaut cherche "APC40" dans le nom des ports MIDI disponibles.
 """
 import sys
@@ -46,18 +47,46 @@ import threading
 import argparse
 from collections import deque
 import socket
+import logging
+import platform
+import traceback
+import subprocess
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+# Journal : tout passe par `log` -> sortie standard, sans tampon (lancer avec python3 -u ; start.command
+# / le LaunchAgent redirigent vers apc40_bridge/logs/bridge.log). Une ligne = date, niveau, message ;
+# les erreurs ont leur trace complete.
+log = logging.getLogger("apc40_bridge")
+_h = logging.StreamHandler(sys.stdout)
+_h.setFormatter(logging.Formatter("%(asctime)s %(levelname)-7s %(message)s", "%Y-%m-%d %H:%M:%S"))
+log.addHandler(_h)
+log.setLevel(logging.INFO)
+
+
+def _log_uncaught(exc_type, exc, tb):
+    log.critical("ERREUR NON GEREE - le pont va s'arreter (le LaunchAgent le relance) :\n%s",
+                 "".join(traceback.format_exception(exc_type, exc, tb)).rstrip())
+
+
+def _log_thread_crash(args):
+    log.critical("ERREUR NON GEREE dans le thread %s :\n%s", args.thread.name if args.thread else "?",
+                 "".join(traceback.format_exception(args.exc_type, args.exc_value, args.exc_traceback)).rstrip())
+
+
+sys.excepthook = _log_uncaught
+threading.excepthook = _log_thread_crash
 
 # Etat (liste des pages + leurs bindings note/canal), reecrit a chaque ajout/retrait/rebind depuis
 # l'interface web. Dans le repo (versionne, suit le show d'un Mac a l'autre) ; l'ancien emplacement
 # hors repo n'est plus lu que pour migrer.
-CONFIG_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "apc40_pages.json")
+CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pages.json")
 OLD_CONFIG_PATH = os.path.expanduser("~/.apc40_bridge_state.json")
 
 try:
     import rtmidi
 except ImportError:
-    print("Il manque python-rtmidi : pip3 install python-rtmidi")
+    log.critical("Il manque python-rtmidi (%s) : lance apc40_bridge/start.command, ou %s -m pip install python-rtmidi",
+                 sys.executable, sys.executable)
     sys.exit(1)
 
 DEFAULT_PAGES = ["DJ LIVE", "COULEUR", "GOBO", "MANUEL", "STROBE", "FX", "MOUVEMENT"]
@@ -150,6 +179,12 @@ def make_led_cb(page):
     # Lie a la page elle-meme (dict), pas a son index : l'index change quand on retire une page
     # placee avant elle.
     def cb(event, _data=None):
+        try:
+            _cb(event)
+        except Exception:
+            log.exception("Erreur en renvoyant une LED de Sweetlight (page '%s') :", page["name"])
+
+    def _cb(event):
         msg, _dt = event
         with lock:
             if page not in ST.pages:
@@ -171,7 +206,7 @@ def save_config():
         with open(CONFIG_PATH, 'w', encoding='utf-8') as fh:
             json.dump(data, fh, indent=2)
     except Exception as e:
-        print("Impossible de sauvegarder l'etat (%s) :" % CONFIG_PATH, e)
+        log.error("Impossible de sauvegarder les pages dans %s : %s", CONFIG_PATH, e)
 
 
 def load_config():
@@ -181,7 +216,7 @@ def load_config():
                 with open(path, encoding='utf-8') as fh:
                     return json.load(fh).get("pages")
             except Exception as e:
-                print("Impossible de charger l'etat sauvegarde (%s) :" % path, e)
+                log.error("Fichier de pages illisible (%s) : %s - pages par defaut utilisees", path, e)
     return None
 
 
@@ -240,6 +275,13 @@ def send_switch_leds():
 
 
 def on_physical(event, _data=None):
+    try:
+        _on_physical(event)
+    except Exception:
+        log.exception("Erreur en traitant un message de l'APC40 %s :", event[0] if event else "?")
+
+
+def _on_physical(event):
     msg, _dt = event
     if not msg:
         return
@@ -259,6 +301,8 @@ def on_physical(event, _data=None):
             if target != "new" and 0 <= target < len(ST.pages):
                 ST.pages[target]["note"], ST.pages[target]["channel"] = note, chan
             ST.log("apc40->appris", "Apprendre", msg)
+            log.info("Apprendre : %s <- canal %d, data %d",
+                     "nouvelle page" if target == "new" else "page '%s'" % ST.pages[target]["name"], chan, note)
             if target != "new":
                 send_switch_leds()
                 threading.Thread(target=save_config, daemon=True).start()
@@ -277,6 +321,7 @@ def on_physical(event, _data=None):
             # pas chaque bouton individuellement).
             ST.current_page = matched_switch
             ST.log("apc40->observe", "Global (reel)", msg)
+            log.info("Page active : %s", ST.pages[matched_switch]["name"])
             send_switch_leds()
             if ST.real_out is not None:
                 cache = ST.pages[matched_switch]["led_cache"]
@@ -302,11 +347,13 @@ def apc_watcher(needle, poll_interval=4):
     while True:
         probe_in, probe_out = rtmidi.MidiIn(), rtmidi.MidiOut()
         in_ports, out_ports = probe_in.get_ports(), probe_out.get_ports()
-        if first:
-            print("Entrees MIDI disponibles :", in_ports)
-            print("Sorties MIDI disponibles :", out_ports)
-            first = False
         ii, oi = find_port(in_ports, needle), find_port(out_ports, needle)
+        if first:
+            log.info("Ports MIDI vus au demarrage - entrees : %s | sorties : %s", in_ports or "aucune", out_ports or "aucune")
+            if ii is None or oi is None:
+                log.warning("APC40 introuvable (recherche de '%s' dans les noms ci-dessus) : branche-le, "
+                            "le pont le detecte tout seul (verification toutes les %d s).", needle, poll_interval)
+            first = False
         with lock:
             was_connected = ST.apc_connected
         if ii is not None and oi is not None:
@@ -323,12 +370,13 @@ def apc_watcher(needle, poll_interval=4):
                         ST.apc_connected = True
                         ST.apc_port_name = in_ports[ii]
                         send_switch_leds()
-                    print("APC40 physique trouve : IN[%d]=%s  OUT[%d]=%s" % (ii, in_ports[ii], oi, out_ports[oi]))
-                except Exception as e:
-                    print("Erreur a l'ouverture de l'APC40 :", e)
+                    log.info("APC40 connecte : entree '%s', sortie '%s'", in_ports[ii], out_ports[oi])
+                except Exception:
+                    log.exception("Impossible d'ouvrir l'APC40 ('%s') - un autre logiciel l'utilise-t-il en "
+                                  "exclusivite ? Nouvel essai dans %d s.", in_ports[ii], poll_interval)
         else:
             if was_connected:
-                print("APC40 introuvable (debranche ?) - nouvelle tentative en boucle.")
+                log.warning("APC40 deconnecte (debranche ?) - en attente de rebranchement.")
                 with lock:
                     old_in, old_out = ST.real_in, ST.real_out
                     ST.real_in = ST.real_out = None
@@ -583,6 +631,11 @@ class Handler(BaseHTTPRequestHandler):
         pass  # silence les logs http par defaut
 
     def _json(self, obj, code=200):
+        if getattr(self, "_req", None):  # action de l'interface (POST) : tracee dans le journal
+            path, data = self._req
+            (log.info if code < 400 else log.warning)("Interface web : %s %s -> %s %s", path,
+                                                      json.dumps(data, ensure_ascii=False), code,
+                                                      json.dumps(obj, ensure_ascii=False))
         body = json.dumps(obj).encode('utf-8')
         self.send_response(code)
         self.send_header('Content-Type', 'application/json')
@@ -624,6 +677,7 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(length) or b'{}')
         except Exception:
             data = {}
+        self._req = (self.path, data)
         if self.path == '/pages/add':
             name = str(data.get("name", "")).strip()
             try:
@@ -641,6 +695,7 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 idx = add_page(name, note=note, channel=channel, data_on=d_on, data_off=d_off)
             except Exception as e:
+                log.exception("Echec de la creation de la page '%s' (ports MIDI virtuels) :", name)
                 self._json({"ok": False, "error": str(e)}, 500)
                 return
             self._json({"ok": True, "index": idx})
@@ -677,7 +732,25 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": "not found"}, 404)
 
 
+def check_port_free(port):
+    """macOS laisse ouvrir '::' sur un port qu'un autre programme tient deja sur 127.0.0.1 : le pont
+    demarrerait, mais http://localhost:<port> arriverait chez l'autre programme. On teste donc
+    explicitement 127.0.0.1 et ::1 avant d'ouvrir le serveur."""
+    for family, addr in ((socket.AF_INET, "127.0.0.1"), (socket.AF_INET6, "::1")):
+        sock = socket.socket(family, socket.SOCK_STREAM)
+        try:
+            sock.bind((addr, port))
+        except OSError as e:
+            raise OSError(e.errno, "%s:%d deja pris (%s)" % (addr, port, e.strerror))
+        finally:
+            sock.close()
+
+
 class DualStackServer(ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        log.error("Erreur en traitant une requete de l'interface web (%s) :\n%s",
+                  client_address[0], traceback.format_exc().rstrip())
+
     # Ecoute en IPv6 ET IPv4 : "localhost" peut se resoudre en ::1 (Safari...), pas seulement 127.0.0.1.
     address_family = socket.AF_INET6
 
@@ -692,35 +765,58 @@ def main():
     ap.add_argument("--http-port", type=int, default=8090)
     args = ap.parse_args()
 
+    log.info("===== Demarrage du pont APC40 (PID %d) =====", os.getpid())
+    log.info("Python %s (%s) | python-rtmidi %s | macOS %s", platform.python_version(), sys.executable,
+             getattr(rtmidi, "__version__", "?"), platform.mac_ver()[0] or platform.platform())
+    log.info("Fichier des pages : %s", CONFIG_PATH)
+    # Port web verifie avant de creer les ports MIDI : en cas d'echec, Sweetlight ne voit rien bouger.
+    try:
+        check_port_free(args.http_port)
+        server = DualStackServer(('::', args.http_port), Handler)
+    except OSError as e:
+        who = ""
+        try:
+            who = subprocess.run(["lsof", "-nP", "-iTCP:%d" % args.http_port, "-sTCP:LISTEN"],
+                                 capture_output=True, text=True, timeout=5).stdout.strip()
+        except Exception:
+            pass
+        log.critical("Impossible d'ouvrir l'interface web sur le port %d : %s.\n%s\n"
+                     "-> Ferme le programme qui utilise ce port (ci-dessus), ou lance le pont avec "
+                     "--http-port <autre port>.", args.http_port, e,
+                     ("Programme qui occupe deja ce port :\n" + who) if who else "(aucun detail lsof)")
+        sys.exit(2)
+
     saved = load_config()
     if saved:
-        print("Etat precedent charge depuis %s (%d pages)." % (CONFIG_PATH, len(saved)))
+        log.info("%d pages chargees : %s", len(saved), ", ".join(p["name"] for p in saved))
         for p in saved:
             add_page(p["name"], note=p.get("note", DEFAULT_SWITCH_NOTE), channel=p.get("channel"),
                      data_on=p.get("data_on", DEFAULT_DATA_ON), data_off=p.get("data_off", DEFAULT_DATA_OFF),
                      _save=False)
         save_config()  # (re)cree apc40_pages.json dans le repo, y compris apres migration
     else:
+        log.warning("Aucune page sauvegardee : creation des %d pages par defaut.", len(DEFAULT_PAGES))
         for i, name in enumerate(DEFAULT_PAGES, start=1):
             add_page(name, note=DEFAULT_SWITCH_NOTE, channel=i, _save=False)
         save_config()
+    log.info("Ports MIDI virtuels crees pour Sweetlight : %s",
+             ", ".join("SweetLight-P%d-%s" % (p["device"] + 1, p["name"]) for p in ST.pages))
 
     # Le serveur web demarre toujours, meme si l'APC40 n'est pas (encore) branche : c'est le seul
     # moyen de superviser/diagnostiquer l'etat de connexion depuis l'interface.
-    server = DualStackServer(('::', args.http_port), Handler)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    print("Interface web : http://localhost:%d" % args.http_port)
+    threading.Thread(target=server.serve_forever, daemon=True, name="web").start()
+    log.info("Interface web : http://localhost:%d", args.http_port)
 
     # Recherche/(re)connexion de l'APC40 en tache de fond, en boucle - jamais de sys.exit() ici :
     # le pont doit rester joignable (et pret a se brancher tout seul) meme sans l'APC40.
-    threading.Thread(target=apc_watcher, args=(args.needle,), daemon=True).start()
+    threading.Thread(target=apc_watcher, args=(args.needle,), daemon=True, name="apc40").start()
 
-    print("Pont actif (page active : %s). Ctrl+C pour arreter." % ST.pages[0]["name"])
+    log.info("Pont actif (page active : %s).", ST.pages[0]["name"] if ST.pages else "aucune")
     try:
         while True:
             time.sleep(1)
     except KeyboardInterrupt:
-        print("Arret.")
+        log.info("Arret demande (Ctrl+C).")
 
 
 if __name__ == "__main__":

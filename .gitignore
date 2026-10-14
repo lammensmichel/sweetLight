@@ -4,3 +4,5 @@ __pycache__/
 *.log
 live.ini.bak*
 *.OLD
+apc40_bridge/logs/
+apc40_bridge/.venv/

@@ -73,8 +73,12 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   ad-hoc du script — utile pour retrouver ce qui a changé après une manip dans l'appli, y compris
   a posteriori si quelque chose semble perdu.
 - **Sauvegarde Sweetlight dans git** : `tools/save_show.sh` copie tout `~/TheLightingController` (shows + `param.ini`)
-  dans `TheLightingController/` de ce repo et commite. Appelé automatiquement par `generate_page.py` avant
+  (+ `apc40_bridge/pages.json`) dans `TheLightingController/` de ce repo et commite. Appelé automatiquement par `generate_page.py` avant
   d'écrire dans un show réel (abandon si la sauvegarde échoue). `SAVE_SHOW_PUSH=1` pour pousser.
+- **Pont MIDI APC40 ↔ Sweetlight** : tout dans `apc40_bridge/` — `bridge.py` (le programme), `pages.json`
+  (pages, réécrit par l'interface web http://localhost:8090), **`start.command`** = le seul fichier à lancer
+  (installe/relance le service macOS `com.sweetlight.apc40bridge`), journal `apc40_bridge/logs/bridge.log`
+  (hors git). Après toute modif de `bridge.py` : relancer `apc40_bridge/start.command --no-open`.
 - **`generate_page.py` est la source unique de vérité** : ne **jamais** éditer les fichiers générés (`.scex`, `.gpj`, `live.ini`) à la main ; modifier le script puis régénérer.
 - Toujours **valider sur la copie `v1/`** avant d'appliquer au show réel (`Summer_stromming`).
 - Les valeurs DMX (couleurs, strobes, gobos) se règlent **par essais** ; les messages de commit historiques documentent ces calages — les consulter avant de retoucher une valeur.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sauvegarde TOUT ~/TheLightingController (shows + param.ini = reglages Sweetlight, dont la config
-# MIDI) et les pages du pont APC40 (apc40_pages.json) dans ce repo, dossier TheLightingController/, puis fait un commit git. Permet de retrouver
+# MIDI) et les pages du pont APC40 (apc40_bridge/pages.json) dans ce repo, dossier TheLightingController/, puis fait un commit git. Permet de retrouver
 # une version anterieure (git log / git checkout) et de tout recuperer sur un autre Mac (git clone).
 #
 # Appele automatiquement par generate_page.py AVANT de toucher a un show reel (donc aussi par
@@ -26,9 +26,9 @@ mkdir -p "$DEST"
 rsync -a --delete --exclude '.git' --exclude '.DS_Store' "$SRC/" "$DEST/"
 
 cd "$REPO_DIR"
-# + les pages du pont APC40 (apc40_pages.json, reecrit par tools/apc40_bridge.py)
+# + les pages du pont APC40 (apc40_bridge/pages.json, reecrit par apc40_bridge/bridge.py)
 PATHS="TheLightingController"
-[ -f apc40_pages.json ] && PATHS="$PATHS apc40_pages.json"
+[ -f apc40_bridge/pages.json ] && PATHS="$PATHS apc40_bridge/pages.json"
 git add -A -- $PATHS
 if git diff --cached --quiet -- $PATHS; then
   echo "save_show : aucun changement depuis la derniere sauvegarde."

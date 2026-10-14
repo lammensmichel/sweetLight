@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installe les dependances necessaires pour generer les light shows (generate_page.py) et faire
-# tourner le pont MIDI APC40<->Sweetlight (tools/apc40_bridge.py) sur un Mac.
+# tourner le pont MIDI APC40<->Sweetlight (apc40_bridge/bridge.py) sur un Mac.
 #
 # Ce que ce script fait :
 #   - verifie python3 (deja present sur macOS / via Xcode Command Line Tools)
@@ -16,9 +16,9 @@
 #     depuis le site officiel virtualhere.com
 #   - avant de reappliquer generate_page.py sur le show reel, celui-ci sauvegarde et commite tout
 #     ~/TheLightingController dans le repo (tools/save_show.sh)
-#   - installe tools/apc40_bridge.py comme service (LaunchAgent macOS, ~/Library/LaunchAgents) :
+#   - installe apc40_bridge/bridge.py comme service (LaunchAgent macOS, ~/Library/LaunchAgents) :
 #     demarre a l'ouverture de session et se relance tout seul (meme si l'APC40 n'est pas encore
-#     branche - il reessaie en boucle). Logs dans ~/Library/Logs/apc40_bridge.log.
+#     branche - il reessaie en boucle). Journal : apc40_bridge/logs/bridge.log (via apc40_bridge/start.command).
 #
 # Ce que ce script NE fait PAS (et ne peut pas automatiser) :
 #   - configurer les peripheriques MIDI virtuels dans Sweetlight (Preferences > Midi > Ajouter) :
@@ -42,7 +42,7 @@ fi
 python3 --version
 
 echo
-echo "=== Installation de python-rtmidi (pont MIDI, tools/apc40_bridge.py) ==="
+echo "=== Installation de python-rtmidi (pont MIDI, apc40_bridge/bridge.py) ==="
 python3 -c "import rtmidi" 2>/dev/null && echo "deja installe, rien a faire." || python3 -m pip install python-rtmidi
 
 echo
@@ -149,39 +149,8 @@ fi
 
 echo
 echo "=== Pont MIDI APC40 en service (LaunchAgent, demarre tout seul a la session) ==="
-PLIST_LABEL="com.sweetlight.apc40bridge"
-PLIST_PATH="$HOME/Library/LaunchAgents/$PLIST_LABEL.plist"
-PYTHON_BIN="$(command -v python3)"
-LOG_PATH="$HOME/Library/Logs/apc40_bridge.log"
-mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
-cat > "$PLIST_PATH" <<PLIST
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-    <key>Label</key><string>$PLIST_LABEL</string>
-    <key>ProgramArguments</key>
-    <array>
-        <string>$PYTHON_BIN</string>
-        <string>$REPO_DIR/tools/apc40_bridge.py</string>
-    </array>
-    <key>WorkingDirectory</key><string>$REPO_DIR</string>
-    <key>RunAtLoad</key><true/>
-    <key>KeepAlive</key><true/>
-    <key>ThrottleInterval</key><integer>10</integer>
-    <key>StandardOutPath</key><string>$LOG_PATH</string>
-    <key>StandardErrorPath</key><string>$LOG_PATH</string>
-</dict>
-</plist>
-PLIST
-launchctl unload "$PLIST_PATH" 2>/dev/null || true
-# Au cas ou une instance aurait ete lancee a la main auparavant (pas via ce LaunchAgent) et tienne
-# encore le port 8090 - sinon le LaunchAgent echoue silencieusement a demarrer.
-pkill -f "tools/apc40_bridge.py" 2>/dev/null && sleep 1 || true
-launchctl load -w "$PLIST_PATH"
-echo "installe et lance (relance tout seul si l'APC40 est debranche/rebranche ou apres redemarrage)."
-echo "logs : $LOG_PATH"
-echo "interface web : http://localhost:8090"
+# Tout est dans apc40_bridge/start.command (service macOS, journal apc40_bridge/logs/bridge.log).
+"$REPO_DIR/apc40_bridge/start.command" --no-open || echo "le pont n'a pas demarre - voir apc40_bridge/logs/bridge.log"
 
 echo
 echo "=== OK ==="
