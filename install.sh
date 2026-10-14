@@ -14,6 +14,8 @@
 #     ("Ouvrir un lightshow"), sans copie manuelle. Ne touche pas a un dossier deja present.
 #   - installe VirtualHere USB Client (partage du D512S Sweetlight depuis le Pi) dans /Applications,
 #     depuis le site officiel virtualhere.com
+#   - avant de reappliquer generate_page.py sur le show reel, celui-ci sauvegarde et commite tout
+#     ~/TheLightingController dans le repo (tools/save_show.sh)
 #   - installe tools/apc40_bridge.py comme service (LaunchAgent macOS, ~/Library/LaunchAgents) :
 #     demarre a l'ouverture de session et se relance tout seul (meme si l'APC40 n'est pas encore
 #     branche - il reessaie en boucle). Logs dans ~/Library/Logs/apc40_bridge.log.

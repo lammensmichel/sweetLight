@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Sauvegarde TOUT ~/TheLightingController (shows + param.ini = reglages Sweetlight, dont la config
+# MIDI) dans ce repo, dossier TheLightingController/, puis fait un commit git. Permet de retrouver
+# une version anterieure (git log / git checkout) et de tout recuperer sur un autre Mac (git clone).
+#
+# Appele automatiquement par generate_page.py AVANT de toucher a un show reel (donc aussi par
+# install.sh). Peut se lancer a la main a tout moment : ./tools/save_show.sh ["message"]
+# SAVE_SHOW_PUSH=1 ./tools/save_show.sh  -> pousse aussi le commit sur GitHub.
+#
+# Ne modifie jamais ~/TheLightingController (copie dans un seul sens : Sweetlight -> repo).
+
+set -e
+
+REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+SRC="$HOME/TheLightingController"
+DEST="$REPO_DIR/TheLightingController"
+MSG="${1:-Sauvegarde Sweetlight}"
+
+if [ ! -d "$SRC" ]; then
+  echo "save_show : $SRC absent, rien a sauvegarder."
+  exit 0
+fi
+
+mkdir -p "$DEST"
+# .git exclu : un show peut avoir son propre historique local (cf CLAUDE.md), on ne l'imbrique pas.
+rsync -a --delete --exclude '.git' --exclude '.DS_Store' "$SRC/" "$DEST/"
+
+cd "$REPO_DIR"
+git add -A -- TheLightingController
+if git diff --cached --quiet -- TheLightingController; then
+  echo "save_show : aucun changement depuis la derniere sauvegarde."
+else
+  git commit -q -m "$MSG ($(date '+%Y-%m-%d %H:%M'))" -- TheLightingController
+  echo "save_show : sauvegarde commitee ($(git rev-parse --short HEAD))."
+fi
+
+if [ "${SAVE_SHOW_PUSH:-0}" = "1" ]; then
+  git push || echo "save_show : push impossible (reseau ?) - la sauvegarde reste dans le commit local."
+fi

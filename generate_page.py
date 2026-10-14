@@ -18,6 +18,14 @@ LIVE = os.path.join(BASE, "Live", "live.ini")
 OUT_GEN = os.path.join(BASE, "Editor", "Generator", "projects")
 CURVES_PANTILT = os.path.join(BASE, "Editor", "Generator", "curves_pantilt")
 
+# Show reel (sous ~/TheLightingController) : sauvegarde + commit git de TOUT Sweetlight AVANT d'y
+# ecrire quoi que ce soit (tools/save_show.sh). Si la sauvegarde echoue, on ne touche a rien.
+if os.path.realpath(BASE).startswith(os.path.realpath(os.path.expanduser("~/TheLightingController")) + os.sep):
+    import subprocess
+    if subprocess.call([os.path.join(SCRIPT_DIR, "tools", "save_show.sh"),
+                        "Sauvegarde avant generate_page.py sur %s" % os.path.basename(os.path.normpath(BASE))]) != 0:
+        sys.exit("Sauvegarde du show impossible : abandon, le show n'a PAS ete modifie.")
+
 # ---------- Fixtures (id, nom) --------- (show Generaliste, verifie via fixtures.ini) ----------
 LYRE_ADDR = [1, 16, 31, 46]
 LYRE = [(1789402923, "Lyre Ali express"), (1789402924, "Lyre Ali express #2"),
