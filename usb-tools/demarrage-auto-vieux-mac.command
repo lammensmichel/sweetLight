@@ -70,7 +70,11 @@ EOF
 # VirtualHere : s'il tourne deja (lance a la main), on le laisse ; launchd le relancera au prochain demarrage.
 pgrep -x VirtualHere >/dev/null && log "VirtualHere tourne deja (garde tel quel)"
 # relance seulement s'il plante (une 2e copie lancee alors qu'il tourne deja quitte normalement)
-write_agent com.sweetlight.virtualhere "<dict><key>SuccessfulExit</key><false/></dict>" "$VH"
+# VirtualHere est gere par le chien de garde com.sweetlight.veille-d512s (ci-dessous) :
+# il le lance a l'ouverture de session et le relance s'il s'arrete. L'ancien agent
+# KeepAlive echouait (l'app GUI sort apres avoir lance son worker -> pas de relance).
+launchctl bootout "$DOMAIN/com.sweetlight.virtualhere" 2>/dev/null
+rm -f "$LA/com.sweetlight.virtualhere.plist"
 write_agent com.sweetlight.app "<false/>" "$DIR/lancer-sweetlight.sh"
 
 # Chien de garde du D512S : toutes les 60 s, garde la connexion VirtualHere (recuperation douce).
