@@ -764,6 +764,31 @@ class DualStackServer(ThreadingHTTPServer):
         super().server_bind()
 
 
+def main_runloop_pump():
+    """macOS : la liste des ports MIDI (CoreMIDI) d'un programme ne se met a jour - APC40 branche
+    ou debranche apres le demarrage - que si la boucle d'evenements du thread principal tourne (les
+    ports virtuels du pont y sont crees). Un simple sleep la bloque : l'APC40 branche apres coup
+    n'etait jamais vu. On fait donc tourner CFRunLoop 1 s a la fois. Ailleurs : simple sleep."""
+    if sys.platform != "darwin":
+        return lambda: time.sleep(1)
+    try:
+        import ctypes
+        cf = ctypes.cdll.LoadLibrary("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation")
+        mode = ctypes.c_void_p.in_dll(cf, "kCFRunLoopDefaultMode")
+        cf.CFRunLoopRunInMode.restype = ctypes.c_int32
+        cf.CFRunLoopRunInMode.argtypes = [ctypes.c_void_p, ctypes.c_double, ctypes.c_bool]
+
+        def pump():
+            # rend la main tout de suite s'il n'y a rien a traiter (aucune source) : on dort alors
+            if cf.CFRunLoopRunInMode(mode, 1.0, False) in (1, 2):   # Finished / Stopped
+                time.sleep(1)
+        return pump
+    except Exception as e:
+        log.warning("Boucle d'evenements macOS indisponible (%s) : un APC40 branche apres le "
+                    "demarrage ne sera vu qu'au prochain redemarrage du pont.", e)
+        return lambda: time.sleep(1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("needle", nargs="?", default="APC40")
@@ -817,9 +842,10 @@ def main():
     threading.Thread(target=apc_watcher, args=(args.needle,), daemon=True, name="apc40").start()
 
     log.info("Pont actif (page active : %s).", ST.pages[0]["name"] if ST.pages else "aucune")
+    pump = main_runloop_pump()
     try:
         while True:
-            time.sleep(1)
+            pump()
     except KeyboardInterrupt:
         log.info("Arret demande (Ctrl+C).")
 
