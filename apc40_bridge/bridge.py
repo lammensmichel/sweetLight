@@ -738,6 +738,9 @@ def check_port_free(port):
     explicitement 127.0.0.1 et ::1 avant d'ouvrir le serveur."""
     for family, addr in ((socket.AF_INET, "127.0.0.1"), (socket.AF_INET6, "::1")):
         sock = socket.socket(family, socket.SOCK_STREAM)
+        # SO_REUSEADDR : ignore les connexions TIME_WAIT laissees par l'instance precedente, mais
+        # refuse toujours un port ou un autre programme ECOUTE deja sur cette adresse.
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
             sock.bind((addr, port))
         except OSError as e:
