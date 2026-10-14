@@ -1,0 +1,808 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1791498412" name="par adj " model="par adj "/>
+    <Fixture id="1791498413" name="par adj  #2" model="par adj "/>
+    <Fixture id="1791498414" name="par adj  #3" model="par adj "/>
+    <Fixture id="1791498415" name="par adj  #4" model="par adj "/>
+    <Fixture id="1791498416" name="par adj  #5" model="par adj "/>
+    <Fixture id="1791498417" name="par adj  #6" model="par adj "/>
+    <Fixture id="1791498418" name="par adj  #7" model="par adj "/>
+    <Fixture id="1791498419" name="par adj  #8" model="par adj "/>
+  </Fixtures>
+  <Steps>
+    <Step length="110">
+      <Fixture id="1791498412">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="89" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="15" fade="1"/>
+        <Channel index="4" name="dimmer" value="198" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498413">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="43" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="13" fade="1"/>
+        <Channel index="4" name="dimmer" value="168" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498414">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="67" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="12" fade="1"/>
+        <Channel index="4" name="dimmer" value="136" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498415">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="27" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="79" fade="1"/>
+        <Channel index="4" name="dimmer" value="172" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498416">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="83" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="87" fade="1"/>
+        <Channel index="4" name="dimmer" value="229" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498417">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="60" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="59" fade="1"/>
+        <Channel index="4" name="dimmer" value="236" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498418">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="66" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="38" fade="1"/>
+        <Channel index="4" name="dimmer" value="183" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498419">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="43" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="89" fade="1"/>
+        <Channel index="4" name="dimmer" value="182" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1791498412">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="30" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="73" fade="1"/>
+        <Channel index="4" name="dimmer" value="196" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498413">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="87" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="63" fade="1"/>
+        <Channel index="4" name="dimmer" value="207" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498414">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="77" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="36" fade="1"/>
+        <Channel index="4" name="dimmer" value="138" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498415">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="35" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="65" fade="1"/>
+        <Channel index="4" name="dimmer" value="227" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498416">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="41" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="96" fade="1"/>
+        <Channel index="4" name="dimmer" value="207" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498417">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="39" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="119" fade="1"/>
+        <Channel index="4" name="dimmer" value="245" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498418">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="73" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="5" fade="1"/>
+        <Channel index="4" name="dimmer" value="139" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498419">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="60" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="43" fade="1"/>
+        <Channel index="4" name="dimmer" value="209" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1791498412">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="83" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="74" fade="1"/>
+        <Channel index="4" name="dimmer" value="236" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498413">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="28" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="107" fade="1"/>
+        <Channel index="4" name="dimmer" value="143" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498414">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="54" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="60" fade="1"/>
+        <Channel index="4" name="dimmer" value="136" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498415">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="27" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="93" fade="1"/>
+        <Channel index="4" name="dimmer" value="199" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498416">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="77" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="36" fade="1"/>
+        <Channel index="4" name="dimmer" value="218" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498417">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="64" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="2" fade="1"/>
+        <Channel index="4" name="dimmer" value="238" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498418">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="65" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="21" fade="1"/>
+        <Channel index="4" name="dimmer" value="149" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498419">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="83" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="7" fade="1"/>
+        <Channel index="4" name="dimmer" value="175" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1791498412">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="56" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="16" fade="1"/>
+        <Channel index="4" name="dimmer" value="183" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498413">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="70" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="50" fade="1"/>
+        <Channel index="4" name="dimmer" value="247" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498414">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="30" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="21" fade="1"/>
+        <Channel index="4" name="dimmer" value="234" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498415">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="71" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="70" fade="1"/>
+        <Channel index="4" name="dimmer" value="191" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498416">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="37" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="104" fade="1"/>
+        <Channel index="4" name="dimmer" value="230" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498417">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="90" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="35" fade="1"/>
+        <Channel index="4" name="dimmer" value="226" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498418">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="65" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="87" fade="1"/>
+        <Channel index="4" name="dimmer" value="217" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498419">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="49" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="19" fade="1"/>
+        <Channel index="4" name="dimmer" value="141" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1791498412">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="42" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="19" fade="1"/>
+        <Channel index="4" name="dimmer" value="179" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498413">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="49" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="1" fade="1"/>
+        <Channel index="4" name="dimmer" value="244" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498414">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="43" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="33" fade="1"/>
+        <Channel index="4" name="dimmer" value="192" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498415">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="20" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="18" fade="1"/>
+        <Channel index="4" name="dimmer" value="227" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498416">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="88" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="47" fade="1"/>
+        <Channel index="4" name="dimmer" value="201" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498417">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="36" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="88" fade="1"/>
+        <Channel index="4" name="dimmer" value="251" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498418">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="26" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="58" fade="1"/>
+        <Channel index="4" name="dimmer" value="220" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498419">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="70" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="51" fade="1"/>
+        <Channel index="4" name="dimmer" value="220" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1791498412">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="33" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="61" fade="1"/>
+        <Channel index="4" name="dimmer" value="222" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498413">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="27" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="24" fade="1"/>
+        <Channel index="4" name="dimmer" value="137" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498414">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="46" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="56" fade="1"/>
+        <Channel index="4" name="dimmer" value="161" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498415">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="34" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="43" fade="1"/>
+        <Channel index="4" name="dimmer" value="133" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498416">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="33" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="0" fade="1"/>
+        <Channel index="4" name="dimmer" value="158" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498417">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="88" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="12" fade="1"/>
+        <Channel index="4" name="dimmer" value="213" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498418">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="23" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="9" fade="1"/>
+        <Channel index="4" name="dimmer" value="173" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498419">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="68" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="19" fade="1"/>
+        <Channel index="4" name="dimmer" value="184" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1791498412">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="64" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="77" fade="1"/>
+        <Channel index="4" name="dimmer" value="213" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498413">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="80" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="15" fade="1"/>
+        <Channel index="4" name="dimmer" value="149" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498414">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="82" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="59" fade="1"/>
+        <Channel index="4" name="dimmer" value="242" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498415">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="81" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="39" fade="1"/>
+        <Channel index="4" name="dimmer" value="141" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498416">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="38" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="13" fade="1"/>
+        <Channel index="4" name="dimmer" value="207" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498417">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="53" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="61" fade="1"/>
+        <Channel index="4" name="dimmer" value="161" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498418">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="86" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="2" fade="1"/>
+        <Channel index="4" name="dimmer" value="172" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498419">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="87" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="46" fade="1"/>
+        <Channel index="4" name="dimmer" value="157" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1791498412">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="89" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="117" fade="1"/>
+        <Channel index="4" name="dimmer" value="126" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498413">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="87" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="38" fade="1"/>
+        <Channel index="4" name="dimmer" value="143" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498414">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="53" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="66" fade="1"/>
+        <Channel index="4" name="dimmer" value="213" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498415">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="41" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="45" fade="1"/>
+        <Channel index="4" name="dimmer" value="177" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498416">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="88" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="69" fade="1"/>
+        <Channel index="4" name="dimmer" value="248" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498417">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="62" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="81" fade="1"/>
+        <Channel index="4" name="dimmer" value="177" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498418">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="44" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="103" fade="1"/>
+        <Channel index="4" name="dimmer" value="181" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498419">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="71" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="94" fade="1"/>
+        <Channel index="4" name="dimmer" value="178" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1791498412">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="45" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="66" fade="1"/>
+        <Channel index="4" name="dimmer" value="246" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498413">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="65" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="93" fade="1"/>
+        <Channel index="4" name="dimmer" value="127" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498414">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="23" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="101" fade="1"/>
+        <Channel index="4" name="dimmer" value="191" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498415">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="80" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="33" fade="1"/>
+        <Channel index="4" name="dimmer" value="169" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498416">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="64" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="57" fade="1"/>
+        <Channel index="4" name="dimmer" value="209" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498417">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="66" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="10" fade="1"/>
+        <Channel index="4" name="dimmer" value="176" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498418">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="33" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="29" fade="1"/>
+        <Channel index="4" name="dimmer" value="240" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498419">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="45" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="43" fade="1"/>
+        <Channel index="4" name="dimmer" value="172" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1791498412">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="81" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="79" fade="1"/>
+        <Channel index="4" name="dimmer" value="120" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498413">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="81" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="116" fade="1"/>
+        <Channel index="4" name="dimmer" value="208" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498414">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="30" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="106" fade="1"/>
+        <Channel index="4" name="dimmer" value="150" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498415">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="69" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="100" fade="1"/>
+        <Channel index="4" name="dimmer" value="171" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498416">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="81" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="113" fade="1"/>
+        <Channel index="4" name="dimmer" value="165" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498417">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="75" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="101" fade="1"/>
+        <Channel index="4" name="dimmer" value="205" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498418">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="31" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="102" fade="1"/>
+        <Channel index="4" name="dimmer" value="221" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498419">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="79" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="51" fade="1"/>
+        <Channel index="4" name="dimmer" value="141" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1791498412">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="40" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="21" fade="1"/>
+        <Channel index="4" name="dimmer" value="152" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498413">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="23" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="19" fade="1"/>
+        <Channel index="4" name="dimmer" value="239" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498414">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="38" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="78" fade="1"/>
+        <Channel index="4" name="dimmer" value="241" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498415">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="64" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="19" fade="1"/>
+        <Channel index="4" name="dimmer" value="153" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498416">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="22" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="1" fade="1"/>
+        <Channel index="4" name="dimmer" value="146" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498417">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="87" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="95" fade="1"/>
+        <Channel index="4" name="dimmer" value="155" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498418">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="75" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="111" fade="1"/>
+        <Channel index="4" name="dimmer" value="169" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498419">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="47" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="3" fade="1"/>
+        <Channel index="4" name="dimmer" value="184" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1791498412">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="47" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="37" fade="1"/>
+        <Channel index="4" name="dimmer" value="248" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498413">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="50" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="97" fade="1"/>
+        <Channel index="4" name="dimmer" value="203" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498414">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="53" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="69" fade="1"/>
+        <Channel index="4" name="dimmer" value="227" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498415">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="36" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="7" fade="1"/>
+        <Channel index="4" name="dimmer" value="210" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498416">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="78" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="84" fade="1"/>
+        <Channel index="4" name="dimmer" value="252" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498417">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="73" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="105" fade="1"/>
+        <Channel index="4" name="dimmer" value="248" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498418">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="36" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="68" fade="1"/>
+        <Channel index="4" name="dimmer" value="158" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+      <Fixture id="1791498419">
+        <Channel index="0" name="red" value="255" fade="1"/>
+        <Channel index="1" name="green" value="87" fade="1"/>
+        <Channel index="2" name="blue" value="0" fade="1"/>
+        <Channel index="3" name="amber" value="65" fade="1"/>
+        <Channel index="4" name="dimmer" value="124" fade="1"/>
+        <Channel index="5" name="strobe_effect" value="0"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>
