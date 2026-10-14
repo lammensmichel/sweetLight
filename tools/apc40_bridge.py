@@ -47,9 +47,11 @@ import argparse
 from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-# Etat (liste des pages + leurs bindings note/canal) sauvegarde hors du repo, pour survivre a un
-# redemarrage du pont sans se retrouver commite par erreur dans git.
-CONFIG_PATH = os.path.expanduser("~/.apc40_bridge_state.json")
+# Etat (liste des pages + leurs bindings note/canal), reecrit a chaque ajout/retrait/rebind depuis
+# l'interface web. Dans le repo (versionne, suit le show d'un Mac a l'autre) ; l'ancien emplacement
+# hors repo n'est plus lu que pour migrer.
+CONFIG_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "apc40_pages.json")
+OLD_CONFIG_PATH = os.path.expanduser("~/.apc40_bridge_state.json")
 
 try:
     import rtmidi
@@ -99,17 +101,20 @@ def find_port(ports, needle):
     return None
 
 
-def make_led_cb(page_index):
+def make_led_cb(page):
+    # Lie a la page elle-meme (dict), pas a son index : l'index change quand on retire une page
+    # placee avant elle.
     def cb(event, _data=None):
         msg, _dt = event
         with lock:
-            name = ST.pages[page_index]["name"] if page_index is not None else "Global"
-            ST.log("sweetlight->pont", name, msg)
-            if page_index is not None and len(msg) > 1:
+            if page not in ST.pages:
+                return  # page retiree entre-temps
+            ST.log("sweetlight->pont", page["name"], msg)
+            if len(msg) > 1:
                 # Memorise le dernier etat LED de ce pad pour cette page, pour pouvoir tout
                 # reafficher d'un coup quand on rebascule sur cette page (cf on_physical).
-                ST.pages[page_index]["led_cache"][msg[1]] = list(msg)
-            if (page_index is None or page_index == ST.current_page) and ST.real_out is not None:
+                page["led_cache"][msg[1]] = list(msg)
+            if ST.pages.index(page) == ST.current_page and ST.real_out is not None:
                 ST.real_out.send_message(msg)
     return cb
 
@@ -124,12 +129,13 @@ def save_config():
 
 
 def load_config():
-    if os.path.isfile(CONFIG_PATH):
-        try:
-            with open(CONFIG_PATH, encoding='utf-8') as fh:
-                return json.load(fh).get("pages")
-        except Exception as e:
-            print("Impossible de charger l'etat sauvegarde (%s) :" % CONFIG_PATH, e)
+    for path in (CONFIG_PATH, OLD_CONFIG_PATH):
+        if os.path.isfile(path):
+            try:
+                with open(path, encoding='utf-8') as fh:
+                    return json.load(fh).get("pages")
+            except Exception as e:
+                print("Impossible de charger l'etat sauvegarde (%s) :" % path, e)
     return None
 
 
@@ -146,9 +152,10 @@ def add_page(name, note=DEFAULT_SWITCH_NOTE, channel=None, _save=True):
         from_sw = rtmidi.MidiIn()
         from_sw.open_virtual_port("SweetLight-P%d-%s-Out" % (page_num, name))
         from_sw.ignore_types(sysex=False, timing=False, active_sense=False)
-        from_sw.set_callback(make_led_cb(idx))
-        ST.pages.append({"name": name, "device": device, "note": note, "channel": channel,
-                          "to_sw": to_sw, "from_sw": from_sw, "led_cache": {}})
+        page = {"name": name, "device": device, "note": note, "channel": channel,
+                "to_sw": to_sw, "from_sw": from_sw, "led_cache": {}}
+        from_sw.set_callback(make_led_cb(page))
+        ST.pages.append(page)
     if _save: save_config()
     return idx
 
@@ -160,6 +167,11 @@ def remove_page(idx):
         p = ST.pages.pop(idx)
         p["to_sw"].close_port()
         p["from_sw"].close_port()
+        # Le prochain ajout reprend juste apres le plus grand device restant (sinon retirer puis
+        # rajouter une page decale les devices de 1 par rapport a Sweetlight).
+        ST.next_device = max((q["device"] for q in ST.pages), default=-1) + 1
+        if idx < ST.current_page:
+            ST.current_page -= 1
         if ST.current_page >= len(ST.pages):
             ST.current_page = max(0, len(ST.pages) - 1)
     save_config()
@@ -401,6 +413,7 @@ def main():
         print("Etat precedent charge depuis %s (%d pages)." % (CONFIG_PATH, len(saved)))
         for p in saved:
             add_page(p["name"], note=p.get("note", DEFAULT_SWITCH_NOTE), channel=p.get("channel"), _save=False)
+        save_config()  # (re)cree apc40_pages.json dans le repo, y compris apres migration
     else:
         for i, name in enumerate(DEFAULT_PAGES, start=1):
             add_page(name, note=DEFAULT_SWITCH_NOTE, channel=i, _save=False)

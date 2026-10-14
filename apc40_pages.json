@@ -1,0 +1,39 @@
+{
+  "pages": [
+    {
+      "name": "DJ LIVE",
+      "note": 52,
+      "channel": 1
+    },
+    {
+      "name": "COULEUR",
+      "note": 52,
+      "channel": 2
+    },
+    {
+      "name": "GOBO",
+      "note": 52,
+      "channel": 3
+    },
+    {
+      "name": "MANUEL",
+      "note": 52,
+      "channel": 4
+    },
+    {
+      "name": "STROBE",
+      "note": 52,
+      "channel": 5
+    },
+    {
+      "name": "FX",
+      "note": 52,
+      "channel": 6
+    },
+    {
+      "name": "MOUVEMENT",
+      "note": 52,
+      "channel": 7
+    }
+  ]
+}
