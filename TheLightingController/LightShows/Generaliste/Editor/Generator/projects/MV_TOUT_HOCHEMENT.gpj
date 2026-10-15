@@ -80,7 +80,7 @@ ExplodeIndex = 0
 [Fixture_6]
 ID = 1791498420
 Name = MAC250_KRYPTON
-DMX = 280
+DMX = 276
 Channels = shutter,dimmer,dimmer_fine,color,color_fine,gobo,gobo_rotate,gobo_urotate,focus,focus_fine,prism,pan,upan,tilt,utilt,pantilt_speed,effect_speed
 ReversePan = 0
 ReverseTilt = 0
@@ -92,7 +92,7 @@ ExplodeIndex = 0
 [Fixture_7]
 ID = 1791498421
 Name = MAC250_KRYPTON #2
-DMX = 297
+DMX = 293
 Channels = shutter,dimmer,dimmer_fine,color,color_fine,gobo,gobo_rotate,gobo_urotate,focus,focus_fine,prism,pan,upan,tilt,utilt,pantilt_speed,effect_speed
 ReversePan = 0
 ReverseTilt = 0
@@ -104,7 +104,7 @@ ExplodeIndex = 0
 [Fixture_8]
 ID = 1791498422
 Name = MAC250_KRYPTON #3
-DMX = 314
+DMX = 310
 Channels = shutter,dimmer,dimmer_fine,color,color_fine,gobo,gobo_rotate,gobo_urotate,focus,focus_fine,prism,pan,upan,tilt,utilt,pantilt_speed,effect_speed
 ReversePan = 0
 ReverseTilt = 0
@@ -116,7 +116,7 @@ ExplodeIndex = 0
 [Fixture_9]
 ID = 1791498423
 Name = MAC250_KRYPTON #4
-DMX = 331
+DMX = 327
 Channels = shutter,dimmer,dimmer_fine,color,color_fine,gobo,gobo_rotate,gobo_urotate,focus,focus_fine,prism,pan,upan,tilt,utilt,pantilt_speed,effect_speed
 ReversePan = 0
 ReverseTilt = 0
@@ -128,7 +128,7 @@ ExplodeIndex = 0
 [Fixture_10]
 ID = 1791498424
 Name = MAC250_KRYPTON #5
-DMX = 348
+DMX = 344
 Channels = shutter,dimmer,dimmer_fine,color,color_fine,gobo,gobo_rotate,gobo_urotate,focus,focus_fine,prism,pan,upan,tilt,utilt,pantilt_speed,effect_speed
 ReversePan = 0
 ReverseTilt = 0
@@ -140,7 +140,7 @@ ExplodeIndex = 0
 [Fixture_11]
 ID = 1791498425
 Name = MAC250_KRYPTON #6
-DMX = 365
+DMX = 361
 Channels = shutter,dimmer,dimmer_fine,color,color_fine,gobo,gobo_rotate,gobo_urotate,focus,focus_fine,prism,pan,upan,tilt,utilt,pantilt_speed,effect_speed
 ReversePan = 0
 ReverseTilt = 0
