@@ -1,0 +1,651 @@
+﻿[Params]
+Version = 0.2
+CommentTimeLine = 0
+LightTimeLines = 4
+MediaTimeLines = 1
+ShowWaveForm = 1
+Zoom = 1
+MaxTime = 0:05:35
+TimeLine_1 = VIDEO PICTURE TIMELINE
+TimeLine_2 = Musique
+TimeLine_3 = Couleurs
+TimeLine_4 = Effets
+TimeLine_5 = Strobe / decale
+TimeLine_6 = Positions
+[Event_0]
+TimeLineIndex = 2
+StartTime = 0:00:00.0
+Path = Live/Avicii - Levels (Extended Mix).wav
+Length = 0:05:35.2
+Speed = 100
+SpeedType = 2
+[Event_1]
+TimeLineIndex = 3
+StartTime = 0:00:00.0
+Path = DJ_COL_BLEU.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_2]
+TimeLineIndex = 4
+StartTime = 0:00:00.0
+Path = FXT_TOUT_RESPIRATION.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_3]
+TimeLineIndex = 6
+StartTime = 0:00:00.0
+Path = POS_PUBLIC.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_4]
+TimeLineIndex = 3
+StartTime = 0:00:15.8
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_5]
+TimeLineIndex = 4
+StartTime = 0:00:15.8
+Path = FXT_TOUT_VAGUE.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_6]
+TimeLineIndex = 6
+StartTime = 0:00:15.8
+Path = POS_PUBLIC.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_7]
+TimeLineIndex = 3
+StartTime = 0:00:31.6
+Path = DJ_COL_ROSE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_8]
+TimeLineIndex = 4
+StartTime = 0:00:31.6
+Path = FXT_TOUT_PLEIN_FEU.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_9]
+TimeLineIndex = 5
+StartTime = 0:00:31.6
+Path = CD_CHENILLARD.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_10]
+TimeLineIndex = 6
+StartTime = 0:00:31.6
+Path = POS_EVENTAIL.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_11]
+TimeLineIndex = 3
+StartTime = 0:00:39.5
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_12]
+TimeLineIndex = 6
+StartTime = 0:00:39.5
+Path = POS_CROISE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_13]
+TimeLineIndex = 3
+StartTime = 0:00:47.4
+Path = DJ_COL_ROSE.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_14]
+TimeLineIndex = 4
+StartTime = 0:00:47.4
+Path = FXT_TOUT_CHENILLARD.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_15]
+TimeLineIndex = 6
+StartTime = 0:00:47.4
+Path = POS_PUBLIC.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_16]
+TimeLineIndex = 3
+StartTime = 0:01:03.2
+Path = DJ_COL_VERT.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_17]
+TimeLineIndex = 4
+StartTime = 0:01:03.2
+Path = FXT_TOUT_RESPIRATION.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_18]
+TimeLineIndex = 6
+StartTime = 0:01:03.2
+Path = POS_PUBLIC.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_19]
+TimeLineIndex = 3
+StartTime = 0:01:19.0
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_20]
+TimeLineIndex = 4
+StartTime = 0:01:19.0
+Path = FXT_TOUT_ARC_EN_CIEL.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_21]
+TimeLineIndex = 5
+StartTime = 0:01:19.0
+Path = CD_ROTATIF.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_22]
+TimeLineIndex = 6
+StartTime = 0:01:19.0
+Path = POS_CENTRE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_23]
+TimeLineIndex = 3
+StartTime = 0:01:26.9
+Path = DJ_COL_ROSE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_24]
+TimeLineIndex = 6
+StartTime = 0:01:26.9
+Path = POS_GAUCHE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_25]
+TimeLineIndex = 3
+StartTime = 0:01:34.8
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_26]
+TimeLineIndex = 4
+StartTime = 0:01:34.8
+Path = FXT_TOUT_DISCO.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_27]
+TimeLineIndex = 5
+StartTime = 0:01:34.8
+Path = CD_ALLER_RETOUR.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_28]
+TimeLineIndex = 6
+StartTime = 0:01:34.8
+Path = POS_DROITE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_29]
+TimeLineIndex = 3
+StartTime = 0:01:42.7
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_30]
+TimeLineIndex = 6
+StartTime = 0:01:42.7
+Path = POS_EVENTAIL.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_31]
+TimeLineIndex = 3
+StartTime = 0:01:50.6
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_32]
+TimeLineIndex = 4
+StartTime = 0:01:50.6
+Path = FXT_TOUT_VAGUE.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_33]
+TimeLineIndex = 6
+StartTime = 0:01:50.6
+Path = POS_PUBLIC.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_34]
+TimeLineIndex = 5
+StartTime = 0:02:02.4
+Path = FXT_TOUT_BLINDER.scex
+Length = 0:00:04.0
+Speed = 100
+SpeedType = 2
+[Event_35]
+TimeLineIndex = 3
+StartTime = 0:02:06.4
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_36]
+TimeLineIndex = 4
+StartTime = 0:02:06.4
+Path = FXT_TOUT_ETOILES.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_37]
+TimeLineIndex = 5
+StartTime = 0:02:06.4
+Path = CD_TROU_TOURNANT.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_38]
+TimeLineIndex = 6
+StartTime = 0:02:06.4
+Path = POS_CROISE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_39]
+TimeLineIndex = 3
+StartTime = 0:02:14.3
+Path = DJ_COL_ROSE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_40]
+TimeLineIndex = 6
+StartTime = 0:02:14.3
+Path = POS_CENTRE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_41]
+TimeLineIndex = 3
+StartTime = 0:02:22.2
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_42]
+TimeLineIndex = 4
+StartTime = 0:02:22.2
+Path = FXT_TOUT_FEU.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_43]
+TimeLineIndex = 5
+StartTime = 0:02:22.2
+Path = CD_CENTRE_EXT.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_44]
+TimeLineIndex = 6
+StartTime = 0:02:22.2
+Path = POS_GAUCHE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_45]
+TimeLineIndex = 6
+StartTime = 0:02:30.1
+Path = POS_DROITE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_46]
+TimeLineIndex = 3
+StartTime = 0:02:30.1
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_47]
+TimeLineIndex = 3
+StartTime = 0:02:38.0
+Path = DJ_COL_BLEU.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_48]
+TimeLineIndex = 4
+StartTime = 0:02:38.0
+Path = FXT_TOUT_RESPIRATION.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_49]
+TimeLineIndex = 6
+StartTime = 0:02:38.0
+Path = POS_PUBLIC.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_50]
+TimeLineIndex = 3
+StartTime = 0:02:53.8
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_51]
+TimeLineIndex = 4
+StartTime = 0:02:53.8
+Path = FXT_TOUT_VAGUE.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_52]
+TimeLineIndex = 6
+StartTime = 0:02:53.8
+Path = POS_PUBLIC.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_53]
+TimeLineIndex = 3
+StartTime = 0:03:09.6
+Path = DJ_COL_VERT.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_54]
+TimeLineIndex = 4
+StartTime = 0:03:09.6
+Path = FXT_TOUT_RESPIRATION.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_55]
+TimeLineIndex = 6
+StartTime = 0:03:09.6
+Path = POS_PUBLIC.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_56]
+TimeLineIndex = 3
+StartTime = 0:03:25.4
+Path = DJ_COL_BLEU.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_57]
+TimeLineIndex = 4
+StartTime = 0:03:25.4
+Path = FXT_TOUT_VAGUE.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_58]
+TimeLineIndex = 6
+StartTime = 0:03:25.4
+Path = POS_PUBLIC.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_59]
+TimeLineIndex = 3
+StartTime = 0:03:41.2
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_60]
+TimeLineIndex = 4
+StartTime = 0:03:41.2
+Path = FXT_TOUT_RESPIRATION.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_61]
+TimeLineIndex = 6
+StartTime = 0:03:41.2
+Path = POS_PUBLIC.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_62]
+TimeLineIndex = 3
+StartTime = 0:03:57.0
+Path = DJ_COL_VERT.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_63]
+TimeLineIndex = 4
+StartTime = 0:03:57.0
+Path = FXT_TOUT_VAGUE.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_64]
+TimeLineIndex = 6
+StartTime = 0:03:57.0
+Path = POS_PUBLIC.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_65]
+TimeLineIndex = 3
+StartTime = 0:04:12.8
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_66]
+TimeLineIndex = 4
+StartTime = 0:04:12.8
+Path = FXT_TOUT_VAGUE.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_67]
+TimeLineIndex = 6
+StartTime = 0:04:12.8
+Path = POS_PUBLIC.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_68]
+TimeLineIndex = 5
+StartTime = 0:04:24.6
+Path = FXT_TOUT_BLINDER.scex
+Length = 0:00:04.0
+Speed = 100
+SpeedType = 2
+[Event_69]
+TimeLineIndex = 3
+StartTime = 0:04:28.6
+Path = DJ_COL_ROSE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_70]
+TimeLineIndex = 4
+StartTime = 0:04:28.6
+Path = FXT_TOUT_PLEIN_FEU.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_71]
+TimeLineIndex = 5
+StartTime = 0:04:28.6
+Path = CD_VAGUE.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_72]
+TimeLineIndex = 6
+StartTime = 0:04:28.6
+Path = POS_EVENTAIL.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_73]
+TimeLineIndex = 3
+StartTime = 0:04:36.5
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_74]
+TimeLineIndex = 6
+StartTime = 0:04:36.5
+Path = POS_CROISE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_75]
+TimeLineIndex = 3
+StartTime = 0:04:44.4
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_76]
+TimeLineIndex = 4
+StartTime = 0:04:44.4
+Path = FXT_TOUT_ETOILES.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_77]
+TimeLineIndex = 5
+StartTime = 0:04:44.4
+Path = CD_CHENILLARD.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_78]
+TimeLineIndex = 6
+StartTime = 0:04:44.4
+Path = POS_CENTRE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_79]
+TimeLineIndex = 3
+StartTime = 0:04:52.3
+Path = DJ_COL_ROUGE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_80]
+TimeLineIndex = 6
+StartTime = 0:04:52.3
+Path = POS_GAUCHE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_81]
+TimeLineIndex = 3
+StartTime = 0:05:00.2
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_82]
+TimeLineIndex = 4
+StartTime = 0:05:00.2
+Path = FXT_TOUT_VAGUE.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_83]
+TimeLineIndex = 6
+StartTime = 0:05:00.2
+Path = POS_PUBLIC.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_84]
+TimeLineIndex = 5
+StartTime = 0:05:12.0
+Path = FXT_TOUT_BLINDER.scex
+Length = 0:00:04.0
+Speed = 100
+SpeedType = 2
+[Event_85]
+TimeLineIndex = 3
+StartTime = 0:05:16.0
+Path = DJ_COL_ROSE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_86]
+TimeLineIndex = 4
+StartTime = 0:05:16.0
+Path = FXT_TOUT_ARC_EN_CIEL.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_87]
+TimeLineIndex = 5
+StartTime = 0:05:16.0
+Path = CD_ROTATIF.scex
+Length = 0:00:15.8
+Speed = 100
+SpeedType = 2
+[Event_88]
+TimeLineIndex = 6
+StartTime = 0:05:16.0
+Path = POS_DROITE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_89]
+TimeLineIndex = 3
+StartTime = 0:05:23.9
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
+[Event_90]
+TimeLineIndex = 6
+StartTime = 0:05:23.9
+Path = POS_EVENTAIL.scex
+Length = 0:00:07.9
+Speed = 100
+SpeedType = 2
