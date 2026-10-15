@@ -16,6 +16,8 @@ LIVE = os.path.join(BASE, "Live", "live.ini")
 POWER = {"Lyre Ali express": "dimmer", "JB systems Accu-Compact": "dimmer", "minibeamstpotled": "dimmer",
          "MAC250_KRYPTON": "dimmer", "par adj ": "dimmer"}
 SPEED = {"Lyre Ali express": "motor speed", "minibeamstpotled": "pantilt_speed", "MAC250_KRYPTON": "pantilt_speed"}
+TETES = {"Lyre Ali express": "dimmer", "MAC250_KRYPTON": "dimmer", "minibeamstpotled": "dimmer"}  # tetes mobiles
+PARCOMPACT = {"JB systems Accu-Compact": "dimmer", "par adj ": "dimmer"}                            # projecteurs fixes
 
 
 def ids_by_model():
@@ -42,6 +44,10 @@ def main():
         if not m: sys.exit("fix_master_faders : fader '%s' introuvable" % caption)
         return m.group(1)
 
+    def rename(old, new):
+        nonlocal t
+        t = re.sub(r"(?m)^(caption_fader\d+ = )%s$" % re.escape(old), r"\g<1>%s" % new, t, count=1)
+
     def set_list(n, value):
         nonlocal t
         t = re.sub(r"(?m)^(v8_master_fader%s = ).*$" % n, lambda m: m.group(1) + value, t, count=1)
@@ -52,9 +58,15 @@ def main():
     set_list(fader_index("Puissance faisceau"), build(POWER))
     set_list(fader_index("Vitesse"), build(SPEED))
     set_list(fader_index("Hazer Fan"), "")
+    # Faders 6 et 7 (ex "Change Couleur" vides) -> deux gradateurs de groupe
+    rename("Change Couleur LYRES", "Intensite tetes")
+    set_list(fader_index("Intensite tetes"), build(TETES))
+    rename("Change Couleur PAR", "Intensite PAR+Compact")
+    set_list(fader_index("Intensite PAR+Compact"), build(PARCOMPACT))
     open(LIVE, "wb").write((b"\xef\xbb\xbf" if bom else b"") + t.encode("utf-8"))
-    print("fix_master_faders : Puissance = %d machines, Vitesse = %d machines, Hazer Fan = bouton seul" %
-          (sum(len(ids.get(m, [])) for m in POWER), sum(len(ids.get(m, [])) for m in SPEED)))
+    print("fix_master_faders : Puissance=%d, Vitesse=%d, Intensite tetes=%d, Intensite PAR+Compact=%d, Hazer Fan=bouton" %
+          (sum(len(ids.get(m, [])) for m in POWER), sum(len(ids.get(m, [])) for m in SPEED),
+           sum(len(ids.get(m, [])) for m in TETES), sum(len(ids.get(m, [])) for m in PARCOMPACT)))
 
 
 if __name__ == "__main__":
