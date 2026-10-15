@@ -155,8 +155,8 @@ CurveName = nod_v
 Transition = 1
 Duration = 100
 Shift = 0.0
-Point_0 = 32768,21299
-Point_1 = 32768,44236
+Point_0 = 32768,22446
+Point_1 = 32768,43090
 [motor speed]
 Selected = 0
 CurveName = Default Curve
