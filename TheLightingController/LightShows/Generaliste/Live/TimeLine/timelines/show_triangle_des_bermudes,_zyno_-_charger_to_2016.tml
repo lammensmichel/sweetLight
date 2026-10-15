@@ -1,0 +1,2484 @@
+﻿[Params]
+Version = 0.2
+CommentTimeLine = 0
+LightTimeLines = 3
+MediaTimeLines = 1
+ShowWaveForm = 1
+Zoom = 1
+MaxTime = 0:03:52
+TimeLine_1 = VIDEO PICTURE TIMELINE
+TimeLine_2 = Musique
+TimeLine_3 = Lumiere
+TimeLine_4 = Positions
+TimeLine_5 = Minibeam gobo/prisme
+[Event_0]
+TimeLineIndex = 2
+StartTime = 0:00:00.0
+Path = Live/Triangle des Bermudes, Zyno - Charger to 2016 (Matteop bootleg).mp3
+Length = 0:03:52.6
+Speed = 100
+SpeedType = 2
+[Event_1]
+TimeLineIndex = 3
+StartTime = 0:00:00.0
+Path = DJ_COL_BLEU.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_2]
+TimeLineIndex = 4
+StartTime = 0:00:00.0
+Path = POS_PUBLIC.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_3]
+TimeLineIndex = 5
+StartTime = 0:00:00.0
+Path = MB_SHOW_OUVERT.scex
+Length = 0:00:15.0
+Speed = 100
+SpeedType = 2
+[Event_4]
+TimeLineIndex = 3
+StartTime = 0:00:03.7
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_5]
+TimeLineIndex = 4
+StartTime = 0:00:03.7
+Path = POS_CENTRE.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_6]
+TimeLineIndex = 3
+StartTime = 0:00:07.5
+Path = DJ_COL_VERT.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_7]
+TimeLineIndex = 4
+StartTime = 0:00:07.5
+Path = POS_EVENTAIL.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_8]
+TimeLineIndex = 3
+StartTime = 0:00:11.2
+Path = DJ_COL_BLEU.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_9]
+TimeLineIndex = 4
+StartTime = 0:00:11.2
+Path = POS_PUBLIC.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_10]
+TimeLineIndex = 3
+StartTime = 0:00:15.0
+Path = FXT_TOUT_BLINDER.scex
+Length = 0:00:00.4
+Speed = 100
+SpeedType = 2
+[Event_11]
+TimeLineIndex = 5
+StartTime = 0:00:15.0
+Path = MB_SHOW_G3_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_12]
+TimeLineIndex = 3
+StartTime = 0:00:15.4
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_13]
+TimeLineIndex = 4
+StartTime = 0:00:15.4
+Path = POS_DROITE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_14]
+TimeLineIndex = 3
+StartTime = 0:00:16.4
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_15]
+TimeLineIndex = 4
+StartTime = 0:00:16.4
+Path = POS_HAUT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_16]
+TimeLineIndex = 5
+StartTime = 0:00:16.9
+Path = MB_SHOW_G5_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_17]
+TimeLineIndex = 3
+StartTime = 0:00:17.3
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_18]
+TimeLineIndex = 4
+StartTime = 0:00:17.3
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_19]
+TimeLineIndex = 3
+StartTime = 0:00:18.3
+Path = DJ_COL_ROUGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_20]
+TimeLineIndex = 4
+StartTime = 0:00:18.3
+Path = POS_CROISE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_21]
+TimeLineIndex = 5
+StartTime = 0:00:18.7
+Path = MB_SHOW_G7_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_22]
+TimeLineIndex = 3
+StartTime = 0:00:19.2
+Path = DJ_COL_BLEU.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_23]
+TimeLineIndex = 4
+StartTime = 0:00:19.2
+Path = POS_GAUCHE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_24]
+TimeLineIndex = 3
+StartTime = 0:00:20.1
+Path = DJ_COL_VERT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_25]
+TimeLineIndex = 4
+StartTime = 0:00:20.1
+Path = POS_CENTRE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_26]
+TimeLineIndex = 5
+StartTime = 0:00:20.6
+Path = MB_SHOW_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_27]
+TimeLineIndex = 3
+StartTime = 0:00:21.1
+Path = DJ_COL_ROSE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_28]
+TimeLineIndex = 4
+StartTime = 0:00:21.1
+Path = POS_DROITE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_29]
+TimeLineIndex = 3
+StartTime = 0:00:22.0
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_30]
+TimeLineIndex = 4
+StartTime = 0:00:22.0
+Path = POS_HAUT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_31]
+TimeLineIndex = 5
+StartTime = 0:00:22.5
+Path = MB_SHOW_GOBO3.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_32]
+TimeLineIndex = 3
+StartTime = 0:00:22.9
+Path = FXT_TOUT_DISCO.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_33]
+TimeLineIndex = 4
+StartTime = 0:00:22.9
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_34]
+TimeLineIndex = 4
+StartTime = 0:00:23.9
+Path = POS_CROISE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_35]
+TimeLineIndex = 5
+StartTime = 0:00:24.4
+Path = MB_SHOW_GOBO5.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_36]
+TimeLineIndex = 3
+StartTime = 0:00:24.8
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_37]
+TimeLineIndex = 4
+StartTime = 0:00:24.8
+Path = POS_GAUCHE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_38]
+TimeLineIndex = 3
+StartTime = 0:00:25.8
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_39]
+TimeLineIndex = 4
+StartTime = 0:00:25.8
+Path = POS_CENTRE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_40]
+TimeLineIndex = 5
+StartTime = 0:00:26.2
+Path = MB_SHOW_G3_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_41]
+TimeLineIndex = 3
+StartTime = 0:00:26.7
+Path = DJ_COL_ROUGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_42]
+TimeLineIndex = 4
+StartTime = 0:00:26.7
+Path = POS_DROITE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_43]
+TimeLineIndex = 3
+StartTime = 0:00:27.6
+Path = DJ_COL_BLEU.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_44]
+TimeLineIndex = 4
+StartTime = 0:00:27.6
+Path = POS_HAUT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_45]
+TimeLineIndex = 5
+StartTime = 0:00:28.1
+Path = MB_SHOW_G5_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_46]
+TimeLineIndex = 3
+StartTime = 0:00:28.6
+Path = DJ_COL_VERT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_47]
+TimeLineIndex = 4
+StartTime = 0:00:28.6
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_48]
+TimeLineIndex = 3
+StartTime = 0:00:29.5
+Path = DJ_COL_ROSE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_49]
+TimeLineIndex = 4
+StartTime = 0:00:29.5
+Path = POS_CROISE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_50]
+TimeLineIndex = 3
+StartTime = 0:00:30.0
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_51]
+TimeLineIndex = 4
+StartTime = 0:00:30.0
+Path = POS_GAUCHE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_52]
+TimeLineIndex = 5
+StartTime = 0:00:30.0
+Path = MB_SHOW_PRISME.scex
+Length = 0:00:15.0
+Speed = 100
+SpeedType = 2
+[Event_53]
+TimeLineIndex = 3
+StartTime = 0:00:31.9
+Path = DJ_COL_BLEU.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_54]
+TimeLineIndex = 4
+StartTime = 0:00:31.9
+Path = POS_CENTRE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_55]
+TimeLineIndex = 3
+StartTime = 0:00:33.7
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_56]
+TimeLineIndex = 4
+StartTime = 0:00:33.7
+Path = POS_DROITE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_57]
+TimeLineIndex = 3
+StartTime = 0:00:35.6
+Path = DJ_COL_ROSE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_58]
+TimeLineIndex = 4
+StartTime = 0:00:35.6
+Path = POS_HAUT.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_59]
+TimeLineIndex = 3
+StartTime = 0:00:37.5
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_60]
+TimeLineIndex = 4
+StartTime = 0:00:37.5
+Path = POS_EVENTAIL.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_61]
+TimeLineIndex = 3
+StartTime = 0:00:39.4
+Path = DJ_COL_BLEU.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_62]
+TimeLineIndex = 4
+StartTime = 0:00:39.4
+Path = POS_CROISE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_63]
+TimeLineIndex = 3
+StartTime = 0:00:41.2
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_64]
+TimeLineIndex = 4
+StartTime = 0:00:41.2
+Path = POS_GAUCHE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_65]
+TimeLineIndex = 3
+StartTime = 0:00:43.1
+Path = DJ_COL_ROSE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_66]
+TimeLineIndex = 4
+StartTime = 0:00:43.1
+Path = POS_CENTRE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_67]
+TimeLineIndex = 3
+StartTime = 0:00:45.0
+Path = DJ_COL_VERT.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_68]
+TimeLineIndex = 4
+StartTime = 0:00:45.0
+Path = POS_CENTRE.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_69]
+TimeLineIndex = 5
+StartTime = 0:00:45.0
+Path = MB_SHOW_OUVERT.scex
+Length = 0:00:15.0
+Speed = 100
+SpeedType = 2
+[Event_70]
+TimeLineIndex = 3
+StartTime = 0:00:48.7
+Path = DJ_COL_BLEU.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_71]
+TimeLineIndex = 4
+StartTime = 0:00:48.7
+Path = POS_EVENTAIL.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_72]
+TimeLineIndex = 3
+StartTime = 0:00:52.5
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_73]
+TimeLineIndex = 4
+StartTime = 0:00:52.5
+Path = POS_PUBLIC.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_74]
+TimeLineIndex = 3
+StartTime = 0:00:56.2
+Path = DJ_COL_VERT.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_75]
+TimeLineIndex = 4
+StartTime = 0:00:56.2
+Path = POS_CENTRE.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_76]
+TimeLineIndex = 3
+StartTime = 0:01:00.0
+Path = FXT_TOUT_BLINDER.scex
+Length = 0:00:00.4
+Speed = 100
+SpeedType = 2
+[Event_77]
+TimeLineIndex = 5
+StartTime = 0:01:00.0
+Path = MB_SHOW_G7_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_78]
+TimeLineIndex = 3
+StartTime = 0:01:00.4
+Path = DJ_COL_VERT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_79]
+TimeLineIndex = 4
+StartTime = 0:01:00.4
+Path = POS_GAUCHE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_80]
+TimeLineIndex = 3
+StartTime = 0:01:01.4
+Path = DJ_COL_ROSE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_81]
+TimeLineIndex = 4
+StartTime = 0:01:01.4
+Path = POS_CENTRE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_82]
+TimeLineIndex = 5
+StartTime = 0:01:01.9
+Path = MB_SHOW_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_83]
+TimeLineIndex = 3
+StartTime = 0:01:02.3
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_84]
+TimeLineIndex = 4
+StartTime = 0:01:02.3
+Path = POS_DROITE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_85]
+TimeLineIndex = 3
+StartTime = 0:01:03.3
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_86]
+TimeLineIndex = 4
+StartTime = 0:01:03.3
+Path = POS_HAUT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_87]
+TimeLineIndex = 5
+StartTime = 0:01:03.7
+Path = MB_SHOW_GOBO3.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_88]
+TimeLineIndex = 3
+StartTime = 0:01:04.2
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_89]
+TimeLineIndex = 4
+StartTime = 0:01:04.2
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_90]
+TimeLineIndex = 3
+StartTime = 0:01:05.1
+Path = DJ_COL_ROUGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_91]
+TimeLineIndex = 4
+StartTime = 0:01:05.1
+Path = POS_CROISE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_92]
+TimeLineIndex = 5
+StartTime = 0:01:05.6
+Path = MB_SHOW_GOBO5.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_93]
+TimeLineIndex = 3
+StartTime = 0:01:06.1
+Path = DJ_COL_BLEU.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_94]
+TimeLineIndex = 4
+StartTime = 0:01:06.1
+Path = POS_GAUCHE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_95]
+TimeLineIndex = 3
+StartTime = 0:01:07.0
+Path = DJ_COL_VERT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_96]
+TimeLineIndex = 4
+StartTime = 0:01:07.0
+Path = POS_CENTRE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_97]
+TimeLineIndex = 5
+StartTime = 0:01:07.5
+Path = MB_SHOW_G3_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_98]
+TimeLineIndex = 3
+StartTime = 0:01:07.9
+Path = FXT_TOUT_DISCO.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_99]
+TimeLineIndex = 4
+StartTime = 0:01:07.9
+Path = POS_DROITE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_100]
+TimeLineIndex = 4
+StartTime = 0:01:08.9
+Path = POS_HAUT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_101]
+TimeLineIndex = 5
+StartTime = 0:01:09.4
+Path = MB_SHOW_G5_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_102]
+TimeLineIndex = 3
+StartTime = 0:01:09.8
+Path = DJ_COL_ROSE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_103]
+TimeLineIndex = 4
+StartTime = 0:01:09.8
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_104]
+TimeLineIndex = 3
+StartTime = 0:01:10.8
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_105]
+TimeLineIndex = 4
+StartTime = 0:01:10.8
+Path = POS_CROISE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_106]
+TimeLineIndex = 5
+StartTime = 0:01:11.2
+Path = MB_SHOW_G7_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_107]
+TimeLineIndex = 3
+StartTime = 0:01:11.7
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_108]
+TimeLineIndex = 4
+StartTime = 0:01:11.7
+Path = POS_GAUCHE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_109]
+TimeLineIndex = 3
+StartTime = 0:01:12.6
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_110]
+TimeLineIndex = 4
+StartTime = 0:01:12.6
+Path = POS_CENTRE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_111]
+TimeLineIndex = 5
+StartTime = 0:01:13.1
+Path = MB_SHOW_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_112]
+TimeLineIndex = 3
+StartTime = 0:01:13.6
+Path = DJ_COL_ROUGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_113]
+TimeLineIndex = 4
+StartTime = 0:01:13.6
+Path = POS_DROITE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_114]
+TimeLineIndex = 3
+StartTime = 0:01:14.5
+Path = DJ_COL_BLEU.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_115]
+TimeLineIndex = 4
+StartTime = 0:01:14.5
+Path = POS_HAUT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_116]
+TimeLineIndex = 3
+StartTime = 0:01:15.0
+Path = FXT_TOUT_BLINDER.scex
+Length = 0:00:00.4
+Speed = 100
+SpeedType = 2
+[Event_117]
+TimeLineIndex = 5
+StartTime = 0:01:15.0
+Path = MB_SHOW_GOBO3.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_118]
+TimeLineIndex = 3
+StartTime = 0:01:15.4
+Path = DJ_COL_VERT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_119]
+TimeLineIndex = 4
+StartTime = 0:01:15.4
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_120]
+TimeLineIndex = 3
+StartTime = 0:01:16.4
+Path = DJ_COL_ROSE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_121]
+TimeLineIndex = 4
+StartTime = 0:01:16.4
+Path = POS_CROISE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_122]
+TimeLineIndex = 5
+StartTime = 0:01:16.9
+Path = MB_SHOW_GOBO5.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_123]
+TimeLineIndex = 3
+StartTime = 0:01:17.3
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_124]
+TimeLineIndex = 4
+StartTime = 0:01:17.3
+Path = POS_GAUCHE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_125]
+TimeLineIndex = 3
+StartTime = 0:01:18.3
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_126]
+TimeLineIndex = 4
+StartTime = 0:01:18.3
+Path = POS_CENTRE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_127]
+TimeLineIndex = 5
+StartTime = 0:01:18.7
+Path = MB_SHOW_G3_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_128]
+TimeLineIndex = 3
+StartTime = 0:01:19.2
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_129]
+TimeLineIndex = 4
+StartTime = 0:01:19.2
+Path = POS_DROITE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_130]
+TimeLineIndex = 3
+StartTime = 0:01:20.1
+Path = DJ_COL_ROUGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_131]
+TimeLineIndex = 4
+StartTime = 0:01:20.1
+Path = POS_HAUT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_132]
+TimeLineIndex = 5
+StartTime = 0:01:20.6
+Path = MB_SHOW_G5_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_133]
+TimeLineIndex = 3
+StartTime = 0:01:21.1
+Path = DJ_COL_BLEU.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_134]
+TimeLineIndex = 4
+StartTime = 0:01:21.1
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_135]
+TimeLineIndex = 3
+StartTime = 0:01:22.0
+Path = DJ_COL_VERT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_136]
+TimeLineIndex = 4
+StartTime = 0:01:22.0
+Path = POS_CROISE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_137]
+TimeLineIndex = 5
+StartTime = 0:01:22.5
+Path = MB_SHOW_G7_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_138]
+TimeLineIndex = 3
+StartTime = 0:01:22.9
+Path = FXT_TOUT_ETOILES.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_139]
+TimeLineIndex = 4
+StartTime = 0:01:22.9
+Path = POS_GAUCHE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_140]
+TimeLineIndex = 4
+StartTime = 0:01:23.9
+Path = POS_CENTRE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_141]
+TimeLineIndex = 5
+StartTime = 0:01:24.4
+Path = MB_SHOW_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_142]
+TimeLineIndex = 3
+StartTime = 0:01:24.8
+Path = DJ_COL_ROSE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_143]
+TimeLineIndex = 4
+StartTime = 0:01:24.8
+Path = POS_DROITE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_144]
+TimeLineIndex = 3
+StartTime = 0:01:25.8
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_145]
+TimeLineIndex = 4
+StartTime = 0:01:25.8
+Path = POS_HAUT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_146]
+TimeLineIndex = 5
+StartTime = 0:01:26.2
+Path = MB_SHOW_GOBO3.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_147]
+TimeLineIndex = 3
+StartTime = 0:01:26.7
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_148]
+TimeLineIndex = 4
+StartTime = 0:01:26.7
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_149]
+TimeLineIndex = 3
+StartTime = 0:01:27.6
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_150]
+TimeLineIndex = 4
+StartTime = 0:01:27.6
+Path = POS_CROISE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_151]
+TimeLineIndex = 5
+StartTime = 0:01:28.1
+Path = MB_SHOW_GOBO5.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_152]
+TimeLineIndex = 3
+StartTime = 0:01:28.6
+Path = DJ_COL_ROUGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_153]
+TimeLineIndex = 4
+StartTime = 0:01:28.6
+Path = POS_GAUCHE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_154]
+TimeLineIndex = 3
+StartTime = 0:01:29.5
+Path = DJ_COL_BLEU.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_155]
+TimeLineIndex = 4
+StartTime = 0:01:29.5
+Path = POS_CENTRE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_156]
+TimeLineIndex = 3
+StartTime = 0:01:30.0
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_157]
+TimeLineIndex = 4
+StartTime = 0:01:30.0
+Path = POS_CENTRE.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_158]
+TimeLineIndex = 5
+StartTime = 0:01:30.0
+Path = MB_SHOW_OUVERT.scex
+Length = 0:00:15.0
+Speed = 100
+SpeedType = 2
+[Event_159]
+TimeLineIndex = 3
+StartTime = 0:01:33.7
+Path = DJ_COL_VERT.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_160]
+TimeLineIndex = 4
+StartTime = 0:01:33.7
+Path = POS_EVENTAIL.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_161]
+TimeLineIndex = 3
+StartTime = 0:01:37.5
+Path = DJ_COL_BLEU.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_162]
+TimeLineIndex = 4
+StartTime = 0:01:37.5
+Path = POS_PUBLIC.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_163]
+TimeLineIndex = 3
+StartTime = 0:01:41.2
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_164]
+TimeLineIndex = 4
+StartTime = 0:01:41.2
+Path = POS_CENTRE.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_165]
+TimeLineIndex = 3
+StartTime = 0:01:45.0
+Path = DJ_COL_VERT.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_166]
+TimeLineIndex = 4
+StartTime = 0:01:45.0
+Path = POS_EVENTAIL.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_167]
+TimeLineIndex = 5
+StartTime = 0:01:45.0
+Path = MB_SHOW_OUVERT.scex
+Length = 0:00:15.0
+Speed = 100
+SpeedType = 2
+[Event_168]
+TimeLineIndex = 3
+StartTime = 0:01:48.7
+Path = DJ_COL_BLEU.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_169]
+TimeLineIndex = 4
+StartTime = 0:01:48.7
+Path = POS_PUBLIC.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_170]
+TimeLineIndex = 3
+StartTime = 0:01:52.5
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_171]
+TimeLineIndex = 4
+StartTime = 0:01:52.5
+Path = POS_CENTRE.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_172]
+TimeLineIndex = 3
+StartTime = 0:01:56.2
+Path = DJ_COL_VERT.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_173]
+TimeLineIndex = 4
+StartTime = 0:01:56.2
+Path = POS_EVENTAIL.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_174]
+TimeLineIndex = 3
+StartTime = 0:02:00.0
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_175]
+TimeLineIndex = 4
+StartTime = 0:02:00.0
+Path = POS_EVENTAIL.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_176]
+TimeLineIndex = 5
+StartTime = 0:02:00.0
+Path = MB_SHOW_PRISME.scex
+Length = 0:00:15.0
+Speed = 100
+SpeedType = 2
+[Event_177]
+TimeLineIndex = 3
+StartTime = 0:02:01.9
+Path = DJ_COL_BLEU.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_178]
+TimeLineIndex = 4
+StartTime = 0:02:01.9
+Path = POS_CROISE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_179]
+TimeLineIndex = 3
+StartTime = 0:02:03.7
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_180]
+TimeLineIndex = 4
+StartTime = 0:02:03.7
+Path = POS_GAUCHE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_181]
+TimeLineIndex = 3
+StartTime = 0:02:05.6
+Path = DJ_COL_ROSE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_182]
+TimeLineIndex = 4
+StartTime = 0:02:05.6
+Path = POS_CENTRE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_183]
+TimeLineIndex = 3
+StartTime = 0:02:07.5
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_184]
+TimeLineIndex = 4
+StartTime = 0:02:07.5
+Path = POS_DROITE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_185]
+TimeLineIndex = 3
+StartTime = 0:02:09.4
+Path = DJ_COL_BLEU.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_186]
+TimeLineIndex = 4
+StartTime = 0:02:09.4
+Path = POS_HAUT.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_187]
+TimeLineIndex = 3
+StartTime = 0:02:11.2
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_188]
+TimeLineIndex = 4
+StartTime = 0:02:11.2
+Path = POS_EVENTAIL.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_189]
+TimeLineIndex = 3
+StartTime = 0:02:13.1
+Path = DJ_COL_ROSE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_190]
+TimeLineIndex = 4
+StartTime = 0:02:13.1
+Path = POS_CROISE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_191]
+TimeLineIndex = 3
+StartTime = 0:02:15.0
+Path = DJ_COL_VERT.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_192]
+TimeLineIndex = 4
+StartTime = 0:02:15.0
+Path = POS_EVENTAIL.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_193]
+TimeLineIndex = 5
+StartTime = 0:02:15.0
+Path = MB_SHOW_OUVERT.scex
+Length = 0:00:15.0
+Speed = 100
+SpeedType = 2
+[Event_194]
+TimeLineIndex = 3
+StartTime = 0:02:18.7
+Path = DJ_COL_BLEU.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_195]
+TimeLineIndex = 4
+StartTime = 0:02:18.7
+Path = POS_PUBLIC.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_196]
+TimeLineIndex = 3
+StartTime = 0:02:22.5
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_197]
+TimeLineIndex = 4
+StartTime = 0:02:22.5
+Path = POS_CENTRE.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_198]
+TimeLineIndex = 3
+StartTime = 0:02:26.2
+Path = DJ_COL_VERT.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_199]
+TimeLineIndex = 4
+StartTime = 0:02:26.2
+Path = POS_EVENTAIL.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_200]
+TimeLineIndex = 3
+StartTime = 0:02:30.0
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_201]
+TimeLineIndex = 4
+StartTime = 0:02:30.0
+Path = POS_EVENTAIL.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_202]
+TimeLineIndex = 5
+StartTime = 0:02:30.0
+Path = MB_SHOW_PRISME.scex
+Length = 0:00:15.0
+Speed = 100
+SpeedType = 2
+[Event_203]
+TimeLineIndex = 3
+StartTime = 0:02:31.9
+Path = DJ_COL_BLEU.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_204]
+TimeLineIndex = 4
+StartTime = 0:02:31.9
+Path = POS_CROISE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_205]
+TimeLineIndex = 3
+StartTime = 0:02:33.7
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_206]
+TimeLineIndex = 4
+StartTime = 0:02:33.7
+Path = POS_GAUCHE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_207]
+TimeLineIndex = 3
+StartTime = 0:02:35.6
+Path = DJ_COL_ROSE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_208]
+TimeLineIndex = 4
+StartTime = 0:02:35.6
+Path = POS_CENTRE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_209]
+TimeLineIndex = 3
+StartTime = 0:02:37.5
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_210]
+TimeLineIndex = 4
+StartTime = 0:02:37.5
+Path = POS_DROITE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_211]
+TimeLineIndex = 3
+StartTime = 0:02:39.4
+Path = DJ_COL_BLEU.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_212]
+TimeLineIndex = 4
+StartTime = 0:02:39.4
+Path = POS_HAUT.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_213]
+TimeLineIndex = 3
+StartTime = 0:02:41.2
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_214]
+TimeLineIndex = 4
+StartTime = 0:02:41.2
+Path = POS_EVENTAIL.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_215]
+TimeLineIndex = 3
+StartTime = 0:02:43.1
+Path = FXT_TOUT_STROBE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_216]
+TimeLineIndex = 4
+StartTime = 0:02:43.1
+Path = POS_CROISE.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_217]
+TimeLineIndex = 3
+StartTime = 0:02:45.0
+Path = FXT_TOUT_BLINDER.scex
+Length = 0:00:00.4
+Speed = 100
+SpeedType = 2
+[Event_218]
+TimeLineIndex = 5
+StartTime = 0:02:45.0
+Path = MB_SHOW_G3_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_219]
+TimeLineIndex = 3
+StartTime = 0:02:45.4
+Path = DJ_COL_BLEU.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_220]
+TimeLineIndex = 4
+StartTime = 0:02:45.4
+Path = POS_GAUCHE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_221]
+TimeLineIndex = 3
+StartTime = 0:02:46.4
+Path = DJ_COL_VERT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_222]
+TimeLineIndex = 4
+StartTime = 0:02:46.4
+Path = POS_CENTRE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_223]
+TimeLineIndex = 5
+StartTime = 0:02:46.9
+Path = MB_SHOW_G5_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_224]
+TimeLineIndex = 3
+StartTime = 0:02:47.3
+Path = DJ_COL_ROSE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_225]
+TimeLineIndex = 4
+StartTime = 0:02:47.3
+Path = POS_DROITE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_226]
+TimeLineIndex = 3
+StartTime = 0:02:48.3
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_227]
+TimeLineIndex = 4
+StartTime = 0:02:48.3
+Path = POS_HAUT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_228]
+TimeLineIndex = 5
+StartTime = 0:02:48.7
+Path = MB_SHOW_G7_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_229]
+TimeLineIndex = 3
+StartTime = 0:02:49.2
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_230]
+TimeLineIndex = 4
+StartTime = 0:02:49.2
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_231]
+TimeLineIndex = 3
+StartTime = 0:02:50.1
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_232]
+TimeLineIndex = 4
+StartTime = 0:02:50.1
+Path = POS_CROISE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_233]
+TimeLineIndex = 5
+StartTime = 0:02:50.6
+Path = MB_SHOW_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_234]
+TimeLineIndex = 3
+StartTime = 0:02:51.1
+Path = DJ_COL_ROUGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_235]
+TimeLineIndex = 4
+StartTime = 0:02:51.1
+Path = POS_GAUCHE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_236]
+TimeLineIndex = 3
+StartTime = 0:02:52.0
+Path = DJ_COL_BLEU.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_237]
+TimeLineIndex = 4
+StartTime = 0:02:52.0
+Path = POS_CENTRE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_238]
+TimeLineIndex = 5
+StartTime = 0:02:52.5
+Path = MB_SHOW_GOBO3.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_239]
+TimeLineIndex = 3
+StartTime = 0:02:52.9
+Path = FXT_TOUT_ETOILES.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_240]
+TimeLineIndex = 4
+StartTime = 0:02:52.9
+Path = POS_DROITE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_241]
+TimeLineIndex = 4
+StartTime = 0:02:53.9
+Path = POS_HAUT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_242]
+TimeLineIndex = 5
+StartTime = 0:02:54.4
+Path = MB_SHOW_GOBO5.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_243]
+TimeLineIndex = 3
+StartTime = 0:02:54.8
+Path = DJ_COL_VERT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_244]
+TimeLineIndex = 4
+StartTime = 0:02:54.8
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_245]
+TimeLineIndex = 3
+StartTime = 0:02:55.8
+Path = DJ_COL_ROSE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_246]
+TimeLineIndex = 4
+StartTime = 0:02:55.8
+Path = POS_CROISE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_247]
+TimeLineIndex = 5
+StartTime = 0:02:56.2
+Path = MB_SHOW_G3_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_248]
+TimeLineIndex = 3
+StartTime = 0:02:56.7
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_249]
+TimeLineIndex = 4
+StartTime = 0:02:56.7
+Path = POS_GAUCHE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_250]
+TimeLineIndex = 3
+StartTime = 0:02:57.6
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_251]
+TimeLineIndex = 4
+StartTime = 0:02:57.6
+Path = POS_CENTRE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_252]
+TimeLineIndex = 5
+StartTime = 0:02:58.1
+Path = MB_SHOW_G5_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_253]
+TimeLineIndex = 3
+StartTime = 0:02:58.6
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_254]
+TimeLineIndex = 4
+StartTime = 0:02:58.6
+Path = POS_DROITE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_255]
+TimeLineIndex = 3
+StartTime = 0:02:59.5
+Path = DJ_COL_ROUGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_256]
+TimeLineIndex = 4
+StartTime = 0:02:59.5
+Path = POS_HAUT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_257]
+TimeLineIndex = 3
+StartTime = 0:03:00.0
+Path = FXT_TOUT_BLINDER.scex
+Length = 0:00:00.4
+Speed = 100
+SpeedType = 2
+[Event_258]
+TimeLineIndex = 5
+StartTime = 0:03:00.0
+Path = MB_SHOW_G7_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_259]
+TimeLineIndex = 3
+StartTime = 0:03:00.4
+Path = DJ_COL_BLEU.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_260]
+TimeLineIndex = 4
+StartTime = 0:03:00.4
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_261]
+TimeLineIndex = 3
+StartTime = 0:03:01.4
+Path = DJ_COL_VERT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_262]
+TimeLineIndex = 4
+StartTime = 0:03:01.4
+Path = POS_CROISE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_263]
+TimeLineIndex = 5
+StartTime = 0:03:01.9
+Path = MB_SHOW_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_264]
+TimeLineIndex = 3
+StartTime = 0:03:02.3
+Path = DJ_COL_ROSE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_265]
+TimeLineIndex = 4
+StartTime = 0:03:02.3
+Path = POS_GAUCHE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_266]
+TimeLineIndex = 3
+StartTime = 0:03:03.3
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_267]
+TimeLineIndex = 4
+StartTime = 0:03:03.3
+Path = POS_CENTRE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_268]
+TimeLineIndex = 5
+StartTime = 0:03:03.7
+Path = MB_SHOW_GOBO3.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_269]
+TimeLineIndex = 3
+StartTime = 0:03:04.2
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_270]
+TimeLineIndex = 4
+StartTime = 0:03:04.2
+Path = POS_DROITE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_271]
+TimeLineIndex = 3
+StartTime = 0:03:05.1
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_272]
+TimeLineIndex = 4
+StartTime = 0:03:05.1
+Path = POS_HAUT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_273]
+TimeLineIndex = 5
+StartTime = 0:03:05.6
+Path = MB_SHOW_GOBO5.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_274]
+TimeLineIndex = 3
+StartTime = 0:03:06.1
+Path = DJ_COL_ROUGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_275]
+TimeLineIndex = 4
+StartTime = 0:03:06.1
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_276]
+TimeLineIndex = 3
+StartTime = 0:03:07.0
+Path = DJ_COL_BLEU.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_277]
+TimeLineIndex = 4
+StartTime = 0:03:07.0
+Path = POS_CROISE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_278]
+TimeLineIndex = 5
+StartTime = 0:03:07.5
+Path = MB_SHOW_G3_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_279]
+TimeLineIndex = 3
+StartTime = 0:03:07.9
+Path = FXT_TOUT_CHENILLARD.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_280]
+TimeLineIndex = 4
+StartTime = 0:03:07.9
+Path = POS_GAUCHE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_281]
+TimeLineIndex = 4
+StartTime = 0:03:08.9
+Path = POS_CENTRE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_282]
+TimeLineIndex = 5
+StartTime = 0:03:09.4
+Path = MB_SHOW_G5_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_283]
+TimeLineIndex = 3
+StartTime = 0:03:09.8
+Path = DJ_COL_VERT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_284]
+TimeLineIndex = 4
+StartTime = 0:03:09.8
+Path = POS_DROITE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_285]
+TimeLineIndex = 3
+StartTime = 0:03:10.8
+Path = DJ_COL_ROSE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_286]
+TimeLineIndex = 4
+StartTime = 0:03:10.8
+Path = POS_HAUT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_287]
+TimeLineIndex = 5
+StartTime = 0:03:11.2
+Path = MB_SHOW_G7_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_288]
+TimeLineIndex = 3
+StartTime = 0:03:11.7
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_289]
+TimeLineIndex = 4
+StartTime = 0:03:11.7
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_290]
+TimeLineIndex = 3
+StartTime = 0:03:12.6
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_291]
+TimeLineIndex = 4
+StartTime = 0:03:12.6
+Path = POS_CROISE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_292]
+TimeLineIndex = 5
+StartTime = 0:03:13.1
+Path = MB_SHOW_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_293]
+TimeLineIndex = 3
+StartTime = 0:03:13.6
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_294]
+TimeLineIndex = 4
+StartTime = 0:03:13.6
+Path = POS_GAUCHE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_295]
+TimeLineIndex = 3
+StartTime = 0:03:14.5
+Path = DJ_COL_ROUGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_296]
+TimeLineIndex = 4
+StartTime = 0:03:14.5
+Path = POS_CENTRE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_297]
+TimeLineIndex = 3
+StartTime = 0:03:15.0
+Path = FXT_TOUT_BLINDER.scex
+Length = 0:00:00.4
+Speed = 100
+SpeedType = 2
+[Event_298]
+TimeLineIndex = 5
+StartTime = 0:03:15.0
+Path = MB_SHOW_GOBO3.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_299]
+TimeLineIndex = 3
+StartTime = 0:03:15.4
+Path = DJ_COL_BLEU.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_300]
+TimeLineIndex = 4
+StartTime = 0:03:15.4
+Path = POS_DROITE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_301]
+TimeLineIndex = 3
+StartTime = 0:03:16.4
+Path = DJ_COL_VERT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_302]
+TimeLineIndex = 4
+StartTime = 0:03:16.4
+Path = POS_HAUT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_303]
+TimeLineIndex = 5
+StartTime = 0:03:16.9
+Path = MB_SHOW_GOBO5.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_304]
+TimeLineIndex = 3
+StartTime = 0:03:17.3
+Path = DJ_COL_ROSE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_305]
+TimeLineIndex = 4
+StartTime = 0:03:17.3
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_306]
+TimeLineIndex = 3
+StartTime = 0:03:18.3
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_307]
+TimeLineIndex = 4
+StartTime = 0:03:18.3
+Path = POS_CROISE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_308]
+TimeLineIndex = 5
+StartTime = 0:03:18.7
+Path = MB_SHOW_G3_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_309]
+TimeLineIndex = 3
+StartTime = 0:03:19.2
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_310]
+TimeLineIndex = 4
+StartTime = 0:03:19.2
+Path = POS_GAUCHE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_311]
+TimeLineIndex = 3
+StartTime = 0:03:20.1
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_312]
+TimeLineIndex = 4
+StartTime = 0:03:20.1
+Path = POS_CENTRE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_313]
+TimeLineIndex = 5
+StartTime = 0:03:20.6
+Path = MB_SHOW_G5_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_314]
+TimeLineIndex = 3
+StartTime = 0:03:21.1
+Path = DJ_COL_ROUGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_315]
+TimeLineIndex = 4
+StartTime = 0:03:21.1
+Path = POS_DROITE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_316]
+TimeLineIndex = 3
+StartTime = 0:03:22.0
+Path = DJ_COL_BLEU.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_317]
+TimeLineIndex = 4
+StartTime = 0:03:22.0
+Path = POS_HAUT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_318]
+TimeLineIndex = 5
+StartTime = 0:03:22.5
+Path = MB_SHOW_G7_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_319]
+TimeLineIndex = 3
+StartTime = 0:03:22.9
+Path = FXT_TOUT_DISCO.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_320]
+TimeLineIndex = 4
+StartTime = 0:03:22.9
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_321]
+TimeLineIndex = 4
+StartTime = 0:03:23.9
+Path = POS_CROISE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_322]
+TimeLineIndex = 5
+StartTime = 0:03:24.4
+Path = MB_SHOW_PRISME.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_323]
+TimeLineIndex = 3
+StartTime = 0:03:24.8
+Path = DJ_COL_VERT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_324]
+TimeLineIndex = 4
+StartTime = 0:03:24.8
+Path = POS_GAUCHE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_325]
+TimeLineIndex = 3
+StartTime = 0:03:25.8
+Path = DJ_COL_ROSE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_326]
+TimeLineIndex = 4
+StartTime = 0:03:25.8
+Path = POS_CENTRE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_327]
+TimeLineIndex = 5
+StartTime = 0:03:26.2
+Path = MB_SHOW_GOBO3.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_328]
+TimeLineIndex = 3
+StartTime = 0:03:26.7
+Path = DJ_COL_ORANGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_329]
+TimeLineIndex = 4
+StartTime = 0:03:26.7
+Path = POS_DROITE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_330]
+TimeLineIndex = 3
+StartTime = 0:03:27.6
+Path = DJ_COL_JAUNE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_331]
+TimeLineIndex = 4
+StartTime = 0:03:27.6
+Path = POS_HAUT.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_332]
+TimeLineIndex = 5
+StartTime = 0:03:28.1
+Path = MB_SHOW_GOBO5.scex
+Length = 0:00:01.8
+Speed = 100
+SpeedType = 2
+[Event_333]
+TimeLineIndex = 3
+StartTime = 0:03:28.6
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_334]
+TimeLineIndex = 4
+StartTime = 0:03:28.6
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_335]
+TimeLineIndex = 3
+StartTime = 0:03:29.5
+Path = DJ_COL_ROUGE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_336]
+TimeLineIndex = 4
+StartTime = 0:03:29.5
+Path = POS_CROISE.scex
+Length = 0:00:00.9
+Speed = 100
+SpeedType = 2
+[Event_337]
+TimeLineIndex = 3
+StartTime = 0:03:30.0
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_338]
+TimeLineIndex = 4
+StartTime = 0:03:30.0
+Path = POS_EVENTAIL.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_339]
+TimeLineIndex = 5
+StartTime = 0:03:30.0
+Path = MB_SHOW_OUVERT.scex
+Length = 0:00:15.0
+Speed = 100
+SpeedType = 2
+[Event_340]
+TimeLineIndex = 3
+StartTime = 0:03:33.7
+Path = DJ_COL_VERT.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_341]
+TimeLineIndex = 4
+StartTime = 0:03:33.7
+Path = POS_PUBLIC.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_342]
+TimeLineIndex = 3
+StartTime = 0:03:37.5
+Path = DJ_COL_BLEU.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_343]
+TimeLineIndex = 4
+StartTime = 0:03:37.5
+Path = POS_CENTRE.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_344]
+TimeLineIndex = 3
+StartTime = 0:03:41.2
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_345]
+TimeLineIndex = 4
+StartTime = 0:03:41.2
+Path = POS_EVENTAIL.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_346]
+TimeLineIndex = 3
+StartTime = 0:03:45.0
+Path = DJ_COL_VERT.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_347]
+TimeLineIndex = 4
+StartTime = 0:03:45.0
+Path = POS_PUBLIC.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_348]
+TimeLineIndex = 5
+StartTime = 0:03:45.0
+Path = MB_SHOW_OUVERT.scex
+Length = 0:00:07.6
+Speed = 100
+SpeedType = 2
+[Event_349]
+TimeLineIndex = 3
+StartTime = 0:03:48.7
+Path = DJ_COL_BLEU.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_350]
+TimeLineIndex = 4
+StartTime = 0:03:48.7
+Path = POS_CENTRE.scex
+Length = 0:00:03.7
+Speed = 100
+SpeedType = 2
+[Event_351]
+TimeLineIndex = 3
+StartTime = 0:03:52.5
+Path = DJ_COL_VIOLET.scex
+Length = 0:00:00.1
+Speed = 100
+SpeedType = 2
+[Event_352]
+TimeLineIndex = 4
+StartTime = 0:03:52.5
+Path = POS_EVENTAIL.scex
+Length = 0:00:00.1
+Speed = 100
+SpeedType = 2
