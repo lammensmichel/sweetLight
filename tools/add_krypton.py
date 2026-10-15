@@ -35,7 +35,7 @@ CURVES = os.path.join(BASE, "Editor", "Generator", "curves_pantilt")
 
 # ---------- Fixtures ----------
 KR_MODEL = "MAC250_KRYPTON"
-KR_ADDR = [281, 298, 315, 332, 349, 366]          # regle sur l'afficheur de chaque Krypton
+KR_ADDR = [277, 294, 311, 328, 345, 362]          # regle sur l'afficheur de chaque Krypton
 KR_NAMES = [KR_MODEL] + ["%s #%d" % (KR_MODEL, k) for k in range(2, 7)]
 # Canaux du profil (ordre 16-bit Extended, verifie contre le manuel)
 KR_CH = ("shutter,dimmer,dimmer_fine,color,color_fine,gobo,gobo_rotate,gobo_urotate,focus,focus_fine,"
