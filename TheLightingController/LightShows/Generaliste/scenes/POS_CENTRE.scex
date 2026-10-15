@@ -18,28 +18,28 @@
   <Steps>
     <Step length="500">
       <Fixture id="1789402923">
-        <Channel index="0" name="pan" value="128"/>
-        <Channel index="2" name="tilt" value="128"/>
+        <Channel index="0" name="pan" value="85"/>
+        <Channel index="2" name="tilt" value="18"/>
       </Fixture>
       <Fixture id="1789402924">
-        <Channel index="0" name="pan" value="128"/>
-        <Channel index="2" name="tilt" value="128"/>
+        <Channel index="0" name="pan" value="85"/>
+        <Channel index="2" name="tilt" value="18"/>
       </Fixture>
       <Fixture id="1789402925">
-        <Channel index="0" name="pan" value="128"/>
-        <Channel index="2" name="tilt" value="128"/>
+        <Channel index="0" name="pan" value="85"/>
+        <Channel index="2" name="tilt" value="18"/>
       </Fixture>
       <Fixture id="1789402926">
-        <Channel index="0" name="pan" value="128"/>
-        <Channel index="2" name="tilt" value="128"/>
+        <Channel index="0" name="pan" value="85"/>
+        <Channel index="2" name="tilt" value="18"/>
       </Fixture>
       <Fixture id="1789402939">
-        <Channel index="0" name="pan" value="128"/>
-        <Channel index="2" name="tilt" value="128"/>
+        <Channel index="0" name="pan" value="159"/>
+        <Channel index="2" name="tilt" value="49"/>
       </Fixture>
       <Fixture id="1789402940">
-        <Channel index="0" name="pan" value="128"/>
-        <Channel index="2" name="tilt" value="128"/>
+        <Channel index="0" name="pan" value="159"/>
+        <Channel index="2" name="tilt" value="49"/>
       </Fixture>
       <Fixture id="1791498420">
         <Channel index="11" name="pan" value="128"/>
