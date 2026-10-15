@@ -43,14 +43,16 @@ def main():
     events += line(5, STROBES, 16, 8, off=8)     # un decale/strobe de 8 s, toutes les 16 s
     events += line(6, POSITIONS, 24, 24, off=2)  # une position toutes les 24 s
     events.sort(key=lambda e: (e[1], e[0]))
-    out = ["﻿", "[Params]", "Version = 0.2", "CommentTimeLine = 0", "LightTimeLines = 4",
+    out = ["[Params]", "Version = 0.2", "CommentTimeLine = 0", "LightTimeLines = 4",
            "MediaTimeLines = 1", "ShowWaveForm = 1", "Zoom = 1", "MaxTime = %d:%02d:%02d" % (TOTAL//3600, TOTAL%3600//60, TOTAL%60),
            "TimeLine_1 = VIDEO PICTURE TIMELINE", "TimeLine_2 = Musique", "TimeLine_3 = Couleurs",
            "TimeLine_4 = Effets", "TimeLine_5 = Strobe / decale", "TimeLine_6 = Positions"]
     for i, (idx, t, scene, dur) in enumerate(events):
         out += ["[Event_%d]" % i, "TimeLineIndex = %d" % idx, "StartTime = " + tms(t),
                 "Path = " + scene, "Length = " + tms(dur), "Speed = 100", "SpeedType = 2"]
-    open(os.path.join(TLDIR, "show_auto.tml"), "w", encoding="utf-8").write("\n".join(out) + "\n")
+    # Sweetlight (appli d'origine Windows) ne charge un .tml qu'avec fins de ligne CRLF + BOM
+    data = b"\xef\xbb\xbf" + ("\r\n".join(out) + "\r\n").encode("utf-8")
+    open(os.path.join(TLDIR, "show_auto.tml"), "wb").write(data)
     print("add_timeline : show_auto.tml (%d s, %d evenements) - couleurs:%d effets:%d strobes:%d positions:%d" %
           (TOTAL, len(events), len(COULEURS), len(EFFETS), len(STROBES), len(POSITIONS)))
 
