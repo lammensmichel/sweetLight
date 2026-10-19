@@ -1,0 +1,119 @@
+﻿ViewType = VIEW_TYPE_HEAD
+ViewPower = VIEW_POWER_LAMP1200W
+ViewAnglePan = 540
+ViewAngleTilt = 270
+ViewAngleBeam = 20
+ViewReversePan = FALSE
+ViewReverseTilt = FALSE
+ViewReverseDimmer = FALSE
+ViewReverseIris = FALSE
+ViewColor = 16777215
+2DViewImage = 
+
+Channel = dimmer
+
+Channel = udimmer
+
+Channel = pan
+
+Channel = upan
+
+Channel = tilt
+
+Channel = utilt
+
+Channel = cyan
+ open,0,0 position1,32,32 position2,64,64 position3,96,96 position4,128,128 position5,160,160 position6,192,192 position7,224,224 plein,255,255 
+
+Channel = ucyan
+
+Channel = Cyan Control
+ continu,0,9 discret_demi-positions,10,19 spin,20,39 flash_blanc_aleatoire_lent,40,43 flash_blanc_aleatoire_moyen,44,46 flash_blanc_aleatoire_rapide,47,49 flash_blanc_lent_a_rapide,50,255 
+
+Channel = yellow
+ open,0,0 position1,32,32 position2,64,64 position3,96,96 position4,128,128 position5,160,160 position6,192,192 position7,224,224 plein,255,255 
+
+Channel = uyellow
+
+Channel = Yellow Control
+ continu,0,9 discret_demi-positions,10,19 spin,20,39 flash_blanc_aleatoire_lent,40,43 flash_blanc_aleatoire_moyen,44,46 flash_blanc_aleatoire_rapide,47,49 flash_blanc_lent_a_rapide,50,255 
+
+Channel = magenta
+ open,0,0 position1,32,32 position2,64,64 position3,96,96 position4,128,128 position5,160,160 position6,192,192 position7,224,224 plein,255,255 
+
+Channel = umagenta
+
+Channel = Magenta Control
+ continu,0,9 discret_demi-positions,10,19 spin,20,39 flash_blanc_aleatoire_lent,40,43 flash_blanc_aleatoire_moyen,44,46 flash_blanc_aleatoire_rapide,47,49 flash_blanc_lent_a_rapide,50,255 
+
+Channel = color
+ open,0,0 couleur1,32,32 couleur2,64,64 couleur3,96,96 couleur4,128,128 couleur5,160,160 couleur6,192,192 couleur7,224,224 
+
+Channel = ucolor
+
+Channel = Designer Control
+ continu,0,9 discret_demi-positions,10,19 spin,20,39 flash_blanc_aleatoire_lent,40,43 flash_blanc_aleatoire_moyen,44,46 flash_blanc_aleatoire_rapide,47,49 flash_blanc_lent_a_rapide,50,255 
+
+Channel = gobo
+ Miscellaneous/open,0,0 Miscellaneous/gobo1,30,30 Miscellaneous/gobo2,63,63 Miscellaneous/gobo3,95,95 Miscellaneous/gobo4,128,128 Miscellaneous/gobo5,161,161 Miscellaneous/gobo6,193,193 Miscellaneous/gobo7,226,226 
+
+Channel = ugobo
+
+Channel = Gobo1 Control
+ continu,0,9 discret_demi-positions,10,19 spin,20,39 flash_blanc_aleatoire_lent,40,43 flash_blanc_aleatoire_moyen,44,46 flash_blanc_aleatoire_rapide,47,49 flash_blanc_lent_a_rapide,50,255 
+
+Channel = gobo_rotate
+ right_rotate,0,126 stop,127,128 left_rotate,129,255 
+
+Channel = gobo_urotate
+
+Channel = Index1 Control
+ continu,0,9 discret_demi-positions,10,19 spin,20,39 flash_blanc_aleatoire_lent,40,43 flash_blanc_aleatoire_moyen,44,46 flash_blanc_aleatoire_rapide,47,49 flash_blanc_lent_a_rapide,50,255 
+
+Channel = gobo2
+ Miscellaneous/open,0,0 Miscellaneous/gobo1,30,30 Miscellaneous/gobo2,63,63 Miscellaneous/gobo3,95,95 Miscellaneous/gobo4,128,128 Miscellaneous/gobo5,161,161 Miscellaneous/gobo6,193,193 Miscellaneous/gobo7,226,226 
+
+Channel = ugobo2
+
+Channel = Gobo2 Control
+ continu,0,9 discret_demi-positions,10,19 spin,20,39 flash_blanc_aleatoire_lent,40,43 flash_blanc_aleatoire_moyen,44,46 flash_blanc_aleatoire_rapide,47,49 flash_blanc_lent_a_rapide,50,255 
+
+Channel = gobo_rotate2
+ right_rotate,0,126 stop,127,128 left_rotate,129,255 
+
+Channel = gobo_urotate2
+
+Channel = Index2 Control
+ continu,0,9 discret_demi-positions,10,19 spin,20,39 flash_blanc_aleatoire_lent,40,43 flash_blanc_aleatoire_moyen,44,46 flash_blanc_aleatoire_rapide,47,49 flash_blanc_lent_a_rapide,50,255 
+
+Channel = zoom
+
+Channel = uzoom
+
+Channel = focus
+
+Channel = ufocus
+
+Channel = iris
+ ferme,0,0 index,1,254 open,255,255 
+
+Channel = uiris
+
+Channel = shutter
+ open,0,9 closed,10,19 pulse,20,59 ceiling_fan,60,99 random_strobe_lent,100,102 random_strobe_moyen,103,106 random_strobe_rapide,107,109 strobe,110,255 
+
+Channel = frost
+ no_function,0,0 frost,1,255 
+
+Channel = focus_time
+ plein_vitesse,0,0 temps_0.2s_a_310s,1,254 suit_le_temps_console,255,255 
+
+Channel = color_time
+ plein_vitesse,0,0 temps_0.2s_a_310s,1,254 suit_le_temps_console,255,255 
+
+Channel = beam_time
+ plein_vitesse,0,0 temps_0.2s_a_310s,1,254 suit_le_temps_console,255,255 
+
+Channel = control
+ no_function,0,9 reset_tout,10,10 reset_mecanismes_en_erreur,11,11 reset_zoom_edge,12,12 reset_couleur,14,14 reset_gobos,16,16 reset_dimmer_strobe_iris,18,18 reset_pan_tilt,19,19 lamp_off,20,20 lamp_on,30,30 lampe_1400W,40,40 lampe_1200W,45,45 lampe_900W,50,50 zoom_table_30ft,60,60 zoom_table_50ft,62,62 zoom_table_75ft,64,64 zoom_table_100ft,66,66 zoom_table_300ft,68,68 zoom_table_15ft,70,70 zoom_table_narrow,72,72 zoom_maintien_focus,75,75 zoom_rapide,77,77 ecran_on,90,90 ecran_off,95,95 pan_lock,100,100 pan_unlock,102,102 tilt_lock,104,104 tilt_unlock,106,106 perte_dmx_garde,114,114 perte_dmx_fondu_30s,116,116 perte_dmx_fondu_60s,118,118 invert_pan,122,122 pan_normal,124,124 invert_tilt,126,126 tilt_normal,128,128 swap_pan_tilt,130,130 no_swap_pan_tilt,132,132 
+
