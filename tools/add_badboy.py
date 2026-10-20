@@ -274,6 +274,12 @@ def put_page(buttons):
                 ("midiout_type", 0), ("midiout_note", TAB_NOTE), ("midiout_data", TAB_LED_ON), ("midiout_data_off", 0)])
             last = list(re.finditer(r"(?m)^buttonstab\d+_\w+ = .*\n", t))[-1]
             t = t[:last.end()] + tab + t[last.end():]
+    # Affichage : sans ce reglage Sweetlight voile les images des boutons (~30 % d'opacite mesure),
+    # les gobos sortent gris sur gris. Cle de [display] (non documentee, lue dans le binaire).
+    if not re.search(r"(?m)^\[display\]$", t):
+        t = re.sub(r"(?m)^\[master_faders\]$", "[display]\n[master_faders]", t, count=1)
+    if not re.search(r"(?m)^no_button_overlay = ", t):
+        t = re.sub(r"(?m)^\[display\]\n", "[display]\nno_button_overlay = yes\n", t, count=1)
     open(LIVE, "wb").write((b"\xef\xbb\xbf" if bom else b"") + t.encode("utf-8"))
     return pn, not m
 
