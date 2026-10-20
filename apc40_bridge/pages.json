@@ -63,6 +63,14 @@
       "channel": 1,
       "data_on": 1,
       "data_off": 0
+    },
+    {
+      "name": "BAD BOY",
+      "note": 82,
+      "channel": 1,
+      "data_on": 21,
+      "data_off": 0,
+      "sl_device": 10
     }
   ]
 }

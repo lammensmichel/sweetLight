@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1792432048" name="prg" model="prg"/>
+  </Fixtures>
+  <Steps>
+    <Step length="500">
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+        <Channel index="36" name="shutter" value="10"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>
