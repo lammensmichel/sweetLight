@@ -5,11 +5,11 @@ show EXISTANT sans toucher aux autres pages.
 
 La page depasse la grille de l'APC40 (16 lignes x 8) : les lignes 1-5 sont sur les pads de l'APC40,
 les lignes 6-12 seulement a l'ecran (pas de MIDI).
-  APC40  L1  8 couleurs favorites (peignes CMY)
-         L2  roue gobos 1 : OUVERT + 7 gobos (vraies images PRG)
-         L3  roue gobos 2 : OUVERT + 7 gobos
-         L4  rotation gobo 1 et 2 (droite, gauche, stop), ARC-EN-CIEL, FROST
-         L5  ALLUMER, CERCLE, HUIT, VAGUE, STROBE moyen/rapide, PULSE, NOIR
+  APC40  L1  roue gobos 1 : OUVERT + 7 gobos (vraies images PRG)
+         L2  roue gobos 2 : OUVERT + 7 gobos
+         L3  rotation gobo 1 et 2 (droite, gauche, stop), ARC-EN-CIEL, FROST
+         L4  ALLUMER, CERCLE, HUIT, VAGUE, STROBE moyen/rapide, PULSE, NOIR
+         L5  8 couleurs favorites (peignes CMY), juste au-dessus du reste de la palette
   ecran  L6  blancs du plus chaud au plus froid (CTO ... CTB)
          L7  rouges/oranges/jaunes   L8 verts/bleus   L9 violets/roses (cercle chromatique d'affilee)
          L10 roue de couleurs (filtres verre d'origine) + defilement
@@ -374,10 +374,10 @@ def main():
         B.append(button(line, c, color_file[nm], "BB_%s" % nm, rgb_of(nm)))
 
     # ---------- APC40 ----------
-    for c, nm in enumerate(FAVORITES, start=1):                     # L1 favorites (aussi dans la palette L6-L9)
-        color_btn(1, c, nm)
-    for line, wheel, names, (g, ug, ctl) in ((2, 1, W1, ("gobo", "ugobo", "Gobo1 Control")),
-                                              (3, 2, W2, ("gobo2", "ugobo2", "Gobo2 Control"))):
+    for c, nm in enumerate(FAVORITES, start=1):                     # L5 favorites, collees a la palette L6-L9
+        color_btn(5, c, nm)
+    for line, wheel, names, (g, ug, ctl) in ((1, 1, W1, ("gobo", "ugobo", "Gobo1 Control")),
+                                              (2, 2, W2, ("gobo2", "ugobo2", "Gobo2 Control"))):
         f = scene("BB_R%d_OUVERT.scex" % wheel, ids, ON + [(g, 0), (ug, 0), (ctl, 0)])
         B.append(button(line, 1, f, "BB_R%d_OUVERT" % wheel, img=icon("open.png"), shown=""))
         for k, (nm, v) in enumerate(zip(names, GOBO_POS), start=1):
@@ -391,22 +391,22 @@ def main():
         return scene("BB_ROT%d_%s.scex" % (wheel, nm), ids, [(r, idx), (ur, 255 if idx == 127 else 0), (ic, ctl)])
 
     for c, (wheel, nm) in enumerate([(1, "DROITE"), (1, "GAUCHE"), (1, "STOP"), (2, "DROITE"), (2, "GAUCHE"), (2, "STOP")], start=1):
-        B.append(button(4, c, rot(wheel, nm), "BB_ROT%d_%s" % (wheel, nm), img=icon("rotate.png")))
+        B.append(button(3, c, rot(wheel, nm), "BB_ROT%d_%s" % (wheel, nm), img=icon("rotate.png")))
     rainbow = [(1500, ON + col(nm), True) for nm in ["ROUGE", "ORANGE", "JAUNE", "VERT", "CYAN", "BLEU", "VIOLET", "MAGENTA"]]
     rainbow_file = write_scene("BB_ARC_EN_CIEL.scex", ids, rainbow)
-    B.append(button(4, 7, rainbow_file, "BB_ARC_EN_CIEL", 0xFF00C8, speed=True))
-    B.append(button(4, 8, scene("BB_FROST_ON.scex", ids, [("frost", 255)]), "BB_FROST_ON", img=icon("beam.png")))
+    B.append(button(3, 7, rainbow_file, "BB_ARC_EN_CIEL", 0xFF00C8, speed=True))
+    B.append(button(3, 8, scene("BB_FROST_ON.scex", ids, [("frost", 255)]), "BB_FROST_ON", img=icon("beam.png")))
     f = scene("BB_ALLUMER.scex", ids, ON + [("pan", 128), ("upan", 0), ("tilt", 128), ("utilt", 0),
                                              ("zoom", 128), ("uzoom", 0), ("focus", 128), ("ufocus", 0)])
-    B.append(button(5, 1, f, "BB_ALLUMER", 0xFFFFFF))
+    B.append(button(4, 1, f, "BB_ALLUMER", 0xFFFFFF))
     for c, (curve, nm) in enumerate(MOVES, start=2):
         img = os.path.join(MOVES_IMG, curve + ".png")
-        B.append(button(5, c, write_gpj(curve, "BB_" + nm, ids), "BB_" + nm, img=img if os.path.exists(img) else None,
+        B.append(button(4, c, write_gpj(curve, "BB_" + nm, ids), "BB_" + nm, img=img if os.path.exists(img) else None,
                         speed=True, shown="" if os.path.exists(img) else None))
     strobe = lambda nm: scene("BB_%s.scex" % nm, ids, ON[:4] + [("shutter", STROBE[nm])])
     for c, nm in enumerate(["STROBE_MOYEN", "STROBE_RAPIDE", "PULSE"], start=5):
-        B.append(button(5, c, strobe(nm), "BB_" + nm, img=icon("strobe.png")))
-    B.append(button(5, 8, scene("BB_NOIR.scex", ids, [("dimmer", 0), ("udimmer", 0), ("shutter", 10)]), "BB_NOIR", 0))
+        B.append(button(4, c, strobe(nm), "BB_" + nm, img=icon("strobe.png")))
+    B.append(button(4, 8, scene("BB_NOIR.scex", ids, [("dimmer", 0), ("udimmer", 0), ("shutter", 10)]), "BB_NOIR", 0))
 
     # ---------- ecran seul ----------
     for line, row in enumerate(ROWS_CMY, start=6):                  # L6-L9 palette CMY par familles
