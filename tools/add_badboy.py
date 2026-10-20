@@ -209,8 +209,11 @@ def write_gpj(curve, out_name, ids, amp=1):
     return out_name + ".gpj"
 
 
-def button(line, col_, fname, title, rgb=None, img=None, speed=False, flash=False):
-    L = ["line = %d" % line, "column = %d" % col_, "name = %s" % fname, "title = %s" % title]
+def button(line, col_, fname, title, rgb=None, img=None, speed=False, flash=False, shown=None):
+    """shown = texte affiche sur le bouton ("" = image seule, comme generate_page.py : sinon le
+    titre recouvre l'image, qui ne s'affiche qu'en fond pale)."""
+    L = ["line = %d" % line, "column = %d" % col_, "name = %s" % fname,
+         "title = %s" % (title if shown is None else shown)]
     if img: L.append("imgpath = %s" % img)
     if rgb is not None: L.append("color = %d" % rgb)
     if title in KNOB:                     # bouton-curseur pilote par un knob de l'APC40 (cf KR_FOCUS)
@@ -335,10 +338,10 @@ def main():
     for line, wheel, names, (g, ug, ctl) in ((2, 1, W1, ("gobo", "ugobo", "Gobo1 Control")),
                                               (3, 2, W2, ("gobo2", "ugobo2", "Gobo2 Control"))):
         f = scene("BB_R%d_OUVERT.scex" % wheel, ids, ON + [(g, 0), (ug, 0), (ctl, 0)])
-        B.append(button(line, 1, f, "BB_R%d_OUVERT" % wheel, img=icon("open.png")))
+        B.append(button(line, 1, f, "BB_R%d_OUVERT" % wheel, img=icon("open.png"), shown=""))
         for k, (nm, v) in enumerate(zip(names, GOBO_POS), start=1):
             f = scene("BB_R%d_%s.scex" % (wheel, nm), ids, ON + [(g, v >> 8), (ug, v & 255), (ctl, 0)])
-            B.append(button(line, k + 1, f, "BB_R%d_%s" % (wheel, nm), img=os.path.join(GOBO_IMG, "bb_w%d_g%d.png" % (wheel, k))))
+            B.append(button(line, k + 1, f, "BB_R%d_%s" % (wheel, nm), img=os.path.join(GOBO_IMG, "bb_w%d_g%d.png" % (wheel, k)), shown=""))
 
     def rot(wheel, nm):
         ctl, idx = ROT[nm]
@@ -356,7 +359,8 @@ def main():
     B.append(button(5, 1, f, "BB_ALLUMER", 0xFFFFFF))
     for c, (curve, nm) in enumerate(MOVES, start=2):
         img = os.path.join(MOVES_IMG, curve + ".png")
-        B.append(button(5, c, write_gpj(curve, "BB_" + nm, ids), "BB_" + nm, img=img if os.path.exists(img) else None, speed=True))
+        B.append(button(5, c, write_gpj(curve, "BB_" + nm, ids), "BB_" + nm, img=img if os.path.exists(img) else None,
+                        speed=True, shown="" if os.path.exists(img) else None))
     strobe = lambda nm: scene("BB_%s.scex" % nm, ids, ON[:4] + [("shutter", STROBE[nm])])
     for c, nm in enumerate(["STROBE_MOYEN", "STROBE_RAPIDE", "PULSE"], start=5):
         B.append(button(5, c, strobe(nm), "BB_" + nm, img=icon("strobe.png")))
@@ -414,7 +418,8 @@ def main():
     for k, (curve, nm, amp) in enumerate(MOVES_MORE):
         img = os.path.join(MOVES_IMG, curve + ".png")
         B.append(button(13 + k // 8, 1 + k % 8, write_gpj(curve, "BB_" + nm, ids, amp), "BB_" + nm,
-                        img=img if os.path.exists(img) else None, speed=True))
+                        img=img if os.path.exists(img) else None, speed=True,
+                        shown=("GRAND" if amp > 1 else "") if os.path.exists(img) else None))
 
     check_gaps(B)
     pn, created = put_page(B)
