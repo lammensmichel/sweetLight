@@ -54,3 +54,29 @@ for name, k in MAP.items():
             im = im.resize((360, 360), Image.LANCZOS).filter(ImageFilter.MaxFilter(THIN[k]))
         im = im.point(lambda v: 255 if v > 90 else 0).convert("RGB")
     save_icon(im, os.path.join(out, name + ".png"))
+
+
+# ---------- vignettes avec repere (le titre Sweetlight serait illisible sur une image contrastee) ----------
+FONT = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
+
+
+def badge(base, text, path, arrow=False):
+    """Image de base assombrie + texte blanc cerne de noir (+ fleche de rotation)."""
+    from PIL import ImageFont
+    im = Image.new("RGB", base.size, (0, 0, 0))
+    im.paste(base.convert("RGB"), (0, 0), base.convert("RGBA"))
+    im = ImageEnhance.Brightness(im).enhance(0.45).resize((288, 288), Image.LANCZOS)
+    d = ImageDraw.Draw(im)
+    if arrow:                             # arc de cercle + pointe = "ca tourne"
+        d.arc((28, 28, 260, 260), 200, 160, fill=(255, 210, 0), width=22)
+        d.polygon([(232, 70), (282, 100), (222, 128)], fill=(255, 210, 0))
+    f = ImageFont.truetype(FONT, 150 if len(text) <= 2 else 110)
+    d.text((144, 150), text, font=f, fill="white", anchor="mm", stroke_width=10, stroke_fill="black")
+    save_icon(im, path)
+
+
+MOVES_DIR = os.path.join(ROOT, "assets", "moves")
+for curve in ("circle_cw", "eight", "sweep_h", "ballyhoo", "wave"):          # mouvements GRAND_*
+    badge(Image.open(os.path.join(MOVES_DIR, curve + ".png")), "x2", os.path.join(MOVES_DIR, "bb_%s_x2.png" % curve))
+for w in (1, 2):                                                             # roues de gobos qui defilent
+    badge(Image.open(os.path.join(out, "bb_w%d_g1.png" % w)), "R%d" % w, os.path.join(out, "bb_defile_r%d.png" % w), arrow=True)

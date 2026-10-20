@@ -3,20 +3,20 @@
 """Page BAD BOY : tout pour piloter les PRG Bad Boy Spot (fixture "prg", 42 canaux), ajoutee a un
 show EXISTANT sans toucher aux autres pages.
 
-La page depasse la grille de l'APC40 (15 lignes x 8) : les lignes 1-5 sont sur les pads de l'APC40,
+La page depasse la grille de l'APC40 (16 lignes x 8) : les lignes 1-5 sont sur les pads de l'APC40,
 les lignes 6-12 seulement a l'ecran (pas de MIDI).
   APC40  L1  8 couleurs favorites (peignes CMY)
          L2  roue gobos 1 : OUVERT + 7 gobos (vraies images PRG)
          L3  roue gobos 2 : OUVERT + 7 gobos
          L4  rotation gobo 1 et 2 (droite, gauche, stop), ARC-EN-CIEL, FROST
          L5  ALLUMER, CERCLE, HUIT, VAGUE, STROBE moyen/rapide, PULSE, NOIR
-  ecran  L6  blancs : CTO 1/4, 1/2, full, bastard, paille, CTB 1/2, full
-         L7  chauds     L8  froids
-         L9  verts + effets couleur (pastel, chaud/froid, coucher de soleil, police, flash blanc, scintille)
+  ecran  L6  blancs du plus chaud au plus froid (CTO ... CTB)
+         L7  rouges/oranges/jaunes   L8 verts/bleus   L9 violets/roses (cercle chromatique d'affilee)
          L10 roue de couleurs (filtres verre d'origine) + defilement
-         L11 faisceau : ZOOM, NETTETE, IRIS, FROST (curseurs = knobs 1-4 de l'APC40) ...
-         L12 strobe, rotations rapides, lampe, reset
-         L13-L15 mouvements : toutes les formes du show + grandes amplitudes
+         L11 effets couleur (arc-en-ciel, pastel, coucher de soleil, chaud/froid, police, scintille, flash, stop)
+         L12 faisceau : ZOOM, NETTETE, IRIS, FROST (curseurs = knobs 1-4 de l'APC40), centre, roues qui defilent
+         L13 strobe, rotations rapides, lampe, reset
+         L14-L16 mouvements : toutes les formes du show + grandes amplitudes (vignette "x2")
 
 Valeurs DMX : doc PRG "Bad Boy Spot DMX Mapping" ; jeux de gobos et de filtres : "Bad Boy Standard
 Load" / "Bad Boy CMY Spot Gobo Wheels" (vignettes assets/gobos/bb_*.png). Points cles :
@@ -81,6 +81,9 @@ CMY = {
     "BLEU": (255, 190, 0), "BLEU_ACIER": (70, 15, 0), "CYAN": (255, 0, 0), "TURQUOISE": (255, 0, 70),
     # verts
     "VERT": (255, 0, 255), "VERT_LIME": (90, 0, 255), "VERT_JADE": (255, 0, 140),
+    # complements pour des rangees pleines
+    "ROUGE_SANG": (70, 255, 255), "CORAIL": (0, 130, 170), "INDIGO": (185, 255, 0),
+    "FUCHSIA": (0, 255, 90), "ROSE_BONBON": (0, 120, 60),
 }
 LEE = {"CTO_QUART": "L206", "CTO_DEMI": "L205", "CTO_3200K": "L204", "BASTARD": "L162", "PAILLE": "L103",
        "CTB_DEMI": "L202", "CTB": "L201", "JAUNE": "L101", "OR": "L021", "AMBRE": "L020", "ORANGE": "L105",
@@ -88,9 +91,11 @@ LEE = {"CTO_QUART": "L206", "CTO_DEMI": "L205", "CTO_3200K": "L204", "BASTARD": 
        "VIOLET": "L126", "LAVANDE": "L136", "BLEU_CONGO": "L181", "BLEU": "L119", "BLEU_ACIER": "L117",
        "CYAN": "L118", "TURQUOISE": "L116", "VERT": "L139", "VERT_LIME": "L088", "VERT_JADE": "L124"}
 FAVORITES = ["BLANC", "CTO_3200K", "AMBRE", "ROUGE", "MAGENTA", "BLEU_CONGO", "CYAN", "VERT"]
-ROWS_CMY = [["BLANC", "CTO_QUART", "CTO_DEMI", "CTO_3200K", "BASTARD", "PAILLE", "CTB_DEMI", "CTB"],
-            ["JAUNE", "OR", "AMBRE", "ORANGE", "FLAMME", "ROUGE", "ROSE", "ROSE_PALE"],
-            ["MAGENTA", "VIOLET", "LAVANDE", "BLEU_CONGO", "BLEU", "BLEU_ACIER", "CYAN", "TURQUOISE"]]
+# L6 blancs du plus chaud au plus froid, puis L7-L9 = le cercle chromatique d'affilee
+ROWS_CMY = [["CTO_3200K", "BASTARD", "CTO_DEMI", "PAILLE", "CTO_QUART", "BLANC", "CTB_DEMI", "CTB"],
+            ["ROUGE_SANG", "ROUGE", "FLAMME", "CORAIL", "ORANGE", "AMBRE", "OR", "JAUNE"],
+            ["VERT_LIME", "VERT", "VERT_JADE", "TURQUOISE", "CYAN", "BLEU_ACIER", "BLEU", "BLEU_CONGO"],
+            ["INDIGO", "VIOLET", "LAVANDE", "MAGENTA", "FUCHSIA", "ROSE", "ROSE_BONBON", "ROSE_PALE"]]
 # Roue de couleurs d'origine (filtres verre, doc PRG) : positions 8192 x n -> octet fort 32 x n
 DESIGNER = [("ROUGE_PROFOND", 32, 0xB00000), ("TURQUOISE_VERRE", 64, 0x00C8C8), ("CTO_VERRE", 96, 0xFFB060),
             ("MOINS_VERT", 128, 0xFFD0F0), ("MAGENTA_ROSE", 160, 0xFF40A0), ("VERT_VERRE", 192, 0x00B040),
@@ -388,7 +393,8 @@ def main():
     for c, (wheel, nm) in enumerate([(1, "DROITE"), (1, "GAUCHE"), (1, "STOP"), (2, "DROITE"), (2, "GAUCHE"), (2, "STOP")], start=1):
         B.append(button(4, c, rot(wheel, nm), "BB_ROT%d_%s" % (wheel, nm), img=icon("rotate.png")))
     rainbow = [(1500, ON + col(nm), True) for nm in ["ROUGE", "ORANGE", "JAUNE", "VERT", "CYAN", "BLEU", "VIOLET", "MAGENTA"]]
-    B.append(button(4, 7, write_scene("BB_ARC_EN_CIEL.scex", ids, rainbow), "BB_ARC_EN_CIEL", 0xFF00C8, speed=True))
+    rainbow_file = write_scene("BB_ARC_EN_CIEL.scex", ids, rainbow)
+    B.append(button(4, 7, rainbow_file, "BB_ARC_EN_CIEL", 0xFF00C8, speed=True))
     B.append(button(4, 8, scene("BB_FROST_ON.scex", ids, [("frost", 255)]), "BB_FROST_ON", img=icon("beam.png")))
     f = scene("BB_ALLUMER.scex", ids, ON + [("pan", 128), ("upan", 0), ("tilt", 128), ("utilt", 0),
                                              ("zoom", 128), ("uzoom", 0), ("focus", 128), ("ufocus", 0)])
@@ -403,59 +409,62 @@ def main():
     B.append(button(5, 8, scene("BB_NOIR.scex", ids, [("dimmer", 0), ("udimmer", 0), ("shutter", 10)]), "BB_NOIR", 0))
 
     # ---------- ecran seul ----------
-    for line, row in enumerate(ROWS_CMY, start=6):                  # L6-L8 palette CMY
+    for line, row in enumerate(ROWS_CMY, start=6):                  # L6-L9 palette CMY par familles
         for c, nm in enumerate(row, start=1):
             color_btn(line, c, nm)
-    for c, nm in enumerate(["VERT", "VERT_LIME", "VERT_JADE"], start=1):   # L9 verts + effets couleur
-        color_btn(9, c, nm)
-    fx9 = [
-        ("ARC_PASTEL", [(2000, ON + cmy(*(v * 2 // 5 for v in CMY[nm])), True)
-                        for nm in ["ROUGE", "AMBRE", "JAUNE", "VERT", "CYAN", "BLEU", "LAVANDE", "MAGENTA"]], 0xFFB0E0),
-        ("CHAUD_FROID", [(4000, ON + col("CTO_3200K"), True), (4000, ON + col("CTB"), True)], 0xFFE0C0),
-        ("COUCHER_SOLEIL", [(3000, ON + col(nm), True) for nm in ["PAILLE", "AMBRE", "ORANGE", "FLAMME", "ROSE", "VIOLET", "BLEU_CONGO"]], 0xFF7030),
-        ("POLICE", [(300, ON + col("ROUGE"), False), (300, ON + col("BLEU"), False)], 0x4040FF),
-    ]
-    for c, (nm, steps, rgb) in enumerate(fx9, start=4):
-        B.append(button(9, c, write_scene("BB_%s.scex" % nm, ids, steps), "BB_" + nm, rgb, speed=True))
-    # Controles CMY en mode flash : chaque peigne passe de la couleur en cours au blanc (doc PRG)
-    flash = lambda v: [("Cyan Control", v), ("Magenta Control", v), ("Yellow Control", v)]
-    B.append(button(9, 8, scene("BB_SCINTILLE.scex", ids, flash(45)), "BB_SCINTILLE"))
     for c, (nm, v, rgb) in enumerate(DESIGNER, start=1):           # L10 roue de couleurs d'origine
         B.append(button(10, c, scene("BB_RC_%s.scex" % nm, ids, ON + cmy(0, 0, 0, designer=v)), "BB_RC_%s" % nm, rgb))
     f = scene("BB_RC_DEFILE.scex", ids, ON + [("color", 0), ("ucolor", 0), ("Designer Control", 33)])
     B.append(button(10, 8, f, "BB_RC_DEFILE", 0xFF00C8))
-    # L11 faisceau : curseurs (2 pas, le curseur glisse de l'un a l'autre) + frost/centre/roues
+    # L11 effets couleur (suivent le fader Vitesse) ; controles CMY en mode flash = chaque peigne
+    # passe de la couleur en cours au blanc (doc PRG)
+    flash = lambda v: [("Cyan Control", v), ("Magenta Control", v), ("Yellow Control", v)]
+    fx = [
+        ("ARC_PASTEL", [(2000, ON + cmy(*(v * 2 // 5 for v in CMY[nm])), True)
+                        for nm in ["ROUGE", "AMBRE", "JAUNE", "VERT", "CYAN", "BLEU", "LAVANDE", "MAGENTA"]], 0xFFB0E0),
+        ("COUCHER_SOLEIL", [(3000, ON + col(nm), True) for nm in ["PAILLE", "AMBRE", "ORANGE", "FLAMME", "ROSE", "VIOLET", "BLEU_CONGO"]], 0xFF7030),
+        ("CHAUD_FROID", [(4000, ON + col("CTO_3200K"), True), (4000, ON + col("CTB"), True)], 0xFFE0C0),
+        ("POLICE", [(300, ON + col("ROUGE"), False), (300, ON + col("BLEU"), False)], 0x4040FF),
+    ]
+    B.append(button(11, 1, rainbow_file, "BB_ARC_EN_CIEL", 0xFF00C8, speed=True))
+    for c, (nm, steps, rgb) in enumerate(fx, start=2):
+        B.append(button(11, c, write_scene("BB_%s.scex" % nm, ids, steps), "BB_" + nm, rgb, speed=True))
+    B.append(button(11, 6, scene("BB_SCINTILLE.scex", ids, flash(45)), "BB_SCINTILLE"))
+    B.append(button(11, 7, scene("BB_FLASH_BLANC.scex", ids, flash(150)), "BB_FLASH_BLANC"))
+    f = scene("BB_COULEUR_STOP.scex", ids, flash(0) + [("Designer Control", 0)])
+    B.append(button(11, 8, f, "BB_COULEUR_STOP"))
+    # L12 faisceau : curseurs (2 pas, le curseur glisse de l'un a l'autre) + frost/centre/roues
     sliders = [("ZOOM", "zoom", "uzoom", 0, 255), ("NETTETE", "focus", "ufocus", 0, 255),
                ("IRIS", "iris", "uiris", 255, 20), ("FROST", "frost", None, 0, 255)]
     for c, (nm, ch, uch, a, b) in enumerate(sliders, start=1):
         st = [(500, [(ch, a)] + ([(uch, a)] if uch else []), False), (500, [(ch, b)] + ([(uch, b)] if uch else []), False)]
-        B.append(button(11, c, write_scene("BB_%s.scex" % nm, ids, st), "BB_" + nm))
-    B.append(button(11, 5, scene("BB_FROST_OFF.scex", ids, [("frost", 0)]), "BB_FROST_OFF"))
+        B.append(button(12, c, write_scene("BB_%s.scex" % nm, ids, st), "BB_" + nm))
+    B.append(button(12, 5, scene("BB_FROST_OFF.scex", ids, [("frost", 0)]), "BB_FROST_OFF"))
     f = scene("BB_CENTRE.scex", ids, [("pan", 128), ("upan", 0), ("tilt", 128), ("utilt", 0)])
-    B.append(button(11, 6, f, "BB_CENTRE"))
+    B.append(button(12, 6, f, "BB_CENTRE"))
     for c, w in enumerate((1, 2), start=7):                        # roue de gobos qui defile
         f = scene("BB_R%d_DEFILE.scex" % w, ids, ON + [("Gobo%d Control" % w, 33)])
-        B.append(button(11, c, f, "BB_R%d_DEFILE" % w, img=icon("gobo.png")))
-    # L12 strobe lent/aleatoire, rotations rapides, lampe, reset
-    B.append(button(12, 1, strobe("STROBE_LENT"), "BB_STROBE_LENT", img=icon("strobe.png")))
-    B.append(button(12, 2, strobe("STROBE_ALEATOIRE"), "BB_STROBE_ALEATOIRE", img=icon("strobe.png")))
-    B.append(button(12, 3, rot(1, "DROITE_RAPIDE"), "BB_ROT1_DROITE_RAPIDE", img=icon("rotate.png")))
-    B.append(button(12, 4, rot(2, "DROITE_RAPIDE"), "BB_ROT2_DROITE_RAPIDE", img=icon("rotate.png")))
+        B.append(button(12, c, f, "BB_R%d_DEFILE" % w, img=os.path.join(GOBO_IMG, "bb_defile_r%d.png" % w), shown=""))
+    # L13 strobe lent/aleatoire, rotations rapides, lampe, reset
+    B.append(button(13, 1, strobe("STROBE_LENT"), "BB_STROBE_LENT", img=icon("strobe.png")))
+    B.append(button(13, 2, strobe("STROBE_ALEATOIRE"), "BB_STROBE_ALEATOIRE", img=icon("strobe.png")))
+    B.append(button(13, 3, rot(1, "DROITE_RAPIDE"), "BB_ROT1_DROITE_RAPIDE", img=icon("rotate.png")))
+    B.append(button(13, 4, rot(2, "DROITE_RAPIDE"), "BB_ROT2_DROITE_RAPIDE", img=icon("rotate.png")))
     # Lampe ON : 30 tenu 4 s puis 0 (un appui suffit ; le 2e pas tres long evite de relancer en boucle)
     f = write_scene("BB_LAMPE_ON.scex", ids, [(4000, [("control", 30)], False), (1800000, [("control", 0)], False)])
-    B.append(button(12, 5, f, "BB_LAMPE_ON", img=icon("lamp_on.png")))
+    B.append(button(13, 5, f, "BB_LAMPE_ON", img=icon("lamp_on.png")))
     # Lampe OFF / reset : boutons flash -> on TIENT le bouton 3 s, au relache le canal repasse a 0
-    B.append(button(12, 6, scene("BB_LAMPE_OFF.scex", ids, [("control", 20)]), "BB_LAMPE_OFF_3s",
+    B.append(button(13, 6, scene("BB_LAMPE_OFF.scex", ids, [("control", 20)]), "BB_LAMPE_OFF_3s",
                     img=icon("lamp_off.png"), flash=True))
-    B.append(button(12, 7, scene("BB_RESET.scex", ids, [("control", 10)]), "BB_RESET_3s", flash=True))
-    B.append(button(12, 8, scene("BB_FLASH_BLANC.scex", ids, flash(150)), "BB_FLASH_BLANC"))
+    B.append(button(13, 7, scene("BB_RESET.scex", ids, [("control", 10)]), "BB_RESET_3s", flash=True))
+    B.append(button(13, 8, rot(1, "GAUCHE_RAPIDE"), "BB_ROT1_GAUCHE_RAPIDE", img=icon("rotate.png")))
 
-    # L13-L15 : mouvements (suivent le fader Vitesse)
+    # L14-L16 : mouvements (suivent le fader Vitesse) ; GRAND_* = vignette marquee "x2"
     for k, (curve, nm, amp) in enumerate(MOVES_MORE):
-        img = os.path.join(MOVES_IMG, curve + ".png")
-        B.append(button(13 + k // 8, 1 + k % 8, write_gpj(curve, "BB_" + nm, ids, amp), "BB_" + nm,
+        img = os.path.join(MOVES_IMG, ("bb_%s_x2.png" if amp > 1 else "%s.png") % curve)
+        B.append(button(14 + k // 8, 1 + k % 8, write_gpj(curve, "BB_" + nm, ids, amp), "BB_" + nm,
                         img=img if os.path.exists(img) else None, speed=True,
-                        shown=("GRAND" if amp > 1 else "") if os.path.exists(img) else None))
+                        shown="" if os.path.exists(img) else None))
 
     check_gaps(B)
     pn, created = put_page(B)
