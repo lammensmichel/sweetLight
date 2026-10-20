@@ -33,9 +33,11 @@ MIDI : port du pont "SweetLight-P10-BAD BOY" = 11e peripherique de Sweetlight (i
 P1..P7 = 0..6, APC40 = 7, COULEUR+ = 8, PAR ADJ = 9). Le script l'ajoute a param.ini et a
 apc40_bridge/pages.json. Onglet : bouton Scene Launch 1 de l'APC40 (note 82, canal 1).
 
-Usage : python3 tools/add_badboy.py [dossier_du_show]   (Sweetlight ferme ; defaut : copie v2/)
+Usage : python3 tools/add_badboy.py [dossier_du_show]   (defaut : copie v2/)
+Sur le show reel : si Sweetlight est ouvert, le script le FERME proprement, sauvegarde, applique,
+commite le show puis le RELANCE.
 """
-import json, os, re, sys, subprocess
+import json, os, re, sys, subprocess, time
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(SCRIPT_DIR)
@@ -215,6 +217,8 @@ def button(line, col_, fname, title, rgb=None, img=None, speed=False, flash=Fals
     L = ["line = %d" % line, "column = %d" % col_, "name = %s" % fname,
          "title = %s" % (title if shown is None else shown)]
     if img: L.append("imgpath = %s" % img)
+    if img and shown == "" and rgb is None:
+        rgb = 0                           # image seule : fond noir (le gris par defaut delave l'image)
     if rgb is not None: L.append("color = %d" % rgb)
     if title in KNOB:                     # bouton-curseur pilote par un knob de l'APC40 (cf KR_FOCUS)
         cc = KNOB[title]
@@ -312,12 +316,38 @@ def check_gaps(buttons):
         if holes: die("ligne(s) %s vide(s) dans les colonnes %d-%d" % (holes, blk[0], blk[-1]))
 
 
+SWEETLIGHT_APP = "/Applications/SweetLight/TheLightingController.app"
+
+
+def sweetlight_running():
+    return subprocess.run(["pgrep", "-f", "MacOS/TheLightingController"], capture_output=True).returncode == 0
+
+
+def sweetlight_quit():
+    """Ferme Sweetlight PROPREMENT (il enregistre live.ini en quittant) et attend sa fermeture.
+    Renvoie True s'il etait ouvert (pour le relancer a la fin)."""
+    if not sweetlight_running(): return False
+    print("add_badboy : fermeture de Sweetlight...")
+    subprocess.run(["osascript", "-e", 'tell application "%s" to quit' % SWEETLIGHT_APP], capture_output=True)
+    for _ in range(60):
+        if not sweetlight_running(): return True
+        time.sleep(1)
+    die("Sweetlight ne se ferme pas (fenetre de dialogue ouverte ?) : rien n'a ete modifie")
+
+
+def commit_show():
+    """Historique git propre au show (cf CLAUDE.md)."""
+    if os.path.isdir(os.path.join(BASE, ".git")):
+        subprocess.run(["git", "add", "-A"], cwd=BASE)
+        subprocess.run(["git", "commit", "-qm", "Page %s regeneree (tools/add_badboy.py)" % PAGE], cwd=BASE)
+
+
 def main():
     if not os.path.isfile(LIVE): die("introuvable : " + LIVE)
     real = os.path.realpath(BASE).startswith(os.path.realpath(os.path.expanduser("~/TheLightingController")) + os.sep)
+    reopen = False
     if real:
-        if subprocess.run(["pgrep", "-f", "MacOS/TheLightingController"], capture_output=True).returncode == 0:
-            die("Sweetlight est ouvert : ferme-le d'abord (il reecrit live.ini en quittant)")
+        reopen = sweetlight_quit()          # arret -> application -> redemarrage
         if subprocess.call([os.path.join(SCRIPT_DIR, "save_show.sh"), "Sauvegarde avant add_badboy.py"]) != 0:
             die("sauvegarde impossible : rien n'a ete modifie")
     ids = fixtures()
@@ -427,6 +457,9 @@ def main():
     if real:
         add_midi_device()
         bridge = add_bridge_page()
+        commit_show()
+        if reopen:
+            subprocess.run(["open", "-a", SWEETLIGHT_APP])
     print("add_badboy : page %s (page%d, %s), %d boutons, %d Bad Boy (adresses %s)%s" %
           (PAGE, pn, "creee" if created else "mise a jour", len(B), len(ids), ", ".join(str(a) for a, _, _ in ids),
            " ; page ajoutee au pont APC40 (a relancer)" if bridge else ""))
