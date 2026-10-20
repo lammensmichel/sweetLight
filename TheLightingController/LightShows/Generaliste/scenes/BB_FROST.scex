@@ -7,6 +7,11 @@
   <Steps>
     <Step length="500">
       <Fixture id="1792432048">
+        <Channel index="37" name="frost" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="500">
+      <Fixture id="1792432048">
         <Channel index="37" name="frost" value="255"/>
       </Fixture>
     </Step>

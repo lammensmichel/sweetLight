@@ -12,7 +12,7 @@
         <Channel index="34" name="iris" value="255"/>
         <Channel index="35" name="uiris" value="255"/>
         <Channel index="36" name="shutter" value="0"/>
-        <Channel index="6" name="cyan" value="125"/>
+        <Channel index="6" name="cyan" value="140"/>
         <Channel index="7" name="ucyan" value="0"/>
         <Channel index="8" name="Cyan Control" value="0"/>
         <Channel index="12" name="magenta" value="255"/>

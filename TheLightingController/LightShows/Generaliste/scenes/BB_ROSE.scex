@@ -15,10 +15,10 @@
         <Channel index="6" name="cyan" value="0"/>
         <Channel index="7" name="ucyan" value="0"/>
         <Channel index="8" name="Cyan Control" value="0"/>
-        <Channel index="12" name="magenta" value="255"/>
+        <Channel index="12" name="magenta" value="210"/>
         <Channel index="13" name="umagenta" value="0"/>
         <Channel index="14" name="Magenta Control" value="0"/>
-        <Channel index="9" name="yellow" value="110"/>
+        <Channel index="9" name="yellow" value="70"/>
         <Channel index="10" name="uyellow" value="0"/>
         <Channel index="11" name="Yellow Control" value="0"/>
         <Channel index="15" name="color" value="0"/>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1792432048" name="prg" model="prg"/>
+  </Fixtures>
+  <Steps>
+    <Step length="500">
+      <Fixture id="1792432048">
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+      </Fixture>
+    </Step>
+    <Step length="500">
+      <Fixture id="1792432048">
+        <Channel index="34" name="iris" value="20"/>
+        <Channel index="35" name="uiris" value="20"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>

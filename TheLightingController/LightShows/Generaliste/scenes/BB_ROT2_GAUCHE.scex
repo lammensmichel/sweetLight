@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1792432048" name="prg" model="prg"/>
+  </Fixtures>
+  <Steps>
+    <Step length="500">
+      <Fixture id="1792432048">
+        <Channel index="27" name="gobo_rotate2" value="140"/>
+        <Channel index="28" name="gobo_urotate2" value="0"/>
+        <Channel index="29" name="Index2 Control" value="27"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>

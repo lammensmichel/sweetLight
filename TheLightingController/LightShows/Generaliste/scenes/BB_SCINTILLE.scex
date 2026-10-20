@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1792432048" name="prg" model="prg"/>
+  </Fixtures>
+  <Steps>
+    <Step length="500">
+      <Fixture id="1792432048">
+        <Channel index="8" name="Cyan Control" value="45"/>
+        <Channel index="14" name="Magenta Control" value="45"/>
+        <Channel index="11" name="Yellow Control" value="45"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>

@@ -7,9 +7,9 @@
   <Steps>
     <Step length="500">
       <Fixture id="1792432048">
-        <Channel index="21" name="gobo_rotate" value="245"/>
-        <Channel index="22" name="gobo_urotate" value="0"/>
-        <Channel index="23" name="Index1 Control" value="20"/>
+        <Channel index="27" name="gobo_rotate2" value="127"/>
+        <Channel index="28" name="gobo_urotate2" value="255"/>
+        <Channel index="29" name="Index2 Control" value="0"/>
       </Fixture>
     </Step>
   </Steps>
