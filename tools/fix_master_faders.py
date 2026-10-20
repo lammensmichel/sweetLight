@@ -22,7 +22,10 @@ PARCOMPACT = {"JB systems Accu-Compact": "dimmer", "par adj ": "dimmer"}        
 ROTCOULEUR = {"MAC250_KRYPTON": "color", "minibeamstpotled": "rainbow_color"}  # defile la couleur (Krypton+minibeam)
 STROBE_G = {"JB systems Accu-Compact": "strobe_dimmer", "Lyre Ali express": "strobe_speed",
             "minibeamstpotled": "strobe_speed", "par adj ": "strobe_effect"}
-EXTRA = [("Rotation couleur", ROTCOULEUR, 48), ("Strobe global", STROBE_G, 49)]   # knobs du haut CC 48, 49 (canal 1)
+# Les 8 faders physiques de l'APC40 envoient CC7 sur les canaux 1..8. Les faders 1..6 sont pris par
+# Puissance..Intensite PAR+Compact ; on relie les 2 EXTRA aux 2 DERNIERS faders physiques (canal 7 et 8).
+# (nom, {modele: canal_dmx}, canal_midi, CC)
+EXTRA = [("Rotation couleur", ROTCOULEUR, 7, 7), ("Strobe global", STROBE_G, 8, 7)]
 APC_DEVICE = 7
 
 
@@ -45,57 +48,47 @@ def main():
     raw = open(LIVE, "rb").read(); bom = raw.startswith(b"\xef\xbb\xbf")
     t = raw.decode("utf-8-sig", errors="replace")
 
-    def fader_index(caption):
-        m = re.search(r"(?m)^caption_fader(\d+) = %s$" % re.escape(caption), t)
-        if not m: sys.exit("fix_master_faders : fader '%s' introuvable" % caption)
-        return m.group(1)
-
-    def rename(old, new):
-        nonlocal t
-        t = re.sub(r"(?m)^(caption_fader\d+ = )%s$" % re.escape(old), r"\g<1>%s" % new, t, count=1)
-
-    def set_list(n, value):
-        nonlocal t
-        t = re.sub(r"(?m)^(v8_master_fader%s = ).*$" % n, lambda m: m.group(1) + value, t, count=1)
-
     def build(table):
         return "".join("%s,%s|" % (i, ch) for model, ch in table.items() for i in ids.get(model, []))
 
-    def add_or_update_extra_fader(name, value, knob_cc):
-        nonlocal t
-        m = re.search(r"(?m)^caption_fader(\d+) = %s$" % re.escape(name), t)
-        if m:                                          # existe deja -> maj de la liste de canaux
-            set_list(m.group(1), value); return
-        n = int(re.search(r"(?m)^master_faders = (\d+)", t).group(1))   # prochain index = nb actuel
-        # 1) section [master_faders] : ajouter type/caption/v8/live_mobile a la fin de la section
-        ms = re.search(r"(?ms)^\[master_faders\]\n(.*?)(?=^\[)", t)
-        block = ms.group(1).rstrip("\n")
-        block += ("\ntype_fader%d = 0\ncaption_fader%d = %s\nv8_master_fader%d = %s\nlive_mobile_fader%d = 1\n"
-                  % (n, n, name, n, value, n))
-        t = t[:ms.start(1)] + block + "\n" + t[ms.end(1):]
-        # 2) [live] : incrementer master_faders et ajouter la liaison MIDI faderN+1 sur le knob
-        t = re.sub(r"(?m)^master_faders = \d+", "master_faders = %d" % (n + 1), t, count=1)
-        bind = ("fader%d_midi_device = %d\nfader%d_midi_channel = 1\nfader%d_midi_type = 1\n"
-                "fader%d_midi_note = %d\nfader%d_midi_control = 0\n"
-                % (n + 1, APC_DEVICE, n + 1, n + 1, n + 1, knob_cc, n + 1))
-        t = re.sub(r"(?m)^(master_faders = \d+\n)", r"\1" + bind, t, count=1)
+    # ===== PANNEAU DE FADERS RECONSTRUIT ENTIEREMENT, ordre fixe =====
+    # L'ordre d'affichage (gauche->droite) du panneau de droite de Sweetlight colle a l'ordre physique
+    # des faders de l'APC40 : les 8 faders de piste envoient CC7 sur les canaux 1..8, le GROS fader
+    # Master envoie CC14 (canal 1) et pilote l'allumage general (place en dernier, a droite, comme sur
+    # l'APC40). Reconstruction complete -> re-executable et toujours dans le meme ordre.
+    #   (titre, type_fader [1=vitesse, 0=normal], liste de canaux, canal MIDI, CC)
+    ORDER = [("Intensite tetes",       0, build(TETES),      1, 7),    # fader 1
+             ("Intensite PAR+Compact", 0, build(PARCOMPACT), 2, 7),    # fader 2
+             ("Vitesse",               1, build(SPEED),      3, 7),    # fader 3
+             ("Rotation couleur",      0, build(ROTCOULEUR), 4, 7),    # fader 4
+             ("Strobe global",         0, build(STROBE_G),   5, 7),    # fader 5
+             ("Rotation Lyre",         0, "",                6, 7),    # fader 6 (bouton associe)
+             ("Hazer Fog",             0, "",                7, 7),    # fader 7 (bouton associe)
+             ("Hazer Fan",             0, "",                8, 7),    # fader 8 (bouton associe)
+             ("Allumage general",      0, build(POWER),      1, 14)]   # GROS MASTER = toutes machines
+    N = len(ORDER)
 
-    set_list(fader_index("Puissance faisceau"), build(POWER))
-    set_list(fader_index("Vitesse"), build(SPEED))
-    set_list(fader_index("Hazer Fan"), "")
-    # Faders 6 et 7 (ex "Change Couleur" vides) -> deux gradateurs de groupe
-    rename("Change Couleur LYRES", "Intensite tetes")
-    set_list(fader_index("Intensite tetes"), build(TETES))
-    rename("Change Couleur PAR", "Intensite PAR+Compact")
-    set_list(fader_index("Intensite PAR+Compact"), build(PARCOMPACT))
+    # 1) section [master_faders] reecrite de zero
+    sec = ["[master_faders]"]
+    for i, (cap, typ, v8, ch, cc) in enumerate(ORDER):
+        sec += ["type_fader%d = %d" % (i, typ), "caption_fader%d = %s" % (i, cap),
+                "v8_master_fader%d = %s" % (i, v8)]
+    sec += ["live_mobile_fader%d = 1" % i for i in range(N)]
+    t = re.sub(r"(?ms)^\[master_faders\]\n.*?(?=^\[|\Z)", "\n".join(sec) + "\n", t, count=1)
 
-    # Faders en plus, relies aux knobs de l'APC40 (re-executable : met a jour s'ils existent deja)
-    for name, table, cc in EXTRA:
-        add_or_update_extra_fader(name, build(table), cc)
+    # 2) [live] : nombre de faders + liaisons MIDI (on efface toutes les anciennes, on reecrit en ordre)
+    t = re.sub(r"(?m)^master_faders = \d+", "master_faders = %d" % N, t, count=1)
+    t = re.sub(r"(?m)^fader\d+_midi_\w+ = .*\n", "", t)
+    binds = "".join(
+        "fader%d_midi_device = %d\nfader%d_midi_channel = %d\nfader%d_midi_type = 1\n"
+        "fader%d_midi_note = %d\nfader%d_midi_control = 0\n" % (i, APC_DEVICE, i, ch, i, i, cc, i)
+        for i, (cap, typ, v8, ch, cc) in enumerate(ORDER))
+    t = re.sub(r"(?m)^(master_faders = \d+\n)", r"\1" + binds, t, count=1)
+
     open(LIVE, "wb").write((b"\xef\xbb\xbf" if bom else b"") + t.encode("utf-8"))
-    print("fix_master_faders : Puissance=%d, Vitesse=%d, Intensite tetes=%d, Intensite PAR+Compact=%d, Hazer Fan=bouton" %
-          (sum(len(ids.get(m, [])) for m in POWER), sum(len(ids.get(m, [])) for m in SPEED),
-           sum(len(ids.get(m, [])) for m in TETES), sum(len(ids.get(m, [])) for m in PARCOMPACT)))
+    print("fix_master_faders : panneau reconstruit (%d faders), ordre physique APC40 :" % N)
+    for i, (cap, typ, v8, ch, cc) in enumerate(ORDER):
+        print("  %-12s -> %s" % ("GROS MASTER" if cc == 14 else "fader %d" % ch, cap))
 
 
 if __name__ == "__main__":

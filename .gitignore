@@ -9,3 +9,12 @@ apc40_bridge/.venv/
 usb-tools/build/
 usb-tools/logs/
 usb-tools/lancer-sweetlight.sh
+
+# Musique des timelines (droits d'auteur) - vit dans <show>/Live/ sur les Macs, jamais dans git
+*.wav
+*.mp3
+*.m4a
+*.aiff
+*.aif
+*.flac
+*.ogg

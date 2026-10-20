@@ -13,15 +13,28 @@ ICON = os.path.join(REPO, "assets", "icons", "rotate.png")
 PAGE, DEVICE = "MANUEL", 3
 LYRE, MB, KR = "Lyre Ali express", "minibeamstpotled", "MAC250_KRYPTON"
 PT = {LYRE: (0, 1, 2, 3), MB: (0, 1, 2, 3), KR: (11, 12, 13, 14)}   # pan,upan,tilt,utilt
-# (ligne, col, titre, fonction(i,n)->(pan,tilt) en 0..255)  ; i = index fixture, n = nb
-POS = [(1, 5, "POS_CENTRE",  lambda i, n: (128, 128)),
-       (1, 6, "POS_PUBLIC",  lambda i, n: (128, 95)),
-       (1, 7, "POS_HAUT",    lambda i, n: (128, 205)),
-       (1, 8, "POS_BAS",     lambda i, n: (128, 45)),
-       (2, 5, "POS_GAUCHE",  lambda i, n: (85, 128)),
-       (2, 6, "POS_DROITE",  lambda i, n: (175, 128)),
-       (2, 7, "POS_EVENTAIL",lambda i, n: (int(80 + 96 * (i / max(1, n - 1))), 150)),
-       (2, 8, "POS_CROISE",  lambda i, n: (170 if i < n / 2 else 86, 150))]
+
+# Visee "vers le public" PAR FAMILLE = la ou visent les mouvements : centre 16 bits (32768) + OffsetTilt
+# du generateur de mouvements (add_mouvements.py), ramene en 8 bits (canal grossier). C'est ce qui
+# corrige le probleme "les lyres eclairent le plafond" : chaque famille a une orientation differente,
+# une seule valeur de tilt pour tout le monde est forcement fausse pour certaines.
+#   Lyre  : OffsetPan -10900, OffsetTilt -28000  -> pan 85,  tilt 18  (bas = vers le public)
+#   Mini  : OffsetPan  +8000, OffsetTilt -20000  -> pan 159, tilt 49
+#   Krypton: Offsets 0, 0                         -> pan 128, tilt 128 (horizontal ; mouvements deja ok)
+def _c8(off): return max(0, min(255, (32768 + off) // 256))
+HOME = {LYRE: (_c8(-10900), _c8(-28000)), MB: (_c8(8000), _c8(-20000)), KR: (_c8(0), _c8(0))}
+
+def clamp(v): return max(0, min(255, int(v)))
+# (ligne, col, titre, forme(i, n, (pan0, tilt0))->(pan, tilt))  ; pan0/tilt0 = visee public de la famille
+#   i = index de la machine dans sa famille, n = nb de machines de la famille
+POS = [(1, 5, "POS_CENTRE",   lambda i, n, h: (h[0], h[1])),
+       (1, 6, "POS_PUBLIC",   lambda i, n, h: (h[0], clamp(h[1] - 6))),              # un poil plus bas = plein public
+       (1, 7, "POS_HAUT",     lambda i, n, h: (h[0], clamp(h[1] + 90))),             # vers le plafond (effet aerien)
+       (1, 8, "POS_BAS",      lambda i, n, h: (h[0], clamp(h[1] - 14))),             # au sol devant
+       (2, 5, "POS_GAUCHE",   lambda i, n, h: (clamp(h[0] - 48), h[1])),
+       (2, 6, "POS_DROITE",   lambda i, n, h: (clamp(h[0] + 48), h[1])),
+       (2, 7, "POS_EVENTAIL", lambda i, n, h: (clamp(h[0] - 50 + 100 * (i / max(1, n - 1))), clamp(h[1] + 10))),
+       (2, 8, "POS_CROISE",   lambda i, n, h: (clamp(h[0] + 42) if i < n / 2 else clamp(h[0] - 42), clamp(h[1] + 10)))]
 
 def fixtures():
     t = open(os.path.join(BASE, "fixtures.ini"), encoding="utf-8-sig").read()
@@ -39,8 +52,9 @@ def write_scene(fname, fx, fn):
     out += ['  </Fixtures>', '  <Steps>', '    <Step length="500">']
     for mdl, lst in bymodel.items():
         pan_i, upan_i, tilt_i, utilt_i = PT[mdl]
+        home = HOME.get(mdl, (128, 128))
         for i, (fid, nm, _) in enumerate(lst):
-            pan, tilt = fn(i, len(lst))
+            pan, tilt = fn(i, len(lst), home)
             out += ['      <Fixture id="%d">' % fid,
                     '        <Channel index="%d" name="pan" value="%d"/>' % (pan_i, pan),
                     '        <Channel index="%d" name="tilt" value="%d"/>' % (tilt_i, tilt),

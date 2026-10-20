@@ -31,7 +31,11 @@ fi
 
 mkdir -p "$DEST"
 # .git exclu : un show peut avoir son propre historique local (cf CLAUDE.md), on ne l'imbrique pas.
-rsync -a --delete --exclude '.git' --exclude '.DS_Store' "$SRC/" "$DEST/"
+# Fichiers audio EXCLUS (droits d'auteur) : la musique des timelines vit dans <show>/Live/ sur les
+# Macs mais ne doit JAMAIS entrer dans git. La synchro vieux Mac (rsync direct) la copie, elle.
+rsync -a --delete --exclude '.git' --exclude '.DS_Store' \
+  --exclude '*.wav' --exclude '*.mp3' --exclude '*.m4a' --exclude '*.aiff' --exclude '*.aif' --exclude '*.flac' --exclude '*.ogg' \
+  "$SRC/" "$DEST/"
 
 cd "$REPO_DIR"
 # + les pages du pont APC40 (apc40_bridge/pages.json, reecrit par apc40_bridge/bridge.py)
