@@ -47,7 +47,7 @@ Channel = Magenta Control
  continu,0,9 discret_demi-positions,10,19 spin,20,39 flash_blanc_aleatoire_lent,40,43 flash_blanc_aleatoire_moyen,44,46 flash_blanc_aleatoire_rapide,47,49 flash_blanc_lent_a_rapide,50,255 
 
 Channel = color
- open,0,0 couleur1,32,32 couleur2,64,64 couleur3,96,96 couleur4,128,128 couleur5,160,160 couleur6,192,192 couleur7,224,224 
+ open,0,0 deep_red,32,32 turquoise,64,64 CTO_3200K,96,96 minus_green,128,128 rosy_magenta,160,160 green,192,192 UV_blue,224,224 
 
 Channel = ucolor
 
@@ -55,7 +55,7 @@ Channel = Designer Control
  continu,0,9 discret_demi-positions,10,19 spin,20,39 flash_blanc_aleatoire_lent,40,43 flash_blanc_aleatoire_moyen,44,46 flash_blanc_aleatoire_rapide,47,49 flash_blanc_lent_a_rapide,50,255 
 
 Channel = gobo
- Miscellaneous/open,0,0 Miscellaneous/gobo1,30,30 Miscellaneous/gobo2,63,63 Miscellaneous/gobo3,95,95 Miscellaneous/gobo4,128,128 Miscellaneous/gobo5,161,161 Miscellaneous/gobo6,193,193 Miscellaneous/gobo7,226,226 
+ Miscellaneous/open,0,0 Miscellaneous/just_holes,30,30 Miscellaneous/pencil_dust,63,63 Miscellaneous/pinhole_breakup,95,95 Miscellaneous/less_squares,128,128 Miscellaneous/rubberband_ball,161,161 Miscellaneous/crackle_linear,193,193 Miscellaneous/cardboard_texture,226,226 
 
 Channel = ugobo
 
@@ -71,7 +71,7 @@ Channel = Index1 Control
  continu,0,9 discret_demi-positions,10,19 spin,20,39 flash_blanc_aleatoire_lent,40,43 flash_blanc_aleatoire_moyen,44,46 flash_blanc_aleatoire_rapide,47,49 flash_blanc_lent_a_rapide,50,255 
 
 Channel = gobo2
- Miscellaneous/open,0,0 Miscellaneous/gobo1,30,30 Miscellaneous/gobo2,63,63 Miscellaneous/gobo3,95,95 Miscellaneous/gobo4,128,128 Miscellaneous/gobo5,161,161 Miscellaneous/gobo6,193,193 Miscellaneous/gobo7,226,226 
+ Miscellaneous/open,0,0 Miscellaneous/bramble_breakup,30,30 Miscellaneous/triangle,63,63 Miscellaneous/line_of_holes,95,95 Miscellaneous/slot,128,128 Miscellaneous/droplets,161,161 Miscellaneous/clubbed_spiral,193,193 Miscellaneous/3-facet_prism,226,226 
 
 Channel = ugobo2
 
