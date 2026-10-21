@@ -14,8 +14,9 @@ show apres eux et :
      dimmer, RVBB, strobe, couleurs auto. Dans les .gpj, elles reprennent aussi les decalages
      (visee public, croise) de la lyre.
      SAUF les boutons couleur propres aux lyres (LYRE_COULEUR_*, CP_LYRE_*, ..._NOIR, arc-en-ciel) :
-  3. les couleurs SHEHDS sont sur les boutons Krypton (KR_COULEUR_*, CP_KR_*, KR_NOIR), avec la
-     meme teinte RVBB que les lyres (tables de add_couleur_plus.py) ;
+  3. les couleurs SHEHDS sont sur les boutons Krypton (KR_COULEUR_*, CP_KR_*, KR_NOIR, defilement
+     CDEF_*), avec la meme teinte RVBB que les lyres (tables de add_couleur_plus.py) ; elles suivent
+     aussi les strobes Krypton (KR_STROBE_*) et les chenillards Krypton (chase, paires) ;
   4. master faders : les SHEHDS suivent les lyres (dimmer, strobe) ; les Bad Boy (prg) suivent le
      dimmer des Krypton (sinon le gros master "Allumage general" ne les baisserait pas).
 
@@ -90,7 +91,38 @@ def kr_color_chans(fname):
                     ("color_macro", 0), ("strobe_speed", 0)]
     if stem == "KR_NOIR":
         return [("dimmer", 0)]
+    m = re.fullmatch(r"KR_STROBE_(LENT|MOYEN|RAPIDE)", stem)  # memes vitesses que LYRE_STROBE_*
+    if m:
+        return [("dimmer", 255), ("strobe_speed", {"LENT": 40, "MOYEN": 120, "RAPIDE": 220}[m.group(1)])]
+    m = re.fullmatch(r"CDEF_(STOP|LENT|MOYEN|RAPIDE)", stem)  # defilement couleur (roue Krypton)
+    if m:
+        if m.group(1) == "STOP":                  # Krypton : roue arretee sur le blanc
+            return [("dimmer", 255), ("red", 255), ("green", 255), ("blue", 255), ("white", 255),
+                    ("color_macro", 0), ("strobe_speed", 0)]
+        return [("dimmer", 255), ("color_macro", 240), ("strobe_speed", 0),
+                ("color_speed", {"LENT": 60, "MOYEN": 140, "RAPIDE": 230}[m.group(1)])]
+    if stem in KR_MIRROR:
+        return "MIROIR"
     return None
+
+
+# Chenillards Krypton : la SHEHDS k suit le Krypton k (meme nombre de machines)
+KR_MIRROR = {"FXT_CHASE_KRYPTON", "FXT_PAIRES_KRYPTON"}
+
+
+def mirror_kr(text, kr_ids, sh):
+    order = [fid for fid in kr_ids if '<Fixture id="%d"' % fid in text]
+
+    def per_step(body):
+        blocks = {int(m.group(2)): m.group(3) for m in BLOCK.finditer(body)}
+        res = []
+        for i in range(len(sh)):
+            vals = {n: int(v) for n, v, _ in CHAN.findall(blocks.get(order[i % len(order)], ""))}
+            if "dimmer" in vals: res.append([("dimmer", vals["dimmer"], "")])
+            elif vals.get("shutter") == 0: res.append([("dimmer", 0, "")])     # obturateur ferme
+            else: res.append([])
+        return res
+    return add_to_scene(text, sh, per_step)
 
 
 def die(msg):
@@ -257,6 +289,8 @@ def process_scenes(fx, sh, strip_ids):
             cand = mirror_scene(new, lyres, sh)
             if cand.count("model=\"%s\"" % MODEL) and re.search(r'<Fixture id="(%s)">' % "|".join(map(str, sh_ids)), cand):
                 new = cand; stats["miroir"] += 1
+        elif kr == "MIROIR" and KR in models:
+            new = mirror_kr(new, [fid for _, fid, _ in fx.get(KR, [])], sh); stats["couleur_kr"] += 1
         elif kr is not None and KR in models:
             chans = [(n, v, "") for n, v in sorted(kr, key=lambda c: IDX[c[0]])]
             new = add_to_scene(new, sh, lambda body: [chans] * len(sh)); stats["couleur_kr"] += 1
@@ -356,7 +390,7 @@ def main():
     stats = process_scenes(fx, sh, old_ids | {fid for _, fid, _ in sh})
     ngpj = process_gpj(fx, sh)
     process_faders(fx, sh)
-    print("add_shehds : %d SHEHDS (adresses %s) ; %d scenes en miroir des lyres, %d couleurs Krypton, %d generateurs"
+    print("add_shehds : %d SHEHDS (adresses %s) ; %d scenes en miroir des lyres, %d boutons Krypton, %d generateurs"
           % (len(sh), ", ".join(str(a) for a, _, _ in sh), stats["miroir"], stats["couleur_kr"], ngpj))
     if real:
         commit_show()
