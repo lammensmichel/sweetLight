@@ -79,6 +79,11 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   (pages, réécrit par l'interface web http://localhost:8090), **`start.command`** = le seul fichier à lancer
   (installe/relance le service macOS `com.sweetlight.apc40bridge`), journal `apc40_bridge/logs/bridge.log`
   (hors git). Après toute modif de `bridge.py` : relancer `apc40_bridge/start.command --no-open`.
+- **Show Generaliste — scripts additifs** (`tools/add_*.py`) : `add_badboy.py` (page BAD BOY + patch des 14
+  Bad Boy en Art-Net, univers 2-3) et `add_shehds.py` (6 lyres SHEHDS en **miroir** des lyres Ali Express,
+  couleurs sur les boutons Krypton). ⚠️ `add_shehds.py` est à **relancer après** tout script qui régénère
+  des scènes de lyres ou de Krypton (sinon les SHEHDS en disparaissent). Ces deux scripts ferment
+  Sweetlight, sauvegardent, appliquent, commitent le show et le relancent tout seuls.
 - **`generate_page.py` est la source unique de vérité** : ne **jamais** éditer les fichiers générés (`.scex`, `.gpj`, `live.ini`) à la main ; modifier le script puis régénérer.
 - Toujours **valider sur la copie `v1/`** avant d'appliquer au show réel (`Summer_stromming`).
 - Les valeurs DMX (couleurs, strobes, gobos) se règlent **par essais** ; les messages de commit historiques documentent ces calages — les consulter avant de retoucher une valeur.
