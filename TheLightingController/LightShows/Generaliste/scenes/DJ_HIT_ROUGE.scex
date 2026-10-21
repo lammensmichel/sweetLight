@@ -20,6 +20,12 @@
     <Fixture id="1789402938" name="JB systems Accu-Compact #12" model="JB systems Accu-Compact"/>
     <Fixture id="1789402939" name="minibeamstpotled" model="minibeamstpotled"/>
     <Fixture id="1789402940" name="minibeamstpotled #2" model="minibeamstpotled"/>
+    <Fixture id="1792434848" name="SHEHDS Beam 12x12 (16ch)" model="SHEHDS Beam 12x12 (16ch)"/>
+    <Fixture id="1792434849" name="SHEHDS Beam 12x12 (16ch) #2" model="SHEHDS Beam 12x12 (16ch)"/>
+    <Fixture id="1792434850" name="SHEHDS Beam 12x12 (16ch) #3" model="SHEHDS Beam 12x12 (16ch)"/>
+    <Fixture id="1792434851" name="SHEHDS Beam 12x12 (16ch) #4" model="SHEHDS Beam 12x12 (16ch)"/>
+    <Fixture id="1792434852" name="SHEHDS Beam 12x12 (16ch) #5" model="SHEHDS Beam 12x12 (16ch)"/>
+    <Fixture id="1792434853" name="SHEHDS Beam 12x12 (16ch) #6" model="SHEHDS Beam 12x12 (16ch)"/>
   </Fixtures>
   <Steps>
     <Step length="500">
@@ -148,6 +154,54 @@
         <Channel index="5" name="dimmer" value="255"/>
         <Channel index="7" name="rainbow_color" value="10"/>
         <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1792434848">
+        <Channel index="2" name="dimmer" value="255"/>
+        <Channel index="3" name="red" value="255"/>
+        <Channel index="4" name="green" value="0"/>
+        <Channel index="5" name="blue" value="0"/>
+        <Channel index="6" name="white" value="0"/>
+        <Channel index="9" name="color_macro" value="0"/>
+      </Fixture>
+      <Fixture id="1792434849">
+        <Channel index="2" name="dimmer" value="255"/>
+        <Channel index="3" name="red" value="255"/>
+        <Channel index="4" name="green" value="0"/>
+        <Channel index="5" name="blue" value="0"/>
+        <Channel index="6" name="white" value="0"/>
+        <Channel index="9" name="color_macro" value="0"/>
+      </Fixture>
+      <Fixture id="1792434850">
+        <Channel index="2" name="dimmer" value="255"/>
+        <Channel index="3" name="red" value="255"/>
+        <Channel index="4" name="green" value="0"/>
+        <Channel index="5" name="blue" value="0"/>
+        <Channel index="6" name="white" value="0"/>
+        <Channel index="9" name="color_macro" value="0"/>
+      </Fixture>
+      <Fixture id="1792434851">
+        <Channel index="2" name="dimmer" value="255"/>
+        <Channel index="3" name="red" value="255"/>
+        <Channel index="4" name="green" value="0"/>
+        <Channel index="5" name="blue" value="0"/>
+        <Channel index="6" name="white" value="0"/>
+        <Channel index="9" name="color_macro" value="0"/>
+      </Fixture>
+      <Fixture id="1792434852">
+        <Channel index="2" name="dimmer" value="255"/>
+        <Channel index="3" name="red" value="255"/>
+        <Channel index="4" name="green" value="0"/>
+        <Channel index="5" name="blue" value="0"/>
+        <Channel index="6" name="white" value="0"/>
+        <Channel index="9" name="color_macro" value="0"/>
+      </Fixture>
+      <Fixture id="1792434853">
+        <Channel index="2" name="dimmer" value="255"/>
+        <Channel index="3" name="red" value="255"/>
+        <Channel index="4" name="green" value="0"/>
+        <Channel index="5" name="blue" value="0"/>
+        <Channel index="6" name="white" value="0"/>
+        <Channel index="9" name="color_macro" value="0"/>
       </Fixture>
     </Step>
   </Steps>

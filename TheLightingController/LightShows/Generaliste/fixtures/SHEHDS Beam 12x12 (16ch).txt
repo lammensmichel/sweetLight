@@ -1,0 +1,47 @@
+﻿ViewType = VIEW_TYPE_HEAD
+ViewPower = VIEW_POWER_LED60W
+ViewAnglePan = 540
+ViewAngleTilt = 180
+ViewAngleBeam = 8
+ViewReversePan = FALSE
+ViewReverseTilt = FALSE
+ViewReverseDimmer = FALSE
+ViewReverseIris = FALSE
+ViewColor = 16777215
+2DViewImage = 
+
+Channel = pan
+
+Channel = tilt
+
+Channel = dimmer
+
+Channel = red
+
+Channel = green
+
+Channel = blue
+
+Channel = white
+
+Channel = strobe_speed
+ no_function,0,0 strobe,1,255 
+
+Channel = pantilt_speed
+
+Channel = color_macro
+ no_function,0,7 color_combination,8,230 color_jump_gradient_auto,231,255 
+
+Channel = color_speed
+
+Channel = program
+
+Channel = program_speed
+
+Channel = upan
+
+Channel = utilt
+
+Channel = reset
+ no_function,0,149 reset,150,200 no_function,201,255 
+

@@ -77,6 +77,78 @@ OffsetTilt = -20000
 ZoomPan = 0
 ZoomTilt = 0
 ExplodeIndex = 0
+[Fixture_6]
+ID = 1792434848
+Name = SHEHDS Beam 12x12 (16ch)
+DMX = 378
+Channels = pan,tilt,dimmer,red,green,blue,white,strobe_speed,pantilt_speed,color_macro,color_speed,program,program_speed,upan,utilt,reset
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = -10900
+OffsetTilt = -28000
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_7]
+ID = 1792434849
+Name = SHEHDS Beam 12x12 (16ch) #2
+DMX = 394
+Channels = pan,tilt,dimmer,red,green,blue,white,strobe_speed,pantilt_speed,color_macro,color_speed,program,program_speed,upan,utilt,reset
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = -10900
+OffsetTilt = -28000
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_8]
+ID = 1792434850
+Name = SHEHDS Beam 12x12 (16ch) #3
+DMX = 410
+Channels = pan,tilt,dimmer,red,green,blue,white,strobe_speed,pantilt_speed,color_macro,color_speed,program,program_speed,upan,utilt,reset
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = -10900
+OffsetTilt = -28000
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_9]
+ID = 1792434851
+Name = SHEHDS Beam 12x12 (16ch) #4
+DMX = 426
+Channels = pan,tilt,dimmer,red,green,blue,white,strobe_speed,pantilt_speed,color_macro,color_speed,program,program_speed,upan,utilt,reset
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = -10900
+OffsetTilt = -28000
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_10]
+ID = 1792434852
+Name = SHEHDS Beam 12x12 (16ch) #5
+DMX = 442
+Channels = pan,tilt,dimmer,red,green,blue,white,strobe_speed,pantilt_speed,color_macro,color_speed,program,program_speed,upan,utilt,reset
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = -10900
+OffsetTilt = -28000
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_11]
+ID = 1792434853
+Name = SHEHDS Beam 12x12 (16ch) #6
+DMX = 487
+Channels = pan,tilt,dimmer,red,green,blue,white,strobe_speed,pantilt_speed,color_macro,color_speed,program,program_speed,upan,utilt,reset
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = -10900
+OffsetTilt = -28000
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
 [Pan/Tilt/uPan/uTilt]
 Selected = 1
 CurveName = eight_small
@@ -208,6 +280,46 @@ Shift = 0.0
 Point_0 = 0,65535
 Point_1 = 65535,65535
 [mode]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[dimmer]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[color_macro]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[color_speed]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[program]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[program_speed]
 Selected = 0
 CurveName = Default Curve
 Transition = 0
