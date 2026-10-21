@@ -56,7 +56,9 @@ PAGE, MODEL = "BAD BOY", "prg"
 # Patch : 14 Bad Boy en Art-Net, 7 par univers, memes adresses dans chaque univers (1, 43, ... 253).
 # Sweetlight compte les adresses a la suite : univers 2 = 513-1024, univers 3 = 1025-1536.
 BB_ADDR = [base + 42 * k for base in (513, 1025) for k in range(7)]
-BB_NAMES = [MODEL] + ["%s #%d" % (MODEL, k) for k in range(2, len(BB_ADDR) + 1)]
+BB_NAMES = ["PRG Bad Boy"] + ["PRG Bad Boy #%d" % k for k in range(2, len(BB_ADDR) + 1)]
+# anciens noms (avant le 2026-10-22) : la machine k garde son id, son IP et sa place dans la vue 2D
+BB_OLD_NAMES = [MODEL] + ["%s #%d" % (MODEL, k) for k in range(2, len(BB_ADDR) + 1)]
 UNIVERSES = 3                                      # nombre d'univers logiciels de Sweetlight
 BB_ARTNET_IP = "10.10.10.10"                       # IP Art-Net (choisie par Michel dans Sweetlight) ;
                                                    # une machine qui a deja la sienne la garde
@@ -186,10 +188,12 @@ def patch_fixtures():
             n += 1; out.append("[Fixture%d]\n%s" % (n, b))
         else:
             out.append("[%s]\n%s" % (sec, b))
-    for addr, name in zip(BB_ADDR, BB_NAMES):
+    for addr, name, old_name in zip(BB_ADDR, BB_NAMES, BB_OLD_NAMES):
         n += 1
-        if name in old:                              # meme machine : on garde id, offsets, artnet_ip...
-            b = re.sub(r"(?m)^address = \d+", "address = %d" % addr, old[name])
+        prev = old.get(name) or old.get(old_name)
+        if prev:                                     # meme machine : on garde id, offsets, artnet_ip...
+            b = re.sub(r"(?m)^address = \d+", "address = %d" % addr, prev)
+            b = re.sub(r"(?m)^name = .*$", "name = %s" % name, b)
         else:
             b = ("address = %d\nname = %s\nmodel = %s\nquantity = 1\ngroup = \nid = %d\noffset_pan = 0\n"
                  "offset_tilt = 0\nzoom_pan = 0\nzoom_tilt = 0\n" % (addr, name, MODEL, next_id)); next_id += 1
@@ -202,6 +206,9 @@ def patch_fixtures():
     if os.path.isfile(v2):
         r2 = open(v2, "rb").read(); bom2 = r2.startswith(b"\xef\xbb\xbf")
         t = r2.decode("utf-8-sig")
+        for name, old_name in zip(BB_NAMES, BB_OLD_NAMES):   # renommage : la position suit la machine
+            if "[%s]\n" % name not in t:
+                t = re.sub(r"(?m)^\[%s\]$" % re.escape(old_name), "[%s]" % name, t)
         have = set(re.findall(r"(?m)^\[([^\]\n]+)\]$", t))  # positions deja placees (a la main) : gardees
         t = t.rstrip("\n") + "\n" + "".join("[%s]\nPosition = %d,%d\n" % (nm, 60 + 100 * (k % 7), 730 + 70 * (k // 7))
                                              for k, nm in enumerate(BB_NAMES) if nm not in have)
