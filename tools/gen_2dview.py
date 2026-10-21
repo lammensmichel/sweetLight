@@ -7,8 +7,8 @@ position et sa propre image (cle "Image", chemin relatif au dossier 2dview_fixtu
 l'application, comme le 2DViewImage des fiches). L'image d'une fiche etant commune a toutes les
 machines du modele, on donne ici a CHAQUE machine sa propre image numerotee.
 
-  - photos : assets/2dview/_source/ (PRG Bad Boy : fiche PRG ; Krypton : photo revendeur ; SHEHDS :
-    couverture du manuel) ou bibliotheque Sweetlight (Accu-Compact) ; modeles sans photo = icone
+  - photos : assets/2dview/_source/ (PRG Bad Boy : fiche PRG ; Krypton : photo revendeur ; ADJ Mega Hex
+    Par : photo ADJ ; SHEHDS : couverture du manuel) ou bibliotheque Sweetlight (Accu-Compact) ; modeles sans photo = icone
     generique de Sweetlight, eclaircie (a remplacer quand on a une photo : la mettre dans _source/
     et la declarer dans FAMILIES) ;
   - fond blanc/gris detoure, image 128x128 RGBA (format de la bibliotheque) ;
@@ -41,10 +41,10 @@ FAMILIES = {
     "MAC250_KRYPTON":           ("mac250_krypton", "mac250_krypton.jpg", {"keep_w": 0.78, "white_holes": True}),  # sans le logo
     "SHEHDS Beam 12x12 (16ch)": ("shehds_beam", "shehds_beam_12x12.png", {"tol": 75}),
     "JB systems Accu-Compact":  ("accu_compact", "lib:JBSystems/accu-compact.png", {}),
+    "par adj ":                 ("par_adj", "adj_mega_hex_par.jpg", {"white_holes": True}),                 # ADJ Mega Hex Par (photo ADJ)
     # pas encore de photo : icone generique
     "Lyre Ali express":         ("lyre_ali", "lib:VIEW_TYPE_HEAD_WASH.png", {"generic": True}),
     "minibeamstpotled":         ("minibeam", "lib:VIEW_TYPE_HEAD.png", {"generic": True}),
-    "par adj ":                 ("par_adj", "lib:VIEW_TYPE_PAR_CAN.png", {"generic": True}),
     "7R230WBeam_(20ch)":        ("beam_7r230", "lib:VIEW_TYPE_HEAD.png", {"generic": True}),
     "hazer":                    ("hazer", "lib:Contest/Smoke Machines/HAZETEC .png", {}),
     "machine étincelles":       ("etincelles", "lib:VIEW_TYPE_NOTHING.png", {"generic": True}),
