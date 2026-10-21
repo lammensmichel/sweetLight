@@ -58,6 +58,8 @@ PAGE, MODEL = "BAD BOY", "prg"
 BB_ADDR = [base + 42 * k for base in (513, 1025) for k in range(7)]
 BB_NAMES = [MODEL] + ["%s #%d" % (MODEL, k) for k in range(2, len(BB_ADDR) + 1)]
 UNIVERSES = 3                                      # nombre d'univers logiciels de Sweetlight
+BB_ARTNET_IP = "10.10.10.10"                       # IP Art-Net (choisie par Michel dans Sweetlight) ;
+                                                   # une machine qui a deja la sienne la garde
 LAMP_STEP_MS = 3000                                # une lampe toutes les 3 s (pic de courant)
 SL_DEVICE, PORT = 10, "SweetLight-P10-BAD BOY"
 TAB_NOTE, TAB_CH, TAB_LED_ON = 82, 1, 21           # Scene Launch 1, LED verte quand l'onglet est actif
@@ -191,6 +193,8 @@ def patch_fixtures():
         else:
             b = ("address = %d\nname = %s\nmodel = %s\nquantity = 1\ngroup = \nid = %d\noffset_pan = 0\n"
                  "offset_tilt = 0\nzoom_pan = 0\nzoom_tilt = 0\n" % (addr, name, MODEL, next_id)); next_id += 1
+        if not re.search(r"(?m)^artnet_ip = ", b):
+            b += "artnet_ip = %s\n" % BB_ARTNET_IP
         out.append("[Fixture%d]\n%s" % (n, b))
     first = re.search(r"(?m)^\[", txt)
     open(p, "wb").write((b"\xef\xbb\xbf" if bom else b"") + ((txt[:first.start()] if first else "") + "".join(out)).encode("utf-8"))
@@ -198,9 +202,9 @@ def patch_fixtures():
     if os.path.isfile(v2):
         r2 = open(v2, "rb").read(); bom2 = r2.startswith(b"\xef\xbb\xbf")
         t = r2.decode("utf-8-sig")
-        t = re.sub(r"(?ms)^\[%s(?: #\d+)?\]\n.*?(?=^\[|\Z)" % re.escape(MODEL), "", t)
+        have = set(re.findall(r"(?m)^\[([^\]\n]+)\]$", t))  # positions deja placees (a la main) : gardees
         t = t.rstrip("\n") + "\n" + "".join("[%s]\nPosition = %d,%d\n" % (nm, 60 + 100 * (k % 7), 730 + 70 * (k // 7))
-                                             for k, nm in enumerate(BB_NAMES))
+                                             for k, nm in enumerate(BB_NAMES) if nm not in have)
         open(v2, "wb").write((b"\xef\xbb\xbf" if bom2 else b"") + t.encode("utf-8"))
 
 

@@ -196,8 +196,9 @@ def patch_fixtures():
     if os.path.isfile(v2):
         r2 = open(v2, "rb").read(); bom2 = r2.startswith(b"\xef\xbb\xbf")
         t = r2.decode("utf-8-sig")
-        t = re.sub(r"(?ms)^\[%s(?: #\d+)?\]\n.*?(?=^\[|\Z)" % re.escape(MODEL), "", t)
-        t = t.rstrip("\n") + "\n" + "".join("[%s]\nPosition = %d,%d\n" % (nm, 60 + 100 * k, 870) for k, nm in enumerate(NAMES))
+        have = set(re.findall(r"(?m)^\[([^\]\n]+)\]$", t))  # positions deja placees (a la main) : gardees
+        t = t.rstrip("\n") + "\n" + "".join("[%s]\nPosition = %d,%d\n" % (nm, 60 + 100 * k, 870)
+                                             for k, nm in enumerate(NAMES) if nm not in have)
         open(v2, "wb").write((b"\xef\xbb\xbf" if bom2 else b"") + t.encode("utf-8"))
 
 
