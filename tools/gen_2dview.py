@@ -19,14 +19,17 @@ machines du modele, on donne ici a CHAQUE machine sa propre image numerotee.
 Les positions de la vue 2D (placees a la main) ne sont pas touchees. Sur le show reel : ferme
 Sweetlight proprement, sauvegarde, applique, commite le show et le relance.
 
-Usage : python3 tools/gen_2dview.py [dossier_du_show]   (necessite Pillow ; defaut : copie v2/)
+Usage : python3 tools/gen_2dview.py [dossier_du_show] [--ranger]   (necessite Pillow ; defaut : copie v2/)
+        --ranger : range aussi la vue 2D par familles (LAYOUT) ; sans lui, les positions ne bougent pas.
 """
 import os, re, shutil, subprocess, sys, time
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(SCRIPT_DIR)
-BASE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(REPO, "v2")
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+RANGER = "--ranger" in sys.argv
+BASE = os.path.abspath(ARGS[0]) if ARGS else os.path.join(REPO, "v2")
 SRC = os.path.join(REPO, "assets", "2dview", "_source")
 OUT = os.path.join(REPO, "assets", "2dview")
 APP = "/Applications/SweetLight/TheLightingController.app"
@@ -39,15 +42,15 @@ S = 128
 FAMILIES = {
     "prg":                      ("prg_bad_boy", "prg_bad_boy.png", {"flip": True}),      # photo accrochee
     "MAC250_KRYPTON":           ("mac250_krypton", "mac250_krypton.jpg", {"keep_w": 0.78, "white_holes": True}),  # sans le logo
-    "SHEHDS Beam 12x12 (16ch)": ("shehds_beam", "shehds_beam_12x12.png", {"tol": 75}),
+    "SHEHDS Beam 12x12 (16ch)": ("shehds_beam", "shehds_beam_12x12.jpg", {"white_holes": True}),  # photo SHEHDS
     "JB systems Accu-Compact":  ("accu_compact", "lib:JBSystems/accu-compact.png", {}),
     "par adj ":                 ("par_adj", "adj_mega_hex_par.jpg", {"white_holes": True}),                 # ADJ Mega Hex Par (photo ADJ)
     # pas encore de photo : icone generique
-    "Lyre Ali express":         ("lyre_ali", "lib:VIEW_TYPE_HEAD_WASH.png", {"generic": True}),
+    "Lyre Ali express":         ("lyre_ali", "lyre_bee_eye.jpg", {"white_holes": True}),   # "yeux d'abeille" (bee eye)
     "minibeamstpotled":         ("minibeam", "lib:VIEW_TYPE_HEAD.png", {"generic": True}),
-    "7R230WBeam_(20ch)":        ("beam_7r230", "lib:VIEW_TYPE_HEAD.png", {"generic": True}),
+    "7R230WBeam_(20ch)":        ("beam_7r230", "shehds_beam_230w_7r.jpg", {"white_holes": True}),  # SHEHDS 230W 7R
     "hazer":                    ("hazer", "lib:Contest/Smoke Machines/HAZETEC .png", {}),
-    "machine étincelles":       ("etincelles", "lib:VIEW_TYPE_NOTHING.png", {"generic": True}),
+    "machine étincelles":       ("etincelles", "etincelles_froides.jpg", {}),            # etincelles froides 600 W
 }
 
 
@@ -135,6 +138,43 @@ def set_images(images):
     open(p, "wb").write((b"\xef\xbb\xbf" if bom else b"") + t.encode("utf-8"))
 
 
+# Rangement (option --ranger) : une rangee par famille, dans l'ordre des numeros. Coordonnees de la
+# vue 2D (coin haut-gauche de l'image) ; les images font ~105 points de large a taille normale.
+DX, DY, X0, Y0 = 105, 116, 15, 5
+LAYOUT = [  # (univers, [(modele, premier, dernier)] par rangee)
+    (1, [[("MAC250_KRYPTON", 1, 6), ("7R230WBeam_(20ch)", 1, 1)],
+         [("SHEHDS Beam 12x12 (16ch)", 1, 6), ("minibeamstpotled", 1, 2)],
+         [("Lyre Ali express", 1, 4), ("hazer", 1, 1), ("machine étincelles", 1, 2)],
+         [("par adj ", 1, 8)],
+         [("JB systems Accu-Compact", 1, 6)],
+         [("JB systems Accu-Compact", 7, 12)]]),
+    (2, [[("prg", 1, 7)]]),
+    (3, [[("prg", 8, 14)]]),
+]
+
+
+def arrange(fx):
+    """Positions de la vue 2D selon LAYOUT (chaque onglet d'univers a sa propre grille)."""
+    pos = {}
+    for _, rows in LAYOUT:
+        for r, row in enumerate(rows):
+            c = 0
+            for model, a, b in row:
+                for name in fx.get(model, [])[a - 1:b]:
+                    pos[name] = (X0 + DX * c, Y0 + DY * r); c += 1
+    p = os.path.join(BASE, "Editor", "2DView", "fixtures.ini")
+    raw = open(p, "rb").read(); bom = raw.startswith(b"\xef\xbb\xbf")
+    t = raw.decode("utf-8-sig")
+    for name, (x, y) in pos.items():
+        m = re.search(r"(?ms)^\[%s\]\n(.*?)(?=^\[|\Z)" % re.escape(name), t)
+        if not m:
+            t = t.rstrip("\n") + "\n[%s]\nPosition = %d,%d\n" % (name, x, y); continue
+        body = re.sub(r"(?m)^Position = .*\n", "", m.group(1))
+        t = t[:m.start(1)] + "Position = %d,%d\n" % (x, y) + body + t[m.end(1):]
+    open(p, "wb").write((b"\xef\xbb\xbf" if bom else b"") + t.encode("utf-8"))
+    return len(pos)
+
+
 def sweetlight_running():
     return subprocess.run(["pgrep", "-f", "MacOS/TheLightingController"], capture_output=True).returncode == 0
 
@@ -173,6 +213,7 @@ def main():
     for f in os.listdir(OUT):
         if f.endswith(".png"): shutil.copy(os.path.join(OUT, f), dest)
     set_images(images)
+    if RANGER: print("gen_2dview : vue 2D rangee (%d machines)" % arrange(fx))
     print("gen_2dview : %d machines, images dans %s" % (len(images), dest))
     if real:
         subprocess.run(["git", "add", "-A"], cwd=BASE)
