@@ -37,7 +37,9 @@ GEN = os.path.join(BASE, "Editor", "Generator", "projects")
 SWEETLIGHT_APP = "/Applications/SweetLight/TheLightingController.app"
 
 MODEL = "SHEHDS Beam 12x12 (16ch)"
-ADDR = [379, 395, 411, 427, 443, 488]            # univers 1 (DMX) : place liberee par le Bad Boy + apres la 7R230
+ADDR = [379 + 16 * k for k in range(6)]          # univers 1 (DMX) : 379-474, les 6 a la suite
+# Machines deplacees pour laisser les SHEHDS a la suite (adresse a changer aussi SUR la machine)
+MOVE = {"7R230WBeam_(20ch)": 475}                  # etait en 468
 NAMES = [MODEL] + ["%s #%d" % (MODEL, k) for k in range(2, len(ADDR) + 1)]
 LYRE, KR, BB = "Lyre Ali express", "MAC250_KRYPTON", "prg"
 
@@ -170,6 +172,10 @@ def patch_fixtures():
         kv = dict(re.findall(r"(?m)^(\w+) = (.*)$", b))
         if kv.get("model") == MODEL: old[kv["name"]] = b
     keep = [(sec, b) for sec, b in ini_blocks(txt) if "model = %s\n" % MODEL not in b]
+    for k, (sec, b) in enumerate(keep):
+        nm = re.search(r"(?m)^name = (.*)$", b)
+        if nm and nm.group(1) in MOVE:
+            keep[k] = (sec, re.sub(r"(?m)^address = \d+", "address = %d" % MOVE[nm.group(1)], b))
     for addr in ADDR:
         for sec, b in keep:
             a, m = re.search(r"(?m)^address = (\d+)", b), re.search(r"(?m)^model = (.*)$", b)
