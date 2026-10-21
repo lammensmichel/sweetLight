@@ -36,7 +36,7 @@ APP = "/Applications/SweetLight/TheLightingController.app"
 LIB = "/Applications/SweetLight/TheLightingController/2dview_fixtures_pictures"
 SUB = "Generaliste"                                   # sous-dossier de la bibliotheque Sweetlight
 FONT = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
-S = 100                                               # cote des images (= points de la vue 2D)
+S = 116                                               # cote des images (= points de la vue 2D)
 
 # modele -> (prefixe des fichiers, source, traitement) ; source "lib:" = bibliotheque Sweetlight
 FAMILIES = {
@@ -141,7 +141,7 @@ def set_images(images):
 
 # Rangement (option --ranger) : une rangee par famille, dans l'ordre des numeros. Coordonnees de la
 # vue 2D (coin haut-gauche de l'image) ; 1 pixel d'image = 1 point de la vue 2D (mesure sur capture).
-DX, DY, X0, Y0 = 104, 108, 10, 5                      # images de S=100 : 4-8 points d'ecart
+DX, DY, X0, Y0 = 122, 128, 10, 5                      # S=116 : 6-12 points d'ecart ; 8 x 122 ~ largeur visible
 LAYOUT = [  # (univers, [(modele, premier, dernier)] par rangee)
     (1, [[("MAC250_KRYPTON", 1, 6), ("7R230WBeam_(20ch)", 1, 1)],
          [("SHEHDS Beam 12x12 (16ch)", 1, 6), ("minibeamstpotled", 1, 2)],
