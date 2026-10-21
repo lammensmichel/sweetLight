@@ -2,20 +2,20 @@
 
 <Scene>
   <Fixtures>
-    <Fixture id="1792432048" name="prg" model="prg"/>
-    <Fixture id="1792434835" name="prg #2" model="prg"/>
-    <Fixture id="1792434836" name="prg #3" model="prg"/>
-    <Fixture id="1792434837" name="prg #4" model="prg"/>
-    <Fixture id="1792434838" name="prg #5" model="prg"/>
-    <Fixture id="1792434839" name="prg #6" model="prg"/>
-    <Fixture id="1792434840" name="prg #7" model="prg"/>
-    <Fixture id="1792434841" name="prg #8" model="prg"/>
-    <Fixture id="1792434842" name="prg #9" model="prg"/>
-    <Fixture id="1792434843" name="prg #10" model="prg"/>
-    <Fixture id="1792434844" name="prg #11" model="prg"/>
-    <Fixture id="1792434845" name="prg #12" model="prg"/>
-    <Fixture id="1792434846" name="prg #13" model="prg"/>
-    <Fixture id="1792434847" name="prg #14" model="prg"/>
+    <Fixture id="1792432048" name="PRG Bad Boy" model="prg"/>
+    <Fixture id="1792434835" name="PRG Bad Boy #2" model="prg"/>
+    <Fixture id="1792434836" name="PRG Bad Boy #3" model="prg"/>
+    <Fixture id="1792434837" name="PRG Bad Boy #4" model="prg"/>
+    <Fixture id="1792434838" name="PRG Bad Boy #5" model="prg"/>
+    <Fixture id="1792434839" name="PRG Bad Boy #6" model="prg"/>
+    <Fixture id="1792434840" name="PRG Bad Boy #7" model="prg"/>
+    <Fixture id="1792434841" name="PRG Bad Boy #8" model="prg"/>
+    <Fixture id="1792434842" name="PRG Bad Boy #9" model="prg"/>
+    <Fixture id="1792434843" name="PRG Bad Boy #10" model="prg"/>
+    <Fixture id="1792434844" name="PRG Bad Boy #11" model="prg"/>
+    <Fixture id="1792434845" name="PRG Bad Boy #12" model="prg"/>
+    <Fixture id="1792434846" name="PRG Bad Boy #13" model="prg"/>
+    <Fixture id="1792434847" name="PRG Bad Boy #14" model="prg"/>
   </Fixtures>
   <Steps>
     <Step length="300">
