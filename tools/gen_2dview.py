@@ -141,7 +141,7 @@ def set_images(images):
 
 # Rangement (option --ranger) : une rangee par famille, dans l'ordre des numeros. Coordonnees de la
 # vue 2D (coin haut-gauche de l'image) ; 1 pixel d'image = 1 point de la vue 2D (mesure sur capture).
-DX, DY, X0, Y0 = 138, 127, 20, 5                      # mesure sur capture : ~1160 x 765 points visibles
+DX, DY, X0, Y0 = 124, 127, 14, 5                      # mesure sur capture : ~1018 x 765 points visibles (8 colonnes de 120)
 LAYOUT = [  # (univers, [(modele, premier, dernier)] par rangee)
     (1, [[("MAC250_KRYPTON", 1, 6), ("7R230WBeam_(20ch)", 1, 1)],
          [("SHEHDS Beam 12x12 (16ch)", 1, 6), ("minibeamstpotled", 1, 2)],
