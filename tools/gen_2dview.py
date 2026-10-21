@@ -47,7 +47,7 @@ FAMILIES = {
     "par adj ":                 ("par_adj", "adj_mega_hex_par.jpg", {"white_holes": True}),                 # ADJ Mega Hex Par (photo ADJ)
     # pas encore de photo : icone generique
     "Lyre Ali express":         ("lyre_ali", "lyre_bee_eye.jpg", {"white_holes": True}),   # "yeux d'abeille" (bee eye)
-    "minibeamstpotled":         ("minibeam", "lib:VIEW_TYPE_HEAD.png", {"generic": True}),
+    "minibeamstpotled":         ("minibeam", "mini_beam_120w.jpg", {"white_holes": True}),  # mini LED beam/spot 120 W
     "7R230WBeam_(20ch)":        ("beam_7r230", "beam_7r_230.jpg", {"white_holes": True}),  # Beam 7R 230 W type "Sharpy"
     "hazer":                    ("hazer", "lib:Contest/Smoke Machines/HAZETEC .png", {}),
     "machine étincelles":       ("etincelles", "etincelles_froides.jpg", {}),            # etincelles froides 600 W
