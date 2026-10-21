@@ -11,7 +11,7 @@ machines du modele, on donne ici a CHAQUE machine sa propre image numerotee.
     Par : photo ADJ ; SHEHDS : couverture du manuel) ou bibliotheque Sweetlight (Accu-Compact) ; modeles sans photo = icone
     generique de Sweetlight, eclaircie (a remplacer quand on a une photo : la mettre dans _source/
     et la declarer dans FAMILIES) ;
-  - fond blanc/gris detoure, image 128x128 RGBA (format de la bibliotheque) ;
+  - fond blanc/gris detoure, image SxS RGBA (100 px : les 128 px de la bibliotheque se chevauchent) ;
   - numero = rang de la machine dans son modele, par adresse (1, 2, 3...) ;
   - images generees dans assets/2dview/, installees dans <app>/2dview_fixtures_pictures/Generaliste/
     (la synchro du vieux Mac les y recopie aussi).
@@ -36,7 +36,7 @@ APP = "/Applications/SweetLight/TheLightingController.app"
 LIB = "/Applications/SweetLight/TheLightingController/2dview_fixtures_pictures"
 SUB = "Generaliste"                                   # sous-dossier de la bibliotheque Sweetlight
 FONT = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
-S = 128
+S = 100                                               # cote des images (= points de la vue 2D)
 
 # modele -> (prefixe des fichiers, source, traitement) ; source "lib:" = bibliotheque Sweetlight
 FAMILIES = {
@@ -106,11 +106,12 @@ def numbered(base, n):
     im = base.copy()
     d = ImageDraw.Draw(im)
     txt = str(n)
-    f = ImageFont.truetype(FONT, 30 if len(txt) == 1 else 26)
-    w = max(34, d.textlength(txt, font=f) + 14)
-    x1, y0 = S - 2, 2
-    d.rounded_rectangle((x1 - w, y0, x1, y0 + 34), radius=9, fill=(255, 196, 0, 255), outline=(0, 0, 0, 255), width=2)
-    d.text((x1 - w / 2, y0 + 17), txt, font=f, fill=(0, 0, 0, 255), anchor="mm")
+    h = S * 27 // 100                                  # pastille ~27 % du cote
+    f = ImageFont.truetype(FONT, h * 8 // 10 if len(txt) == 1 else h * 7 // 10)
+    w = max(h, d.textlength(txt, font=f) + h // 3)
+    x1, y0 = S - 1, 1
+    d.rounded_rectangle((x1 - w, y0, x1, y0 + h), radius=h // 4, fill=(255, 196, 0, 255), outline=(0, 0, 0, 255), width=2)
+    d.text((x1 - w / 2, y0 + h / 2), txt, font=f, fill=(0, 0, 0, 255), anchor="mm")
     return im
 
 
@@ -139,8 +140,8 @@ def set_images(images):
 
 
 # Rangement (option --ranger) : une rangee par famille, dans l'ordre des numeros. Coordonnees de la
-# vue 2D (coin haut-gauche de l'image) ; les images font ~105 points de large a taille normale.
-DX, DY, X0, Y0 = 105, 116, 15, 5
+# vue 2D (coin haut-gauche de l'image) ; 1 pixel d'image = 1 point de la vue 2D (mesure sur capture).
+DX, DY, X0, Y0 = 104, 108, 10, 5                      # images de S=100 : 4-8 points d'ecart
 LAYOUT = [  # (univers, [(modele, premier, dernier)] par rangee)
     (1, [[("MAC250_KRYPTON", 1, 6), ("7R230WBeam_(20ch)", 1, 1)],
          [("SHEHDS Beam 12x12 (16ch)", 1, 6), ("minibeamstpotled", 1, 2)],
