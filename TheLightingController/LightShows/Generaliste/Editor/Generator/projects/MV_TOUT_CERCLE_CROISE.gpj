@@ -212,7 +212,7 @@ ExplodeIndex = 0
 [Fixture_17]
 ID = 1792434853
 Name = SHEHDS Beam 12x12 (16ch) #6
-DMX = 487
+DMX = 458
 Channels = pan,tilt,dimmer,red,green,blue,white,strobe_speed,pantilt_speed,color_macro,color_speed,program,program_speed,upan,utilt,reset
 ReversePan = 0
 ReverseTilt = 0
