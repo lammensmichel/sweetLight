@@ -36,7 +36,7 @@ APP = "/Applications/SweetLight/TheLightingController.app"
 LIB = "/Applications/SweetLight/TheLightingController/2dview_fixtures_pictures"
 SUB = "Generaliste"                                   # sous-dossier de la bibliotheque Sweetlight
 FONT = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
-S = 116                                               # cote des images (= points de la vue 2D)
+S = 120                                               # cote des images (= points de la vue 2D)
 
 # modele -> (prefixe des fichiers, source, traitement) ; source "lib:" = bibliotheque Sweetlight
 FAMILIES = {
@@ -49,7 +49,7 @@ FAMILIES = {
     "Lyre Ali express":         ("lyre_ali", "lyre_bee_eye.jpg", {"white_holes": True}),   # "yeux d'abeille" (bee eye)
     "minibeamstpotled":         ("minibeam", "mini_beam_120w.jpg", {"white_holes": True}),  # mini LED beam/spot 120 W
     "7R230WBeam_(20ch)":        ("beam_7r230", "beam_7r_230.jpg", {"white_holes": True}),  # Beam 7R 230 W type "Sharpy"
-    "hazer":                    ("hazer", "lib:Contest/Smoke Machines/HAZETEC .png", {}),
+    "hazer":                    ("hazer", "hazer_uking.jpg", {"white_holes": True}),       # UKing "Haze Machine"
     "machine étincelles":       ("etincelles", "etincelles_froides.jpg", {}),            # etincelles froides 600 W
 }
 
@@ -141,7 +141,7 @@ def set_images(images):
 
 # Rangement (option --ranger) : une rangee par famille, dans l'ordre des numeros. Coordonnees de la
 # vue 2D (coin haut-gauche de l'image) ; 1 pixel d'image = 1 point de la vue 2D (mesure sur capture).
-DX, DY, X0, Y0 = 122, 128, 10, 5                      # S=116 : 6-12 points d'ecart ; 8 x 122 ~ largeur visible
+DX, DY, X0, Y0 = 138, 127, 20, 5                      # mesure sur capture : ~1160 x 765 points visibles
 LAYOUT = [  # (univers, [(modele, premier, dernier)] par rangee)
     (1, [[("MAC250_KRYPTON", 1, 6), ("7R230WBeam_(20ch)", 1, 1)],
          [("SHEHDS Beam 12x12 (16ch)", 1, 6), ("minibeamstpotled", 1, 2)],
