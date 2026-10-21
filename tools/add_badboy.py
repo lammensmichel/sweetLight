@@ -53,6 +53,12 @@ PARAM = os.path.expanduser("~/TheLightingController/param.ini")
 BRIDGE_PAGES = os.path.join(REPO, "apc40_bridge", "pages.json")
 
 PAGE, MODEL = "BAD BOY", "prg"
+# Patch : 14 Bad Boy en Art-Net, 7 par univers, memes adresses dans chaque univers (1, 43, ... 253).
+# Sweetlight compte les adresses a la suite : univers 2 = 513-1024, univers 3 = 1025-1536.
+BB_ADDR = [base + 42 * k for base in (513, 1025) for k in range(7)]
+BB_NAMES = [MODEL] + ["%s #%d" % (MODEL, k) for k in range(2, len(BB_ADDR) + 1)]
+UNIVERSES = 3                                      # nombre d'univers logiciels de Sweetlight
+LAMP_STEP_MS = 3000                                # une lampe toutes les 3 s (pic de courant)
 SL_DEVICE, PORT = 10, "SweetLight-P10-BAD BOY"
 TAB_NOTE, TAB_CH, TAB_LED_ON = 82, 1, 21           # Scene Launch 1, LED verte quand l'onglet est actif
 APC_DEVICE = 7                                     # l'APC40 lui-meme dans la liste MIDI de Sweetlight
@@ -145,17 +151,82 @@ def fixtures():
     return sorted(fx)
 
 
+def ini_blocks(text):
+    return re.findall(r"(?ms)^\[([^\]\n]+)\]\n(.*?)(?=^\[|\Z)", text)
+
+
+def patch_fixtures():
+    """Remplace les fixtures MODEL de fixtures.ini par les BB_ADDR (cf add_krypton.update_fixtures) ;
+    garde l'id et les reglages d'une machine deja presente (meme nom). Vue 2D : 2 rangees de 7."""
+    p = os.path.join(BASE, "fixtures.ini")
+    raw = open(p, "rb").read(); bom = raw.startswith(b"\xef\xbb\xbf")
+    txt = raw.decode("utf-8-sig")
+    old = {}
+    for _, b in ini_blocks(txt):
+        kv = dict(re.findall(r"(?m)^(\w+) = (.*)$", b))
+        if kv.get("model") == MODEL: old[kv["name"]] = b
+    keep = [(sec, b) for sec, b in ini_blocks(txt) if "model = %s\n" % MODEL not in b]
+    for addr in BB_ADDR:
+        for sec, b in keep:
+            a = re.search(r"(?m)^address = (\d+)", b)
+            n = 0
+            if a and b and re.search(r"(?m)^model = (.*)$", b):
+                m = re.search(r"(?m)^model = (.*)$", b).group(1)
+                f = os.path.join(BASE, "fixtures", m + ".txt")
+                n = sum(1 for l in open(f, encoding="utf-8-sig") if l.startswith("Channel")) if os.path.isfile(f) else 1
+                if int(a.group(1)) < addr + 42 and addr < int(a.group(1)) + n:
+                    die("adresse %d deja occupee par %s" % (addr, re.search(r"(?m)^name = (.*)$", b).group(1)))
+    ids = [int(x) for x in re.findall(r"(?m)^id = (\d+)", txt)]
+    next_id = max(ids) + 1
+    out, n = [], 0
+    for sec, b in keep:
+        if re.fullmatch(r"Fixture\d+", sec):
+            n += 1; out.append("[Fixture%d]\n%s" % (n, b))
+        else:
+            out.append("[%s]\n%s" % (sec, b))
+    for addr, name in zip(BB_ADDR, BB_NAMES):
+        n += 1
+        if name in old:                              # meme machine : on garde id, offsets, artnet_ip...
+            b = re.sub(r"(?m)^address = \d+", "address = %d" % addr, old[name])
+        else:
+            b = ("address = %d\nname = %s\nmodel = %s\nquantity = 1\ngroup = \nid = %d\noffset_pan = 0\n"
+                 "offset_tilt = 0\nzoom_pan = 0\nzoom_tilt = 0\n" % (addr, name, MODEL, next_id)); next_id += 1
+        out.append("[Fixture%d]\n%s" % (n, b))
+    first = re.search(r"(?m)^\[", txt)
+    open(p, "wb").write((b"\xef\xbb\xbf" if bom else b"") + ((txt[:first.start()] if first else "") + "".join(out)).encode("utf-8"))
+    v2 = os.path.join(BASE, "Editor", "2DView", "fixtures.ini")
+    if os.path.isfile(v2):
+        r2 = open(v2, "rb").read(); bom2 = r2.startswith(b"\xef\xbb\xbf")
+        t = r2.decode("utf-8-sig")
+        t = re.sub(r"(?ms)^\[%s(?: #\d+)?\]\n.*?(?=^\[|\Z)" % re.escape(MODEL), "", t)
+        t = t.rstrip("\n") + "\n" + "".join("[%s]\nPosition = %d,%d\n" % (nm, 60 + 100 * (k % 7), 730 + 70 * (k // 7))
+                                             for k, nm in enumerate(BB_NAMES))
+        open(v2, "wb").write((b"\xef\xbb\xbf" if bom2 else b"") + t.encode("utf-8"))
+
+
+def set_universes(path):
+    """Nombre d'univers logiciels (param.ini, cle UNIVERSE) : jamais diminue."""
+    if not os.path.isfile(path): return
+    raw = open(path, "rb").read(); bom = raw.startswith(b"\xef\xbb\xbf")
+    t = raw.decode("utf-8-sig")
+    m = re.search(r"(?m)^UNIVERSE = (\d+)", t)
+    if m and int(m.group(1)) < UNIVERSES:
+        t = t[:m.start(1)] + str(UNIVERSES) + t[m.end(1):]
+        open(path, "wb").write((b"\xef\xbb\xbf" if bom else b"") + t.encode("utf-8"))
+
+
 def write_scene(fname, ids, steps):
-    """steps = [(duree_ms, [(canal, valeur)], fondu)] - memes canaux pour toutes les machines."""
+    """steps = [(duree_ms, canaux, fondu)] ; canaux = [(canal, valeur)] (toutes les machines) ou
+    fonction(i) -> [(canal, valeur)] pour la i-eme machine (chenillards, allumage echelonne)."""
     out = ['<?xml version="1.0" encoding="UTF-8"?>', '', '<Scene>', '  <Fixtures>']
     out += ['    <Fixture id="%d" name="%s" model="%s"/>' % (fid, nm, MODEL) for _, fid, nm in ids]
     out += ['  </Fixtures>', '  <Steps>']
     for length, chans, fade in steps:
         out.append('    <Step length="%d">' % length)
-        for _, fid, _ in ids:
+        for i, (_, fid, _) in enumerate(ids):
             out.append('      <Fixture id="%d">' % fid)
             out += ['        <Channel index="%d" name="%s" value="%d"%s/>' % (IDX[n], n, v, ' fade="1"' if fade else "")
-                    for n, v in chans]
+                    for n, v in (chans(i) if callable(chans) else chans)]
             out.append('      </Fixture>')
         out.append('    </Step>')
     out += ['  </Steps>', '</Scene>']
@@ -364,6 +435,8 @@ def main():
         reopen = sweetlight_quit()          # arret -> application -> redemarrage
         if subprocess.call([os.path.join(SCRIPT_DIR, "save_show.sh"), "Sauvegarde avant add_badboy.py"]) != 0:
             die("sauvegarde impossible : rien n'a ete modifie")
+    patch_fixtures()
+    if real: set_universes(PARAM)
     ids = fixtures()
     if not ids: die("aucune fixture '%s' dans fixtures.ini" % MODEL)
     for d in (SCENES, GEN):
@@ -453,8 +526,11 @@ def main():
     B.append(button(13, 2, strobe("STROBE_ALEATOIRE"), "BB_STROBE_ALEATOIRE", img=icon("strobe.png")))
     B.append(button(13, 3, rot(1, "DROITE_RAPIDE"), "BB_ROT1_DROITE_RAPIDE", img=icon("rotate.png")))
     B.append(button(13, 4, rot(2, "DROITE_RAPIDE"), "BB_ROT2_DROITE_RAPIDE", img=icon("rotate.png")))
-    # Lampe ON : 30 tenu 4 s puis 0 (un appui suffit ; le 2e pas tres long evite de relancer en boucle)
-    f = write_scene("BB_LAMPE_ON.scex", ids, [(4000, [("control", 30)], False), (1800000, [("control", 0)], False)])
+    # Lampe ON : une lampe toutes les LAMP_STEP_MS (14 x 1,7 kW : jamais toutes a la fois), chaque
+    # machine tient 30 >= 3 s puis 0 ; un appui suffit, le dernier pas tres long evite de relancer en boucle
+    steps = [(LAMP_STEP_MS, (lambda k: lambda i: [("control", 30 if i == k else 0)])(k), False) for k in range(len(ids))]
+    steps.append((1800000, [("control", 0)], False))
+    f = write_scene("BB_LAMPE_ON.scex", ids, steps)
     B.append(button(13, 5, f, "BB_LAMPE_ON", img=icon("lamp_on.png")))
     # Lampe OFF / reset : boutons flash -> on TIENT le bouton 3 s, au relache le canal repasse a 0
     B.append(button(13, 6, scene("BB_LAMPE_OFF.scex", ids, [("control", 20)]), "BB_LAMPE_OFF_3s",
