@@ -61,6 +61,10 @@ rsync -a --delete --exclude '.git' --exclude '.DS_Store' -e "$SSH" "$SRC/LightSh
 log "copie des images du depot (assets/)"
 $SSH "$DEST" "mkdir -p '$R_REPO'"
 rsync -a --exclude '.DS_Store' -e "$SSH" "$REPO/assets/" "$DEST:$R_REPO/assets/" >>"$LOG" 2>&1 || fail "copie des images"
+log "copie des images de la vue 2D (tools/gen_2dview.py) dans la bibliotheque Sweetlight"
+PICS="/Applications/SweetLight/TheLightingController/2dview_fixtures_pictures/Generaliste"
+$SSH "$DEST" "mkdir -p '$PICS'" && rsync -a --delete --include '*.png' --exclude '*' -e "$SSH" "$REPO/assets/2dview/" "$DEST:$PICS/" >>"$LOG" 2>&1 \
+  || fail "copie des images de la vue 2D"
 
 log "correction des chemins ($REPO -> $R_REPO, $HOME -> $R_HOME)"
 $SSH "$DEST" "cd ~/TheLightingController/LightShows && grep -rlI -e '$HOME/' . 2>/dev/null | while IFS= read -r f; do

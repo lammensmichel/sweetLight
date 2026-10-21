@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Vue 2D de Sweetlight : une vraie image par machine, avec son numero en haut a droite.
+
+Sweetlight garde pour chaque machine de la vue 2D (Editor/2DView/fixtures.ini, section [nom]) sa
+position et sa propre image (cle "Image", chemin relatif au dossier 2dview_fixtures_pictures de
+l'application, comme le 2DViewImage des fiches). L'image d'une fiche etant commune a toutes les
+machines du modele, on donne ici a CHAQUE machine sa propre image numerotee.
+
+  - photos : assets/2dview/_source/ (PRG Bad Boy : fiche PRG ; Krypton : photo revendeur ; SHEHDS :
+    couverture du manuel) ou bibliotheque Sweetlight (Accu-Compact) ; modeles sans photo = icone
+    generique de Sweetlight, eclaircie (a remplacer quand on a une photo : la mettre dans _source/
+    et la declarer dans FAMILIES) ;
+  - fond blanc/gris detoure, image 128x128 RGBA (format de la bibliotheque) ;
+  - numero = rang de la machine dans son modele, par adresse (1, 2, 3...) ;
+  - images generees dans assets/2dview/, installees dans <app>/2dview_fixtures_pictures/Generaliste/
+    (la synchro du vieux Mac les y recopie aussi).
+
+Les positions de la vue 2D (placees a la main) ne sont pas touchees. Sur le show reel : ferme
+Sweetlight proprement, sauvegarde, applique, commite le show et le relance.
+
+Usage : python3 tools/gen_2dview.py [dossier_du_show]   (necessite Pillow ; defaut : copie v2/)
+"""
+import os, re, shutil, subprocess, sys, time
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(SCRIPT_DIR)
+BASE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(REPO, "v2")
+SRC = os.path.join(REPO, "assets", "2dview", "_source")
+OUT = os.path.join(REPO, "assets", "2dview")
+APP = "/Applications/SweetLight/TheLightingController.app"
+LIB = "/Applications/SweetLight/TheLightingController/2dview_fixtures_pictures"
+SUB = "Generaliste"                                   # sous-dossier de la bibliotheque Sweetlight
+FONT = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
+S = 128
+
+# modele -> (prefixe des fichiers, source, traitement) ; source "lib:" = bibliotheque Sweetlight
+FAMILIES = {
+    "prg":                      ("prg_bad_boy", "prg_bad_boy.png", {"flip": True}),      # photo accrochee
+    "MAC250_KRYPTON":           ("mac250_krypton", "mac250_krypton.jpg", {"keep_w": 0.78, "white_holes": True}),  # sans le logo
+    "SHEHDS Beam 12x12 (16ch)": ("shehds_beam", "shehds_beam_12x12.png", {"tol": 75}),
+    "JB systems Accu-Compact":  ("accu_compact", "lib:JBSystems/accu-compact.png", {}),
+    # pas encore de photo : icone generique
+    "Lyre Ali express":         ("lyre_ali", "lib:VIEW_TYPE_HEAD_WASH.png", {"generic": True}),
+    "minibeamstpotled":         ("minibeam", "lib:VIEW_TYPE_HEAD.png", {"generic": True}),
+    "par adj ":                 ("par_adj", "lib:VIEW_TYPE_PAR_CAN.png", {"generic": True}),
+    "7R230WBeam_(20ch)":        ("beam_7r230", "lib:VIEW_TYPE_HEAD.png", {"generic": True}),
+    "hazer":                    ("hazer", "lib:Contest/Smoke Machines/HAZETEC .png", {}),
+    "machine étincelles":       ("etincelles", "lib:VIEW_TYPE_NOTHING.png", {"generic": True}),
+}
+
+
+def die(msg):
+    sys.exit("gen_2dview : " + msg)
+
+
+def cutout(im, tol=38):
+    """Fond uni (couleur des bords) -> transparent, par remplissage depuis les bords."""
+    im = im.convert("RGBA")
+    w, h = im.size
+    px = im.load()
+    border = [px[x, y][:3] for x in range(w) for y in (0, h - 1)] + [px[x, y][:3] for y in range(h) for x in (0, w - 1)]
+    bg = tuple(sorted(c[i] for c in border)[len(border) // 2] for i in range(3))
+    close = lambda c: sum(abs(c[i] - bg[i]) for i in range(3)) <= tol
+    seen = set(); stack = [(x, y) for x in range(w) for y in (0, h - 1)] + [(x, y) for y in range(h) for x in (0, w - 1)]
+    while stack:
+        x, y = stack.pop()
+        if (x, y) in seen or not (0 <= x < w and 0 <= y < h): continue
+        seen.add((x, y))
+        if px[x, y][3] and close(px[x, y][:3]):
+            px[x, y] = (0, 0, 0, 0)
+            stack += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    return im
+
+
+def base_image(src, opt):
+    if src.startswith("lib:"):
+        im = Image.open(os.path.join(LIB, src[4:])).convert("RGBA")
+        if opt.get("generic"):                         # icones grises de Sweetlight : eclaircies
+            r, g, b, a = im.split()
+            lum = ImageOps.autocontrast(im.convert("L")).point(lambda v: 90 + v * 150 // 255)
+            im = Image.merge("RGBA", (lum, lum, lum, a))
+    else:
+        im = Image.open(os.path.join(SRC, src))
+        if opt.get("keep_w"): im = im.crop((0, 0, int(im.width * opt["keep_w"]), im.height))
+        im = cutout(im, opt.get("tol", 38))
+        if opt.get("white_holes"):                    # fond blanc enferme (entre les bras de la lyre)
+            px = im.load()
+            for y in range(im.height):
+                for x in range(im.width):
+                    if px[x, y][3] and min(px[x, y][:3]) > 236: px[x, y] = (0, 0, 0, 0)
+        if opt.get("flip"): im = ImageOps.flip(im)
+    box = im.getbbox()
+    if box: im = im.crop(box)
+    im.thumbnail((S - 6, S - 6), Image.LANCZOS)
+    out = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    out.paste(im, ((S - im.width) // 2, S - 3 - im.height), im)
+    return out
+
+
+def numbered(base, n):
+    im = base.copy()
+    d = ImageDraw.Draw(im)
+    txt = str(n)
+    f = ImageFont.truetype(FONT, 30 if len(txt) == 1 else 26)
+    w = max(34, d.textlength(txt, font=f) + 14)
+    x1, y0 = S - 2, 2
+    d.rounded_rectangle((x1 - w, y0, x1, y0 + 34), radius=9, fill=(255, 196, 0, 255), outline=(0, 0, 0, 255), width=2)
+    d.text((x1 - w / 2, y0 + 17), txt, font=f, fill=(0, 0, 0, 255), anchor="mm")
+    return im
+
+
+def fixtures_by_model():
+    txt = open(os.path.join(BASE, "fixtures.ini"), encoding="utf-8-sig").read()
+    out = {}
+    for b in re.findall(r"(?ms)^\[Fixture\d+\]\n(.*?)(?=^\[|\Z)", txt):
+        kv = dict(re.findall(r"(?m)^(\w+) = (.*)$", b))
+        out.setdefault(kv["model"], []).append((int(kv["address"]), kv["name"]))
+    return {m: [nm for _, nm in sorted(v)] for m, v in out.items()}
+
+
+def set_images(images):
+    """images = {nom de machine: chemin relatif} -> cle Image de chaque section de la vue 2D."""
+    p = os.path.join(BASE, "Editor", "2DView", "fixtures.ini")
+    raw = open(p, "rb").read(); bom = raw.startswith(b"\xef\xbb\xbf")
+    t = raw.decode("utf-8-sig")
+    for name, rel in images.items():
+        m = re.search(r"(?ms)^\[%s\]\n(.*?)(?=^\[|\Z)" % re.escape(name), t)
+        if not m:
+            t = t.rstrip("\n") + "\n[%s]\nImage = %s\n" % (name, rel); continue
+        body = m.group(1)
+        body = re.sub(r"(?m)^Image = .*\n", "", body) + "Image = %s\n" % rel
+        t = t[:m.start(1)] + body + t[m.end(1):]
+    open(p, "wb").write((b"\xef\xbb\xbf" if bom else b"") + t.encode("utf-8"))
+
+
+def sweetlight_running():
+    return subprocess.run(["pgrep", "-f", "MacOS/TheLightingController"], capture_output=True).returncode == 0
+
+
+def main():
+    real = os.path.realpath(BASE).startswith(os.path.realpath(os.path.expanduser("~/TheLightingController")) + os.sep)
+    reopen = False
+    if real and sweetlight_running():
+        print("gen_2dview : fermeture de Sweetlight...")
+        subprocess.run(["osascript", "-e", 'tell application "%s" to quit' % APP], capture_output=True)
+        for _ in range(60):
+            if not sweetlight_running(): break
+            time.sleep(1)
+        else:
+            die("Sweetlight ne se ferme pas : rien n'a ete modifie")
+        reopen = True
+    if real and subprocess.call([os.path.join(SCRIPT_DIR, "save_show.sh"), "Sauvegarde avant gen_2dview.py"]) != 0:
+        die("sauvegarde impossible : rien n'a ete modifie")
+    fx = fixtures_by_model()
+    for f in os.listdir(OUT):
+        if f.endswith(".png"): os.remove(os.path.join(OUT, f))
+    images = {}
+    for model, names in fx.items():
+        if model not in FAMILIES:
+            print("  (pas d'image prevue pour %s)" % model); continue
+        prefix, src, opt = FAMILIES[model]
+        base = base_image(src, opt)
+        for k, name in enumerate(names, start=1):
+            fn = "%s_%02d.png" % (prefix, k)
+            numbered(base, k).save(os.path.join(OUT, fn))
+            images[name] = "%s/%s" % (SUB, fn)
+    dest = os.path.join(LIB, SUB)
+    os.makedirs(dest, exist_ok=True)
+    for f in os.listdir(dest):
+        if f.endswith(".png"): os.remove(os.path.join(dest, f))
+    for f in os.listdir(OUT):
+        if f.endswith(".png"): shutil.copy(os.path.join(OUT, f), dest)
+    set_images(images)
+    print("gen_2dview : %d machines, images dans %s" % (len(images), dest))
+    if real:
+        subprocess.run(["git", "add", "-A"], cwd=BASE)
+        subprocess.run(["git", "commit", "-qm", "Vue 2D : images numerotees par machine (tools/gen_2dview.py)"], cwd=BASE)
+        if reopen: subprocess.run(["open", "-a", APP])
+
+
+if __name__ == "__main__":
+    main()
