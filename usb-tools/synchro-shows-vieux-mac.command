@@ -78,7 +78,7 @@ if [ -n "$PROJ" ]; then
 PROJECT = $PROJ#' \"\$P\"; fi"
 fi
 
-MISSING="$($SSH "$DEST" 'cd ~/TheLightingController/LightShows && grep -rhoI "^imgpath = .*" . | sed "s/^imgpath = //" | sort -u | while IFS= read -r p; do [ -e "$p" ] || echo "$p"; done')"
+MISSING="$($SSH "$DEST" 'cd ~/TheLightingController/LightShows && grep -rhoI --include=live.ini "^imgpath = .*" . | sed "s/^imgpath = //" | sort -u | while IFS= read -r p; do [ -e "$p" ] || echo "$p"; done')"
 if [ -n "$MISSING" ]; then
   log "images introuvables sur le vieux Mac :"; echo "$MISSING" | tee -a "$LOG"
 else
