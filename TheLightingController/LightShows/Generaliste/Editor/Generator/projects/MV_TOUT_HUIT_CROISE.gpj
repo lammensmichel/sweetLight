@@ -221,6 +221,174 @@ OffsetTilt = -31000
 ZoomPan = 0
 ZoomTilt = 0
 ExplodeIndex = 0
+[Fixture_18]
+ID = 1792432048
+Name = PRG Bad Boy
+DMX = 512
+Channels = dimmer,udimmer,pan,upan,tilt,utilt,cyan,ucyan,Cyan Control,yellow,uyellow,Yellow Control,magenta,umagenta,Magenta Control,color,ucolor,Designer Control,gobo,ugobo,Gobo1 Control,gobo_rotate,gobo_urotate,Index1 Control,gobo2,ugobo2,Gobo2 Control,gobo_rotate2,gobo_urotate2,Index2 Control,zoom,uzoom,focus,ufocus,iris,uiris,shutter,frost,focus_time,color_time,beam_time,control
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_19]
+ID = 1792434835
+Name = PRG Bad Boy #2
+DMX = 554
+Channels = dimmer,udimmer,pan,upan,tilt,utilt,cyan,ucyan,Cyan Control,yellow,uyellow,Yellow Control,magenta,umagenta,Magenta Control,color,ucolor,Designer Control,gobo,ugobo,Gobo1 Control,gobo_rotate,gobo_urotate,Index1 Control,gobo2,ugobo2,Gobo2 Control,gobo_rotate2,gobo_urotate2,Index2 Control,zoom,uzoom,focus,ufocus,iris,uiris,shutter,frost,focus_time,color_time,beam_time,control
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_20]
+ID = 1792434836
+Name = PRG Bad Boy #3
+DMX = 596
+Channels = dimmer,udimmer,pan,upan,tilt,utilt,cyan,ucyan,Cyan Control,yellow,uyellow,Yellow Control,magenta,umagenta,Magenta Control,color,ucolor,Designer Control,gobo,ugobo,Gobo1 Control,gobo_rotate,gobo_urotate,Index1 Control,gobo2,ugobo2,Gobo2 Control,gobo_rotate2,gobo_urotate2,Index2 Control,zoom,uzoom,focus,ufocus,iris,uiris,shutter,frost,focus_time,color_time,beam_time,control
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_21]
+ID = 1792434837
+Name = PRG Bad Boy #4
+DMX = 638
+Channels = dimmer,udimmer,pan,upan,tilt,utilt,cyan,ucyan,Cyan Control,yellow,uyellow,Yellow Control,magenta,umagenta,Magenta Control,color,ucolor,Designer Control,gobo,ugobo,Gobo1 Control,gobo_rotate,gobo_urotate,Index1 Control,gobo2,ugobo2,Gobo2 Control,gobo_rotate2,gobo_urotate2,Index2 Control,zoom,uzoom,focus,ufocus,iris,uiris,shutter,frost,focus_time,color_time,beam_time,control
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_22]
+ID = 1792434838
+Name = PRG Bad Boy #5
+DMX = 680
+Channels = dimmer,udimmer,pan,upan,tilt,utilt,cyan,ucyan,Cyan Control,yellow,uyellow,Yellow Control,magenta,umagenta,Magenta Control,color,ucolor,Designer Control,gobo,ugobo,Gobo1 Control,gobo_rotate,gobo_urotate,Index1 Control,gobo2,ugobo2,Gobo2 Control,gobo_rotate2,gobo_urotate2,Index2 Control,zoom,uzoom,focus,ufocus,iris,uiris,shutter,frost,focus_time,color_time,beam_time,control
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_23]
+ID = 1792434839
+Name = PRG Bad Boy #6
+DMX = 722
+Channels = dimmer,udimmer,pan,upan,tilt,utilt,cyan,ucyan,Cyan Control,yellow,uyellow,Yellow Control,magenta,umagenta,Magenta Control,color,ucolor,Designer Control,gobo,ugobo,Gobo1 Control,gobo_rotate,gobo_urotate,Index1 Control,gobo2,ugobo2,Gobo2 Control,gobo_rotate2,gobo_urotate2,Index2 Control,zoom,uzoom,focus,ufocus,iris,uiris,shutter,frost,focus_time,color_time,beam_time,control
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_24]
+ID = 1792434840
+Name = PRG Bad Boy #7
+DMX = 764
+Channels = dimmer,udimmer,pan,upan,tilt,utilt,cyan,ucyan,Cyan Control,yellow,uyellow,Yellow Control,magenta,umagenta,Magenta Control,color,ucolor,Designer Control,gobo,ugobo,Gobo1 Control,gobo_rotate,gobo_urotate,Index1 Control,gobo2,ugobo2,Gobo2 Control,gobo_rotate2,gobo_urotate2,Index2 Control,zoom,uzoom,focus,ufocus,iris,uiris,shutter,frost,focus_time,color_time,beam_time,control
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_25]
+ID = 1792434841
+Name = PRG Bad Boy #8
+DMX = 1024
+Channels = dimmer,udimmer,pan,upan,tilt,utilt,cyan,ucyan,Cyan Control,yellow,uyellow,Yellow Control,magenta,umagenta,Magenta Control,color,ucolor,Designer Control,gobo,ugobo,Gobo1 Control,gobo_rotate,gobo_urotate,Index1 Control,gobo2,ugobo2,Gobo2 Control,gobo_rotate2,gobo_urotate2,Index2 Control,zoom,uzoom,focus,ufocus,iris,uiris,shutter,frost,focus_time,color_time,beam_time,control
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_26]
+ID = 1792434842
+Name = PRG Bad Boy #9
+DMX = 1066
+Channels = dimmer,udimmer,pan,upan,tilt,utilt,cyan,ucyan,Cyan Control,yellow,uyellow,Yellow Control,magenta,umagenta,Magenta Control,color,ucolor,Designer Control,gobo,ugobo,Gobo1 Control,gobo_rotate,gobo_urotate,Index1 Control,gobo2,ugobo2,Gobo2 Control,gobo_rotate2,gobo_urotate2,Index2 Control,zoom,uzoom,focus,ufocus,iris,uiris,shutter,frost,focus_time,color_time,beam_time,control
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_27]
+ID = 1792434843
+Name = PRG Bad Boy #10
+DMX = 1108
+Channels = dimmer,udimmer,pan,upan,tilt,utilt,cyan,ucyan,Cyan Control,yellow,uyellow,Yellow Control,magenta,umagenta,Magenta Control,color,ucolor,Designer Control,gobo,ugobo,Gobo1 Control,gobo_rotate,gobo_urotate,Index1 Control,gobo2,ugobo2,Gobo2 Control,gobo_rotate2,gobo_urotate2,Index2 Control,zoom,uzoom,focus,ufocus,iris,uiris,shutter,frost,focus_time,color_time,beam_time,control
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_28]
+ID = 1792434844
+Name = PRG Bad Boy #11
+DMX = 1150
+Channels = dimmer,udimmer,pan,upan,tilt,utilt,cyan,ucyan,Cyan Control,yellow,uyellow,Yellow Control,magenta,umagenta,Magenta Control,color,ucolor,Designer Control,gobo,ugobo,Gobo1 Control,gobo_rotate,gobo_urotate,Index1 Control,gobo2,ugobo2,Gobo2 Control,gobo_rotate2,gobo_urotate2,Index2 Control,zoom,uzoom,focus,ufocus,iris,uiris,shutter,frost,focus_time,color_time,beam_time,control
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_29]
+ID = 1792434845
+Name = PRG Bad Boy #12
+DMX = 1192
+Channels = dimmer,udimmer,pan,upan,tilt,utilt,cyan,ucyan,Cyan Control,yellow,uyellow,Yellow Control,magenta,umagenta,Magenta Control,color,ucolor,Designer Control,gobo,ugobo,Gobo1 Control,gobo_rotate,gobo_urotate,Index1 Control,gobo2,ugobo2,Gobo2 Control,gobo_rotate2,gobo_urotate2,Index2 Control,zoom,uzoom,focus,ufocus,iris,uiris,shutter,frost,focus_time,color_time,beam_time,control
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_30]
+ID = 1792434846
+Name = PRG Bad Boy #13
+DMX = 1234
+Channels = dimmer,udimmer,pan,upan,tilt,utilt,cyan,ucyan,Cyan Control,yellow,uyellow,Yellow Control,magenta,umagenta,Magenta Control,color,ucolor,Designer Control,gobo,ugobo,Gobo1 Control,gobo_rotate,gobo_urotate,Index1 Control,gobo2,ugobo2,Gobo2 Control,gobo_rotate2,gobo_urotate2,Index2 Control,zoom,uzoom,focus,ufocus,iris,uiris,shutter,frost,focus_time,color_time,beam_time,control
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_31]
+ID = 1792434847
+Name = PRG Bad Boy #14
+DMX = 1276
+Channels = dimmer,udimmer,pan,upan,tilt,utilt,cyan,ucyan,Cyan Control,yellow,uyellow,Yellow Control,magenta,umagenta,Magenta Control,color,ucolor,Designer Control,gobo,ugobo,Gobo1 Control,gobo_rotate,gobo_urotate,Index1 Control,gobo2,ugobo2,Gobo2 Control,gobo_rotate2,gobo_urotate2,Index2 Control,zoom,uzoom,focus,ufocus,iris,uiris,shutter,frost,focus_time,color_time,beam_time,control
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
 [Pan/Tilt/uPan/uTilt]
 Selected = 1
 CurveName = eight
@@ -472,6 +640,254 @@ Shift = 0.0
 Point_0 = 0,65535
 Point_1 = 65535,65535
 [program_speed]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[udimmer]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[cyan]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[ucyan]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[Cyan Control]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[yellow]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[uyellow]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[Yellow Control]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[magenta]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[umagenta]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[Magenta Control]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[ucolor]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[Designer Control]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[ugobo]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[Gobo1 Control]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[Index1 Control]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[gobo2]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[ugobo2]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[Gobo2 Control]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[gobo_rotate2]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[gobo_urotate2]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[Index2 Control]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[zoom]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[uzoom]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[ufocus]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[iris]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[uiris]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[frost]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[focus_time]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[color_time]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[beam_time]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[control]
 Selected = 0
 CurveName = Default Curve
 Transition = 0

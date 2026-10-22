@@ -1,0 +1,628 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1789402923" name="Lyre Ali express" model="Lyre Ali express"/>
+    <Fixture id="1789402924" name="Lyre Ali express #2" model="Lyre Ali express"/>
+    <Fixture id="1789402925" name="Lyre Ali express #3" model="Lyre Ali express"/>
+    <Fixture id="1789402926" name="Lyre Ali express #4" model="Lyre Ali express"/>
+    <Fixture id="1789402927" name="JB systems Accu-Compact" model="JB systems Accu-Compact"/>
+    <Fixture id="1789402928" name="JB systems Accu-Compact #2" model="JB systems Accu-Compact"/>
+    <Fixture id="1789402929" name="JB systems Accu-Compact #3" model="JB systems Accu-Compact"/>
+    <Fixture id="1789402930" name="JB systems Accu-Compact #4" model="JB systems Accu-Compact"/>
+    <Fixture id="1789402931" name="JB systems Accu-Compact #5" model="JB systems Accu-Compact"/>
+    <Fixture id="1789402932" name="JB systems Accu-Compact #6" model="JB systems Accu-Compact"/>
+    <Fixture id="1789402933" name="JB systems Accu-Compact #7" model="JB systems Accu-Compact"/>
+    <Fixture id="1789402934" name="JB systems Accu-Compact #8" model="JB systems Accu-Compact"/>
+    <Fixture id="1789402935" name="JB systems Accu-Compact #9" model="JB systems Accu-Compact"/>
+    <Fixture id="1789402936" name="JB systems Accu-Compact #10" model="JB systems Accu-Compact"/>
+    <Fixture id="1789402937" name="JB systems Accu-Compact #11" model="JB systems Accu-Compact"/>
+    <Fixture id="1789402938" name="JB systems Accu-Compact #12" model="JB systems Accu-Compact"/>
+    <Fixture id="1789402939" name="minibeamstpotled" model="minibeamstpotled"/>
+    <Fixture id="1789402940" name="minibeamstpotled #2" model="minibeamstpotled"/>
+    <Fixture id="1791498420" name="MAC250_KRYPTON" model="MAC250_KRYPTON"/>
+    <Fixture id="1791498421" name="MAC250_KRYPTON #2" model="MAC250_KRYPTON"/>
+    <Fixture id="1791498422" name="MAC250_KRYPTON #3" model="MAC250_KRYPTON"/>
+    <Fixture id="1791498423" name="MAC250_KRYPTON #4" model="MAC250_KRYPTON"/>
+    <Fixture id="1791498424" name="MAC250_KRYPTON #5" model="MAC250_KRYPTON"/>
+    <Fixture id="1791498425" name="MAC250_KRYPTON #6" model="MAC250_KRYPTON"/>
+    <Fixture id="1791498412" name="par adj " model="par adj "/>
+    <Fixture id="1791498413" name="par adj  #2" model="par adj "/>
+    <Fixture id="1791498414" name="par adj  #3" model="par adj "/>
+    <Fixture id="1791498415" name="par adj  #4" model="par adj "/>
+    <Fixture id="1791498416" name="par adj  #5" model="par adj "/>
+    <Fixture id="1791498417" name="par adj  #6" model="par adj "/>
+    <Fixture id="1791498418" name="par adj  #7" model="par adj "/>
+    <Fixture id="1791498419" name="par adj  #8" model="par adj "/>
+    <Fixture id="1792434848" name="SHEHDS Beam 12x12 (16ch)" model="SHEHDS Beam 12x12 (16ch)"/>
+    <Fixture id="1792434849" name="SHEHDS Beam 12x12 (16ch) #2" model="SHEHDS Beam 12x12 (16ch)"/>
+    <Fixture id="1792434850" name="SHEHDS Beam 12x12 (16ch) #3" model="SHEHDS Beam 12x12 (16ch)"/>
+    <Fixture id="1792434851" name="SHEHDS Beam 12x12 (16ch) #4" model="SHEHDS Beam 12x12 (16ch)"/>
+    <Fixture id="1792434852" name="SHEHDS Beam 12x12 (16ch) #5" model="SHEHDS Beam 12x12 (16ch)"/>
+    <Fixture id="1792434853" name="SHEHDS Beam 12x12 (16ch) #6" model="SHEHDS Beam 12x12 (16ch)"/>
+    <Fixture id="1792432048" name="PRG Bad Boy" model="prg"/>
+    <Fixture id="1792434835" name="PRG Bad Boy #2" model="prg"/>
+    <Fixture id="1792434836" name="PRG Bad Boy #3" model="prg"/>
+    <Fixture id="1792434837" name="PRG Bad Boy #4" model="prg"/>
+    <Fixture id="1792434838" name="PRG Bad Boy #5" model="prg"/>
+    <Fixture id="1792434839" name="PRG Bad Boy #6" model="prg"/>
+    <Fixture id="1792434840" name="PRG Bad Boy #7" model="prg"/>
+    <Fixture id="1792434841" name="PRG Bad Boy #8" model="prg"/>
+    <Fixture id="1792434842" name="PRG Bad Boy #9" model="prg"/>
+    <Fixture id="1792434843" name="PRG Bad Boy #10" model="prg"/>
+    <Fixture id="1792434844" name="PRG Bad Boy #11" model="prg"/>
+    <Fixture id="1792434845" name="PRG Bad Boy #12" model="prg"/>
+    <Fixture id="1792434846" name="PRG Bad Boy #13" model="prg"/>
+    <Fixture id="1792434847" name="PRG Bad Boy #14" model="prg"/>
+  </Fixtures>
+  <Steps>
+    <Step length="500">
+      <Fixture id="1789402923">
+        <Channel index="0" name="pan" value="85"/>
+        <Channel index="2" name="tilt" value="18"/>
+        <Channel index="6" name="dimmer" value="128"/>
+        <Channel index="7" name="red" value="130"/>
+        <Channel index="8" name="green" value="0"/>
+        <Channel index="9" name="blue" value="255"/>
+        <Channel index="10" name="white" value="0"/>
+        <Channel index="12" name="color jump" value="0"/>
+      </Fixture>
+      <Fixture id="1789402924">
+        <Channel index="0" name="pan" value="85"/>
+        <Channel index="2" name="tilt" value="18"/>
+        <Channel index="6" name="dimmer" value="128"/>
+        <Channel index="7" name="red" value="130"/>
+        <Channel index="8" name="green" value="0"/>
+        <Channel index="9" name="blue" value="255"/>
+        <Channel index="10" name="white" value="0"/>
+        <Channel index="12" name="color jump" value="0"/>
+      </Fixture>
+      <Fixture id="1789402925">
+        <Channel index="0" name="pan" value="85"/>
+        <Channel index="2" name="tilt" value="18"/>
+        <Channel index="6" name="dimmer" value="128"/>
+        <Channel index="7" name="red" value="130"/>
+        <Channel index="8" name="green" value="0"/>
+        <Channel index="9" name="blue" value="255"/>
+        <Channel index="10" name="white" value="0"/>
+        <Channel index="12" name="color jump" value="0"/>
+      </Fixture>
+      <Fixture id="1789402926">
+        <Channel index="0" name="pan" value="85"/>
+        <Channel index="2" name="tilt" value="18"/>
+        <Channel index="6" name="dimmer" value="128"/>
+        <Channel index="7" name="red" value="130"/>
+        <Channel index="8" name="green" value="0"/>
+        <Channel index="9" name="blue" value="255"/>
+        <Channel index="10" name="white" value="0"/>
+        <Channel index="12" name="color jump" value="0"/>
+      </Fixture>
+      <Fixture id="1789402927">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="red" value="130"/>
+        <Channel index="2" name="green" value="0"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="white" value="0"/>
+        <Channel index="5" name="amber" value="0"/>
+      </Fixture>
+      <Fixture id="1789402928">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="red" value="130"/>
+        <Channel index="2" name="green" value="0"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="white" value="0"/>
+        <Channel index="5" name="amber" value="0"/>
+      </Fixture>
+      <Fixture id="1789402929">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="red" value="130"/>
+        <Channel index="2" name="green" value="0"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="white" value="0"/>
+        <Channel index="5" name="amber" value="0"/>
+      </Fixture>
+      <Fixture id="1789402930">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="red" value="130"/>
+        <Channel index="2" name="green" value="0"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="white" value="0"/>
+        <Channel index="5" name="amber" value="0"/>
+      </Fixture>
+      <Fixture id="1789402931">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="red" value="130"/>
+        <Channel index="2" name="green" value="0"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="white" value="0"/>
+        <Channel index="5" name="amber" value="0"/>
+      </Fixture>
+      <Fixture id="1789402932">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="red" value="130"/>
+        <Channel index="2" name="green" value="0"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="white" value="0"/>
+        <Channel index="5" name="amber" value="0"/>
+      </Fixture>
+      <Fixture id="1789402933">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="red" value="130"/>
+        <Channel index="2" name="green" value="0"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="white" value="0"/>
+        <Channel index="5" name="amber" value="0"/>
+      </Fixture>
+      <Fixture id="1789402934">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="red" value="130"/>
+        <Channel index="2" name="green" value="0"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="white" value="0"/>
+        <Channel index="5" name="amber" value="0"/>
+      </Fixture>
+      <Fixture id="1789402935">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="red" value="130"/>
+        <Channel index="2" name="green" value="0"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="white" value="0"/>
+        <Channel index="5" name="amber" value="0"/>
+      </Fixture>
+      <Fixture id="1789402936">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="red" value="130"/>
+        <Channel index="2" name="green" value="0"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="white" value="0"/>
+        <Channel index="5" name="amber" value="0"/>
+      </Fixture>
+      <Fixture id="1789402937">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="red" value="130"/>
+        <Channel index="2" name="green" value="0"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="white" value="0"/>
+        <Channel index="5" name="amber" value="0"/>
+      </Fixture>
+      <Fixture id="1789402938">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="red" value="130"/>
+        <Channel index="2" name="green" value="0"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="white" value="0"/>
+        <Channel index="5" name="amber" value="0"/>
+      </Fixture>
+      <Fixture id="1789402939">
+        <Channel index="0" name="pan" value="159"/>
+        <Channel index="2" name="tilt" value="49"/>
+        <Channel index="5" name="dimmer" value="128"/>
+        <Channel index="7" name="rainbow_color" value="71"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1789402940">
+        <Channel index="0" name="pan" value="159"/>
+        <Channel index="2" name="tilt" value="49"/>
+        <Channel index="5" name="dimmer" value="128"/>
+        <Channel index="7" name="rainbow_color" value="71"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1791498420">
+        <Channel index="0" name="shutter" value="35"/>
+        <Channel index="1" name="dimmer" value="128"/>
+        <Channel index="3" name="color" value="132"/>
+        <Channel index="11" name="pan" value="128"/>
+        <Channel index="13" name="tilt" value="128"/>
+      </Fixture>
+      <Fixture id="1791498421">
+        <Channel index="0" name="shutter" value="35"/>
+        <Channel index="1" name="dimmer" value="128"/>
+        <Channel index="3" name="color" value="132"/>
+        <Channel index="11" name="pan" value="128"/>
+        <Channel index="13" name="tilt" value="128"/>
+      </Fixture>
+      <Fixture id="1791498422">
+        <Channel index="0" name="shutter" value="35"/>
+        <Channel index="1" name="dimmer" value="128"/>
+        <Channel index="3" name="color" value="132"/>
+        <Channel index="11" name="pan" value="128"/>
+        <Channel index="13" name="tilt" value="128"/>
+      </Fixture>
+      <Fixture id="1791498423">
+        <Channel index="0" name="shutter" value="35"/>
+        <Channel index="1" name="dimmer" value="128"/>
+        <Channel index="3" name="color" value="132"/>
+        <Channel index="11" name="pan" value="128"/>
+        <Channel index="13" name="tilt" value="128"/>
+      </Fixture>
+      <Fixture id="1791498424">
+        <Channel index="0" name="shutter" value="35"/>
+        <Channel index="1" name="dimmer" value="128"/>
+        <Channel index="3" name="color" value="132"/>
+        <Channel index="11" name="pan" value="128"/>
+        <Channel index="13" name="tilt" value="128"/>
+      </Fixture>
+      <Fixture id="1791498425">
+        <Channel index="0" name="shutter" value="35"/>
+        <Channel index="1" name="dimmer" value="128"/>
+        <Channel index="3" name="color" value="132"/>
+        <Channel index="11" name="pan" value="128"/>
+        <Channel index="13" name="tilt" value="128"/>
+      </Fixture>
+      <Fixture id="1791498412">
+        <Channel index="0" name="red" value="130"/>
+        <Channel index="1" name="green" value="0"/>
+        <Channel index="2" name="blue" value="255"/>
+        <Channel index="4" name="dimmer" value="128"/>
+      </Fixture>
+      <Fixture id="1791498413">
+        <Channel index="0" name="red" value="130"/>
+        <Channel index="1" name="green" value="0"/>
+        <Channel index="2" name="blue" value="255"/>
+        <Channel index="4" name="dimmer" value="128"/>
+      </Fixture>
+      <Fixture id="1791498414">
+        <Channel index="0" name="red" value="130"/>
+        <Channel index="1" name="green" value="0"/>
+        <Channel index="2" name="blue" value="255"/>
+        <Channel index="4" name="dimmer" value="128"/>
+      </Fixture>
+      <Fixture id="1791498415">
+        <Channel index="0" name="red" value="130"/>
+        <Channel index="1" name="green" value="0"/>
+        <Channel index="2" name="blue" value="255"/>
+        <Channel index="4" name="dimmer" value="128"/>
+      </Fixture>
+      <Fixture id="1791498416">
+        <Channel index="0" name="red" value="130"/>
+        <Channel index="1" name="green" value="0"/>
+        <Channel index="2" name="blue" value="255"/>
+        <Channel index="4" name="dimmer" value="128"/>
+      </Fixture>
+      <Fixture id="1791498417">
+        <Channel index="0" name="red" value="130"/>
+        <Channel index="1" name="green" value="0"/>
+        <Channel index="2" name="blue" value="255"/>
+        <Channel index="4" name="dimmer" value="128"/>
+      </Fixture>
+      <Fixture id="1791498418">
+        <Channel index="0" name="red" value="130"/>
+        <Channel index="1" name="green" value="0"/>
+        <Channel index="2" name="blue" value="255"/>
+        <Channel index="4" name="dimmer" value="128"/>
+      </Fixture>
+      <Fixture id="1791498419">
+        <Channel index="0" name="red" value="130"/>
+        <Channel index="1" name="green" value="0"/>
+        <Channel index="2" name="blue" value="255"/>
+        <Channel index="4" name="dimmer" value="128"/>
+      </Fixture>
+      <Fixture id="1792434848">
+        <Channel index="0" name="pan" value="85"/>
+        <Channel index="1" name="tilt" value="18"/>
+        <Channel index="2" name="dimmer" value="128"/>
+        <Channel index="3" name="red" value="130"/>
+        <Channel index="4" name="green" value="0"/>
+        <Channel index="5" name="blue" value="255"/>
+        <Channel index="6" name="white" value="0"/>
+        <Channel index="9" name="color_macro" value="0"/>
+      </Fixture>
+      <Fixture id="1792434849">
+        <Channel index="0" name="pan" value="85"/>
+        <Channel index="1" name="tilt" value="18"/>
+        <Channel index="2" name="dimmer" value="128"/>
+        <Channel index="3" name="red" value="130"/>
+        <Channel index="4" name="green" value="0"/>
+        <Channel index="5" name="blue" value="255"/>
+        <Channel index="6" name="white" value="0"/>
+        <Channel index="9" name="color_macro" value="0"/>
+      </Fixture>
+      <Fixture id="1792434850">
+        <Channel index="0" name="pan" value="85"/>
+        <Channel index="1" name="tilt" value="18"/>
+        <Channel index="2" name="dimmer" value="128"/>
+        <Channel index="3" name="red" value="130"/>
+        <Channel index="4" name="green" value="0"/>
+        <Channel index="5" name="blue" value="255"/>
+        <Channel index="6" name="white" value="0"/>
+        <Channel index="9" name="color_macro" value="0"/>
+      </Fixture>
+      <Fixture id="1792434851">
+        <Channel index="0" name="pan" value="85"/>
+        <Channel index="1" name="tilt" value="18"/>
+        <Channel index="2" name="dimmer" value="128"/>
+        <Channel index="3" name="red" value="130"/>
+        <Channel index="4" name="green" value="0"/>
+        <Channel index="5" name="blue" value="255"/>
+        <Channel index="6" name="white" value="0"/>
+        <Channel index="9" name="color_macro" value="0"/>
+      </Fixture>
+      <Fixture id="1792434852">
+        <Channel index="0" name="pan" value="85"/>
+        <Channel index="1" name="tilt" value="18"/>
+        <Channel index="2" name="dimmer" value="128"/>
+        <Channel index="3" name="red" value="130"/>
+        <Channel index="4" name="green" value="0"/>
+        <Channel index="5" name="blue" value="255"/>
+        <Channel index="6" name="white" value="0"/>
+        <Channel index="9" name="color_macro" value="0"/>
+      </Fixture>
+      <Fixture id="1792434853">
+        <Channel index="0" name="pan" value="85"/>
+        <Channel index="1" name="tilt" value="18"/>
+        <Channel index="2" name="dimmer" value="128"/>
+        <Channel index="3" name="red" value="130"/>
+        <Channel index="4" name="green" value="0"/>
+        <Channel index="5" name="blue" value="255"/>
+        <Channel index="6" name="white" value="0"/>
+        <Channel index="9" name="color_macro" value="0"/>
+      </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="udimmer" value="128"/>
+        <Channel index="6" name="cyan" value="125"/>
+        <Channel index="7" name="ucyan" value="0"/>
+        <Channel index="8" name="Cyan Control" value="0"/>
+        <Channel index="9" name="yellow" value="0"/>
+        <Channel index="10" name="uyellow" value="0"/>
+        <Channel index="11" name="Yellow Control" value="0"/>
+        <Channel index="12" name="magenta" value="255"/>
+        <Channel index="13" name="umagenta" value="0"/>
+        <Channel index="14" name="Magenta Control" value="0"/>
+        <Channel index="15" name="color" value="0"/>
+        <Channel index="16" name="ucolor" value="0"/>
+        <Channel index="17" name="Designer Control" value="0"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="udimmer" value="128"/>
+        <Channel index="6" name="cyan" value="125"/>
+        <Channel index="7" name="ucyan" value="0"/>
+        <Channel index="8" name="Cyan Control" value="0"/>
+        <Channel index="9" name="yellow" value="0"/>
+        <Channel index="10" name="uyellow" value="0"/>
+        <Channel index="11" name="Yellow Control" value="0"/>
+        <Channel index="12" name="magenta" value="255"/>
+        <Channel index="13" name="umagenta" value="0"/>
+        <Channel index="14" name="Magenta Control" value="0"/>
+        <Channel index="15" name="color" value="0"/>
+        <Channel index="16" name="ucolor" value="0"/>
+        <Channel index="17" name="Designer Control" value="0"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="udimmer" value="128"/>
+        <Channel index="6" name="cyan" value="125"/>
+        <Channel index="7" name="ucyan" value="0"/>
+        <Channel index="8" name="Cyan Control" value="0"/>
+        <Channel index="9" name="yellow" value="0"/>
+        <Channel index="10" name="uyellow" value="0"/>
+        <Channel index="11" name="Yellow Control" value="0"/>
+        <Channel index="12" name="magenta" value="255"/>
+        <Channel index="13" name="umagenta" value="0"/>
+        <Channel index="14" name="Magenta Control" value="0"/>
+        <Channel index="15" name="color" value="0"/>
+        <Channel index="16" name="ucolor" value="0"/>
+        <Channel index="17" name="Designer Control" value="0"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="udimmer" value="128"/>
+        <Channel index="6" name="cyan" value="125"/>
+        <Channel index="7" name="ucyan" value="0"/>
+        <Channel index="8" name="Cyan Control" value="0"/>
+        <Channel index="9" name="yellow" value="0"/>
+        <Channel index="10" name="uyellow" value="0"/>
+        <Channel index="11" name="Yellow Control" value="0"/>
+        <Channel index="12" name="magenta" value="255"/>
+        <Channel index="13" name="umagenta" value="0"/>
+        <Channel index="14" name="Magenta Control" value="0"/>
+        <Channel index="15" name="color" value="0"/>
+        <Channel index="16" name="ucolor" value="0"/>
+        <Channel index="17" name="Designer Control" value="0"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="udimmer" value="128"/>
+        <Channel index="6" name="cyan" value="125"/>
+        <Channel index="7" name="ucyan" value="0"/>
+        <Channel index="8" name="Cyan Control" value="0"/>
+        <Channel index="9" name="yellow" value="0"/>
+        <Channel index="10" name="uyellow" value="0"/>
+        <Channel index="11" name="Yellow Control" value="0"/>
+        <Channel index="12" name="magenta" value="255"/>
+        <Channel index="13" name="umagenta" value="0"/>
+        <Channel index="14" name="Magenta Control" value="0"/>
+        <Channel index="15" name="color" value="0"/>
+        <Channel index="16" name="ucolor" value="0"/>
+        <Channel index="17" name="Designer Control" value="0"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="udimmer" value="128"/>
+        <Channel index="6" name="cyan" value="125"/>
+        <Channel index="7" name="ucyan" value="0"/>
+        <Channel index="8" name="Cyan Control" value="0"/>
+        <Channel index="9" name="yellow" value="0"/>
+        <Channel index="10" name="uyellow" value="0"/>
+        <Channel index="11" name="Yellow Control" value="0"/>
+        <Channel index="12" name="magenta" value="255"/>
+        <Channel index="13" name="umagenta" value="0"/>
+        <Channel index="14" name="Magenta Control" value="0"/>
+        <Channel index="15" name="color" value="0"/>
+        <Channel index="16" name="ucolor" value="0"/>
+        <Channel index="17" name="Designer Control" value="0"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="udimmer" value="128"/>
+        <Channel index="6" name="cyan" value="125"/>
+        <Channel index="7" name="ucyan" value="0"/>
+        <Channel index="8" name="Cyan Control" value="0"/>
+        <Channel index="9" name="yellow" value="0"/>
+        <Channel index="10" name="uyellow" value="0"/>
+        <Channel index="11" name="Yellow Control" value="0"/>
+        <Channel index="12" name="magenta" value="255"/>
+        <Channel index="13" name="umagenta" value="0"/>
+        <Channel index="14" name="Magenta Control" value="0"/>
+        <Channel index="15" name="color" value="0"/>
+        <Channel index="16" name="ucolor" value="0"/>
+        <Channel index="17" name="Designer Control" value="0"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="udimmer" value="128"/>
+        <Channel index="6" name="cyan" value="125"/>
+        <Channel index="7" name="ucyan" value="0"/>
+        <Channel index="8" name="Cyan Control" value="0"/>
+        <Channel index="9" name="yellow" value="0"/>
+        <Channel index="10" name="uyellow" value="0"/>
+        <Channel index="11" name="Yellow Control" value="0"/>
+        <Channel index="12" name="magenta" value="255"/>
+        <Channel index="13" name="umagenta" value="0"/>
+        <Channel index="14" name="Magenta Control" value="0"/>
+        <Channel index="15" name="color" value="0"/>
+        <Channel index="16" name="ucolor" value="0"/>
+        <Channel index="17" name="Designer Control" value="0"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="udimmer" value="128"/>
+        <Channel index="6" name="cyan" value="125"/>
+        <Channel index="7" name="ucyan" value="0"/>
+        <Channel index="8" name="Cyan Control" value="0"/>
+        <Channel index="9" name="yellow" value="0"/>
+        <Channel index="10" name="uyellow" value="0"/>
+        <Channel index="11" name="Yellow Control" value="0"/>
+        <Channel index="12" name="magenta" value="255"/>
+        <Channel index="13" name="umagenta" value="0"/>
+        <Channel index="14" name="Magenta Control" value="0"/>
+        <Channel index="15" name="color" value="0"/>
+        <Channel index="16" name="ucolor" value="0"/>
+        <Channel index="17" name="Designer Control" value="0"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="udimmer" value="128"/>
+        <Channel index="6" name="cyan" value="125"/>
+        <Channel index="7" name="ucyan" value="0"/>
+        <Channel index="8" name="Cyan Control" value="0"/>
+        <Channel index="9" name="yellow" value="0"/>
+        <Channel index="10" name="uyellow" value="0"/>
+        <Channel index="11" name="Yellow Control" value="0"/>
+        <Channel index="12" name="magenta" value="255"/>
+        <Channel index="13" name="umagenta" value="0"/>
+        <Channel index="14" name="Magenta Control" value="0"/>
+        <Channel index="15" name="color" value="0"/>
+        <Channel index="16" name="ucolor" value="0"/>
+        <Channel index="17" name="Designer Control" value="0"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="udimmer" value="128"/>
+        <Channel index="6" name="cyan" value="125"/>
+        <Channel index="7" name="ucyan" value="0"/>
+        <Channel index="8" name="Cyan Control" value="0"/>
+        <Channel index="9" name="yellow" value="0"/>
+        <Channel index="10" name="uyellow" value="0"/>
+        <Channel index="11" name="Yellow Control" value="0"/>
+        <Channel index="12" name="magenta" value="255"/>
+        <Channel index="13" name="umagenta" value="0"/>
+        <Channel index="14" name="Magenta Control" value="0"/>
+        <Channel index="15" name="color" value="0"/>
+        <Channel index="16" name="ucolor" value="0"/>
+        <Channel index="17" name="Designer Control" value="0"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="udimmer" value="128"/>
+        <Channel index="6" name="cyan" value="125"/>
+        <Channel index="7" name="ucyan" value="0"/>
+        <Channel index="8" name="Cyan Control" value="0"/>
+        <Channel index="9" name="yellow" value="0"/>
+        <Channel index="10" name="uyellow" value="0"/>
+        <Channel index="11" name="Yellow Control" value="0"/>
+        <Channel index="12" name="magenta" value="255"/>
+        <Channel index="13" name="umagenta" value="0"/>
+        <Channel index="14" name="Magenta Control" value="0"/>
+        <Channel index="15" name="color" value="0"/>
+        <Channel index="16" name="ucolor" value="0"/>
+        <Channel index="17" name="Designer Control" value="0"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="udimmer" value="128"/>
+        <Channel index="6" name="cyan" value="125"/>
+        <Channel index="7" name="ucyan" value="0"/>
+        <Channel index="8" name="Cyan Control" value="0"/>
+        <Channel index="9" name="yellow" value="0"/>
+        <Channel index="10" name="uyellow" value="0"/>
+        <Channel index="11" name="Yellow Control" value="0"/>
+        <Channel index="12" name="magenta" value="255"/>
+        <Channel index="13" name="umagenta" value="0"/>
+        <Channel index="14" name="Magenta Control" value="0"/>
+        <Channel index="15" name="color" value="0"/>
+        <Channel index="16" name="ucolor" value="0"/>
+        <Channel index="17" name="Designer Control" value="0"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="128"/>
+        <Channel index="1" name="udimmer" value="128"/>
+        <Channel index="6" name="cyan" value="125"/>
+        <Channel index="7" name="ucyan" value="0"/>
+        <Channel index="8" name="Cyan Control" value="0"/>
+        <Channel index="9" name="yellow" value="0"/>
+        <Channel index="10" name="uyellow" value="0"/>
+        <Channel index="11" name="Yellow Control" value="0"/>
+        <Channel index="12" name="magenta" value="255"/>
+        <Channel index="13" name="umagenta" value="0"/>
+        <Channel index="14" name="Magenta Control" value="0"/>
+        <Channel index="15" name="color" value="0"/>
+        <Channel index="16" name="ucolor" value="0"/>
+        <Channel index="17" name="Designer Control" value="0"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>

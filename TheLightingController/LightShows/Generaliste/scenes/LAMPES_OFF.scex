@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1791498420" name="MAC250_KRYPTON" model="MAC250_KRYPTON"/>
+    <Fixture id="1791498421" name="MAC250_KRYPTON #2" model="MAC250_KRYPTON"/>
+    <Fixture id="1791498422" name="MAC250_KRYPTON #3" model="MAC250_KRYPTON"/>
+    <Fixture id="1791498423" name="MAC250_KRYPTON #4" model="MAC250_KRYPTON"/>
+    <Fixture id="1791498424" name="MAC250_KRYPTON #5" model="MAC250_KRYPTON"/>
+    <Fixture id="1791498425" name="MAC250_KRYPTON #6" model="MAC250_KRYPTON"/>
+    <Fixture id="1792432048" name="PRG Bad Boy" model="prg"/>
+    <Fixture id="1792434835" name="PRG Bad Boy #2" model="prg"/>
+    <Fixture id="1792434836" name="PRG Bad Boy #3" model="prg"/>
+    <Fixture id="1792434837" name="PRG Bad Boy #4" model="prg"/>
+    <Fixture id="1792434838" name="PRG Bad Boy #5" model="prg"/>
+    <Fixture id="1792434839" name="PRG Bad Boy #6" model="prg"/>
+    <Fixture id="1792434840" name="PRG Bad Boy #7" model="prg"/>
+    <Fixture id="1792434841" name="PRG Bad Boy #8" model="prg"/>
+    <Fixture id="1792434842" name="PRG Bad Boy #9" model="prg"/>
+    <Fixture id="1792434843" name="PRG Bad Boy #10" model="prg"/>
+    <Fixture id="1792434844" name="PRG Bad Boy #11" model="prg"/>
+    <Fixture id="1792434845" name="PRG Bad Boy #12" model="prg"/>
+    <Fixture id="1792434846" name="PRG Bad Boy #13" model="prg"/>
+    <Fixture id="1792434847" name="PRG Bad Boy #14" model="prg"/>
+  </Fixtures>
+  <Steps>
+    <Step length="500">
+      <Fixture id="1791498420">
+        <Channel index="0" name="shutter" value="252"/>
+      </Fixture>
+      <Fixture id="1791498421">
+        <Channel index="0" name="shutter" value="252"/>
+      </Fixture>
+      <Fixture id="1791498422">
+        <Channel index="0" name="shutter" value="252"/>
+      </Fixture>
+      <Fixture id="1791498423">
+        <Channel index="0" name="shutter" value="252"/>
+      </Fixture>
+      <Fixture id="1791498424">
+        <Channel index="0" name="shutter" value="252"/>
+      </Fixture>
+      <Fixture id="1791498425">
+        <Channel index="0" name="shutter" value="252"/>
+      </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="41" name="control" value="20"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="41" name="control" value="20"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="41" name="control" value="20"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="41" name="control" value="20"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="41" name="control" value="20"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="41" name="control" value="20"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="41" name="control" value="20"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="41" name="control" value="20"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="41" name="control" value="20"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="41" name="control" value="20"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="41" name="control" value="20"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="41" name="control" value="20"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="41" name="control" value="20"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="41" name="control" value="20"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>

@@ -40,6 +40,20 @@
     <Fixture id="1792434851" name="SHEHDS Beam 12x12 (16ch) #4" model="SHEHDS Beam 12x12 (16ch)"/>
     <Fixture id="1792434852" name="SHEHDS Beam 12x12 (16ch) #5" model="SHEHDS Beam 12x12 (16ch)"/>
     <Fixture id="1792434853" name="SHEHDS Beam 12x12 (16ch) #6" model="SHEHDS Beam 12x12 (16ch)"/>
+    <Fixture id="1792432048" name="PRG Bad Boy" model="prg"/>
+    <Fixture id="1792434835" name="PRG Bad Boy #2" model="prg"/>
+    <Fixture id="1792434836" name="PRG Bad Boy #3" model="prg"/>
+    <Fixture id="1792434837" name="PRG Bad Boy #4" model="prg"/>
+    <Fixture id="1792434838" name="PRG Bad Boy #5" model="prg"/>
+    <Fixture id="1792434839" name="PRG Bad Boy #6" model="prg"/>
+    <Fixture id="1792434840" name="PRG Bad Boy #7" model="prg"/>
+    <Fixture id="1792434841" name="PRG Bad Boy #8" model="prg"/>
+    <Fixture id="1792434842" name="PRG Bad Boy #9" model="prg"/>
+    <Fixture id="1792434843" name="PRG Bad Boy #10" model="prg"/>
+    <Fixture id="1792434844" name="PRG Bad Boy #11" model="prg"/>
+    <Fixture id="1792434845" name="PRG Bad Boy #12" model="prg"/>
+    <Fixture id="1792434846" name="PRG Bad Boy #13" model="prg"/>
+    <Fixture id="1792434847" name="PRG Bad Boy #14" model="prg"/>
   </Fixtures>
   <Steps>
     <Step length="140">
@@ -157,6 +171,98 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -273,6 +379,98 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="0"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -389,6 +587,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -505,6 +798,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -621,6 +1009,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -737,6 +1220,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="0"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -853,6 +1431,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -969,6 +1642,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -1085,6 +1853,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -1201,6 +2064,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="0"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -1317,6 +2275,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -1433,6 +2486,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -1549,6 +2697,98 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -1665,6 +2905,98 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="0"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -1781,6 +3113,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -1897,6 +3324,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -2013,6 +3535,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -2129,6 +3746,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="0"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -2245,6 +3957,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -2361,6 +4168,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -2477,6 +4379,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -2593,6 +4590,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="0"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -2709,6 +4801,101 @@
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
       </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
     </Step>
     <Step length="140">
       <Fixture id="1789402923">
@@ -2824,6 +5011,101 @@
       </Fixture>
       <Fixture id="1792434853">
         <Channel index="2" name="dimmer" value="255"/>
+      </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434841">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434842">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434843">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434844">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434845">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="udimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1792434846">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
+      </Fixture>
+      <Fixture id="1792434847">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="udimmer" value="255"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="255"/>
+        <Channel index="36" name="shutter" value="0"/>
       </Fixture>
     </Step>
   </Steps>
