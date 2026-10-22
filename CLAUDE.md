@@ -82,7 +82,12 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
 - **Show Generaliste — scripts additifs** (`tools/add_*.py`) : `add_badboy.py` (page BAD BOY + patch des 14
   Bad Boy en Art-Net, univers 2-3) et `add_shehds.py` (6 lyres SHEHDS en **miroir** des lyres Ali Express,
   couleurs sur les boutons Krypton). ⚠️ `add_shehds.py` est à **relancer après** tout script qui régénère
-  des scènes de lyres ou de Krypton (sinon les SHEHDS en disparaissent). Ces deux scripts ferment
+  des scènes de lyres ou de Krypton (sinon les SHEHDS en disparaissent). `add_pro_show.py` (à lancer
+  **en dernier**, après `add_shehds.py`) : Krypton/PAR/Bad Boy recopient l'Accu-Compact dans les scènes
+  « tout le rig » (DJ LIVE, FX, FXT_TOUT_*, CP_TOUT_*, CD_*), blackouts = tout noir + étincelles coupées,
+  Bad Boy dans les MV_TOUT_*.gpj (utilisés aussi par DJ LIVE L2), mouvements ONDE_* (Shift = délai entre
+  machines), corrections MIDI (doubles commandes de faders, onglet COULEUR+ note 81, impacts en flash)
+  et page MANUEL complétée (SHOW_*, TEST_PATCH, LAMPES_ON/OFF, NOIR_TOTAL). Ces scripts ferment
   Sweetlight, sauvegardent, appliquent, commitent le show et le relancent tout seuls.
 - **`generate_page.py` est la source unique de vérité** : ne **jamais** éditer les fichiers générés (`.scex`, `.gpj`, `live.ini`) à la main ; modifier le script puis régénérer.
 - Toujours **valider sur la copie `v1/`** avant d'appliquer au show réel (`Summer_stromming`).
