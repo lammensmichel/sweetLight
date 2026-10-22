@@ -48,6 +48,12 @@ git pull
   avait modifié la vieille copie `Generaliste/` du dépôt ; sans ça, `git pull` refuse.
   Rien n'est perdu : `git stash list` / `git stash show -p` pour revoir ce qui a été mis de côté.
 - Le dépôt est **privé** : `git pull` demande de se connecter à GitHub (compte `lammensmichel`).
+- **Si le vieux Mac n'a pas accès à GitHub** (`Permission denied (publickey)`) : pousser depuis le
+  **Mac récent**, puis avancer le dépôt du vieux Mac par SSH :
+  ```bash
+  git push ssh://light-mimi@192.168.129.27/Users/light-mimi/workspace/sweetLight main:refs/remotes/recent/main
+  ssh light-mimi@192.168.129.27 'cd ~/workspace/sweetLight && git stash push --include-untracked -m "avant maj $(date +%F)" && git merge --ff-only recent/main'
+  ```
 
 ### Ensuite, selon ce qui a changé
 
