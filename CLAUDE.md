@@ -87,7 +87,12 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   « tout le rig » (DJ LIVE, FX, FXT_TOUT_*, CP_TOUT_*, CD_*), blackouts = tout noir + étincelles coupées,
   Bad Boy dans les MV_TOUT_*.gpj (utilisés aussi par DJ LIVE L2), mouvements ONDE_* (Shift = délai entre
   machines), corrections MIDI (doubles commandes de faders, onglet COULEUR+ note 81, impacts en flash)
-  et page MANUEL complétée (SHOW_*, TEST_PATCH, LAMPES_ON/OFF, NOIR_TOTAL). Ces scripts ferment
+  et page MANUEL complétée (SHOW_*, TEST_PATCH, LAMPES_ON/OFF, NOIR_TOTAL). `add_groups.py` : groupes
+  de machines (`Editor/groups.ini` = lettre → nom, `a`…`z` puis `^A`…`^Z`, 52 max ; `fixtures.ini`
+  `group = abK` = lettres des groupes, `^K` s'écrit `K`) calculés depuis le patch : TOUT, LYRES,
+  LEDS_FIXES, EFFETS, chaque famille + `_PAIRES`/`_IMPAIRES` (+ moitiés Compact/PAR, `BADBOY_U2/U3`),
+  MIROIR_LYRES ; les groupes créés à la main dans Sweetlight sont gardés. À relancer après tout script
+  qui ajoute/renomme des machines (add_badboy, add_krypton, add_shehds). Ces scripts ferment
   Sweetlight, sauvegardent, appliquent, commitent le show et le relancent tout seuls.
 - **`generate_page.py` est la source unique de vérité** : ne **jamais** éditer les fichiers générés (`.scex`, `.gpj`, `live.ini`) à la main ; modifier le script puis régénérer.
 - Toujours **valider sur la copie `v1/`** avant d'appliquer au show réel (`Summer_stromming`).
