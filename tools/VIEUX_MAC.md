@@ -29,8 +29,8 @@ Ce qui tourne dessus :
 - [ ] **Réserver les adresses** du Pi et du vieux Mac dans la box : voir § 3.
 - [ ] **Changer le mot de passe du Raspberry Pi** (`raspberry` est connu de tous) :
       `ssh sweetlight-pi passwd` depuis un Mac (les clés SSH continuent de marcher).
-- [ ] (facultatif) L'image `roue-chromatique.png` (dossier Images) manque sur les deux Macs : la
-      remettre dans `~/Pictures/dj/` ou changer l'image du bouton dans Sweetlight.
+- [x] Image `roue-chromatique.png` (show `v1`) : recréée dans `assets/icons/` (dans git, copiée par
+      la synchro). Règle : **toute image de bouton doit être dans `assets/`**, jamais dans `~/Pictures`.
 
 ---
 
