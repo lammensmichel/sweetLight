@@ -92,7 +92,9 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   `group = abK` = lettres des groupes, `^K` s'écrit `K`) calculés depuis le patch : TOUT, LYRES,
   LEDS_FIXES, EFFETS, chaque famille + `_PAIRES`/`_IMPAIRES` (+ moitiés Compact/PAR, `BADBOY_U2/U3`),
   MIROIR_LYRES ; les groupes créés à la main dans Sweetlight sont gardés. À relancer après tout script
-  qui ajoute/renomme des machines (add_badboy, add_krypton, add_shehds). Ces scripts ferment
+  qui ajoute/renomme des machines (add_badboy, add_krypton, add_shehds). `add_or_noir.py` : palette
+  décor or & noir sur COULEUR+ (TOUT_OR / TOUT_CHAMPAGNE / TOUT_AMBRE, cases (3,8) (4,6) (4,7), scènes
+  `ON_*.scex`, toutes les machines) — à relancer après `add_couleur_plus.py` (qui réécrit la page). Ces scripts ferment
   Sweetlight, sauvegardent, appliquent, commitent le show et le relancent tout seuls.
 - **`generate_page.py` est la source unique de vérité** : ne **jamais** éditer les fichiers générés (`.scex`, `.gpj`, `live.ini`) à la main ; modifier le script puis régénérer.
 - Toujours **valider sur la copie `v1/`** avant d'appliquer au show réel (`Summer_stromming`).
