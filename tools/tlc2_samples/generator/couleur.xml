@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Generator>
+  <Params>
+    <Duration>5000</Duration>
+  </Params>
+  <Fixtures>
+    <Fixture>
+      <Id>1789402941000</Id>
+      <ReversePan>FALSE</ReversePan>
+      <ReverseTilt>FALSE</ReverseTilt>
+    </Fixture>
+    <Fixture>
+      <Id>1792434850000</Id>
+      <ReversePan>FALSE</ReversePan>
+      <ReverseTilt>FALSE</ReverseTilt>
+    </Fixture>
+    <Fixture>
+      <Id>1791498422000</Id>
+      <ReversePan>FALSE</ReversePan>
+      <ReverseTilt>FALSE</ReverseTilt>
+    </Fixture>
+    <Fixture>
+      <Id>1789402929000</Id>
+      <ReversePan>FALSE</ReversePan>
+      <ReverseTilt>FALSE</ReverseTilt>
+    </Fixture>
+    <Fixture>
+      <Id>1791498414000</Id>
+      <ReversePan>FALSE</ReversePan>
+      <ReverseTilt>FALSE</ReverseTilt>
+    </Fixture>
+    <Fixture>
+      <Id>1789402943000</Id>
+      <ReversePan>FALSE</ReversePan>
+      <ReverseTilt>FALSE</ReverseTilt>
+    </Fixture>
+    <Fixture>
+      <Id>1792434837000</Id>
+      <ReversePan>FALSE</ReversePan>
+      <ReverseTilt>FALSE</ReverseTilt>
+    </Fixture>
+  </Fixtures>
+  <Channels>
+    <Channel name="Function">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>1</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="Heating">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>1</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="25344" x="12722" y="47384"/>
+        <Point disabled="FALSE" time="32767" transition="point" value="58112" x="20908" y="46511"/>
+      </Points>
+    </Channel>
+    <Channel name="haze_machine">
+      <Selected>TRUE</Selected>
+      <Type>0</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="0" y="65535"/>
+        <Point disabled="FALSE" time="12919" transition="point" value="0" x="12919" y="40189"/>
+        <Point disabled="FALSE" time="65535" transition="point" value="0" x="65535" y="65535"/>
+      </Points>
+    </Channel>
+    <Channel name="fan">
+      <Selected>TRUE</Selected>
+      <Type>0</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="0" y="65535"/>
+        <Point disabled="FALSE" time="65535" transition="point" value="0" x="65535" y="65535"/>
+      </Points>
+    </Channel>
+    <Channel name="Pan/Tilt">
+      <Selected>TRUE</Selected>
+      <Type>2</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="curve" value="0" x="0" y="32767"/>
+        <Point disabled="FALSE" time="16391" transition="curve" value="0" x="32767" y="65535"/>
+        <Point disabled="FALSE" time="32782" transition="curve" value="0" x="65535" y="32767"/>
+        <Point disabled="FALSE" time="49179" transition="curve" value="0" x="32767" y="0"/>
+      </Points>
+    </Channel>
+    <Channel name="RGB">
+      <Selected>TRUE</Selected>
+      <Type>3</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="curve" value="0" x="24997" y="47034"/>
+        <FixturePoint disabled="FALSE" id="1789402941000" transition="curve" value="0" x="25103" y="50999"/>
+        <FixturePoint disabled="FALSE" id="1792434850000" transition="curve" value="0" x="25103" y="50999"/>
+        <FixturePoint disabled="FALSE" id="1791498422000" transition="curve" value="0" x="25103" y="50999"/>
+        <FixturePoint disabled="FALSE" id="1789402929000" transition="curve" value="0" x="25103" y="50999"/>
+        <FixturePoint disabled="FALSE" id="1791498414000" transition="curve" value="0" x="25103" y="50999"/>
+        <FixturePoint disabled="FALSE" id="1789402943000" transition="curve" value="0" x="25103" y="50999"/>
+        <FixturePoint disabled="FALSE" id="1792434837000" transition="curve" value="0" x="25103" y="50999"/>
+        <Point disabled="FALSE" time="21845" transition="curve" value="0" x="25448" y="18279"/>
+        <FixturePoint disabled="FALSE" id="1792434850000" transition="curve" value="0" x="16238" y="28655"/>
+        <FixturePoint disabled="FALSE" id="1789402929000" transition="curve" value="0" x="13338" y="22260"/>
+        <FixturePoint disabled="FALSE" id="1791498414000" transition="curve" value="0" x="32063" y="34138"/>
+        <FixturePoint disabled="FALSE" id="1789402943000" transition="curve" value="0" x="42502" y="13954"/>
+        <FixturePoint disabled="FALSE" id="1792434837000" transition="curve" value="0" x="22286" y="12043"/>
+        <Point disabled="FALSE" time="43690" transition="curve" value="0" x="49545" y="31653"/>
+      </Points>
+    </Channel>
+    <Channel name="white">
+      <Selected>TRUE</Selected>
+      <Type>0</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="0" y="65535"/>
+        <Point disabled="FALSE" time="65535" transition="point" value="0" x="65535" y="65535"/>
+      </Points>
+    </Channel>
+    <Channel name="strobe_speed">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="pan-tilt_speed">
+      <Selected>TRUE</Selected>
+      <Type>0</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="0" y="65535"/>
+        <Point disabled="FALSE" time="65535" transition="point" value="0" x="65535" y="65535"/>
+      </Points>
+    </Channel>
+    <Channel name="color_presets">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="color_presets_speed">
+      <Selected>TRUE</Selected>
+      <Type>0</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="0" y="65535"/>
+        <Point disabled="FALSE" time="65535" transition="point" value="0" x="65535" y="65535"/>
+      </Points>
+    </Channel>
+    <Channel name="animation">
+      <Selected>TRUE</Selected>
+      <Type>0</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="0" y="65535"/>
+        <Point disabled="FALSE" time="65535" transition="point" value="0" x="65535" y="65535"/>
+      </Points>
+    </Channel>
+    <Channel name="animation_speed">
+      <Selected>TRUE</Selected>
+      <Type>0</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="0" y="65535"/>
+        <Point disabled="FALSE" time="65535" transition="point" value="0" x="65535" y="65535"/>
+      </Points>
+    </Channel>
+    <Channel name="reset">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="shutter">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="color_wheel">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="gobo_wheel">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="gobo_rotate">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="focus">
+      <Selected>TRUE</Selected>
+      <Type>0</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="0" y="65535"/>
+        <Point disabled="FALSE" time="65535" transition="point" value="0" x="65535" y="65535"/>
+      </Points>
+    </Channel>
+    <Channel name="prism">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="amber">
+      <Selected>TRUE</Selected>
+      <Type>0</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="0" y="65535"/>
+        <Point disabled="FALSE" time="65535" transition="point" value="0" x="65535" y="65535"/>
+      </Points>
+    </Channel>
+    <Channel name="strobe_dimmer">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="strobe">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="color_presets_2">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="CMY">
+      <Selected>TRUE</Selected>
+      <Type>4</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="curve" value="0" x="24997" y="47034"/>
+        <FixturePoint disabled="FALSE" id="1791498414000" transition="curve" value="0" x="31234" y="39620"/>
+        <FixturePoint disabled="FALSE" id="1792434837000" transition="curve" value="0" x="23861" y="55650"/>
+        <Point disabled="FALSE" time="21845" transition="curve" value="0" x="25448" y="18279"/>
+        <Point disabled="FALSE" time="43690" transition="curve" value="0" x="49545" y="31653"/>
+      </Points>
+    </Channel>
+    <Channel name="Cyan Control">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="Yellow Control">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="Magenta Control">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="Designer Control">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="Gobo1 Control">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="Index1 Control">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="gobo2_wheel">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="Gobo2 Control">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="gobo2_rotate">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="Index2 Control">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="zoom">
+      <Selected>TRUE</Selected>
+      <Type>0</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="0" y="65535"/>
+        <Point disabled="FALSE" time="21126" transition="point" value="0" x="21126" y="55401"/>
+        <Point disabled="FALSE" time="65535" transition="point" value="0" x="65535" y="65535"/>
+      </Points>
+    </Channel>
+    <Channel name="iris">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="frost">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="focus_time">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="color_time">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="beam_time">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="control">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="dimmer">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="12261" y="64058"/>
+        <Point disabled="FALSE" time="32767" transition="point" value="34048" x="26346" y="43843"/>
+        <FixturePoint disabled="FALSE" id="1789402929000" transition="point" value="34048" x="8285" y="27783"/>
+        <FixturePoint disabled="FALSE" id="1791498414000" transition="point" value="34048" x="47390" y="40520"/>
+        <FixturePoint disabled="FALSE" id="1792434837000" transition="point" value="34048" x="19884" y="37936"/>
+      </Points>
+    </Channel>
+  </Channels>
+</Generator>

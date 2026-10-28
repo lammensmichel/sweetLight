@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Generator>
+  <Params>
+    <Duration>5000</Duration>
+  </Params>
+  <Fixtures>
+    <Fixture>
+      <Id>1789402941000</Id>
+      <ReversePan>FALSE</ReversePan>
+      <ReverseTilt>FALSE</ReverseTilt>
+    </Fixture>
+  </Fixtures>
+  <Channels>
+    <Channel name="Function">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>1</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="Heating">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>1</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="25344" x="12722" y="47384"/>
+        <Point disabled="FALSE" time="32767" transition="point" value="58112" x="20908" y="46511"/>
+      </Points>
+    </Channel>
+    <Channel name="haze_machine">
+      <Selected>TRUE</Selected>
+      <Type>0</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="0" y="65535"/>
+        <Point disabled="FALSE" time="12919" transition="point" value="0" x="12919" y="40189"/>
+        <Point disabled="FALSE" time="65535" transition="point" value="0" x="65535" y="65535"/>
+      </Points>
+    </Channel>
+    <Channel name="fan">
+      <Selected>TRUE</Selected>
+      <Type>0</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="0" y="65535"/>
+        <Point disabled="FALSE" time="65535" transition="point" value="0" x="65535" y="65535"/>
+      </Points>
+    </Channel>
+    <Channel name="dimmer">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+  </Channels>
+</Generator>

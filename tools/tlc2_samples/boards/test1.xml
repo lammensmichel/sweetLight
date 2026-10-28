@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Boards>
+  <Items/>
+  <Pages>
+    <Page maxBoardsInLine="4" name="Page 1">
+      <Board fadeInTime="3000" fadeOutTime="3000" maxItemsInLine="10" name="Buttons board 1" type="buttons">
+        <Item id="1793183099269" name="machine fumée">
+          <Color>#aaaaaa</Color>
+          <Image>/Users/mac-m3-michel/Pictures/1750254169375.jpeg</Image>
+          <Type>GENERATOR</Type>
+          <Path>machine fumée</Path>
+          <Flash>TRUE</Flash>
+          <AutoStart>TRUE</AutoStart>
+          <HTP>TRUE</HTP>
+          <Relative>TRUE</Relative>
+          <FadeIn>TRUE</FadeIn>
+          <FadeOut>TRUE</FadeOut>
+          <FaderSlider>0</FaderSlider>
+          <SpeedSlider>0</SpeedSlider>
+        </Item>
+      </Board>
+      <Board fadeInTime="3000" fadeOutTime="3000" maxItemsInLine="10" name="Buttons board 2" type="buttons">
+        <Item id="1793183113339" name="test1">
+          <Color>#aaaaaa</Color>
+          <Type>GENERATOR</Type>
+          <Path>test1</Path>
+          <Preset name="Preset :1">0</Preset>
+        </Item>
+        <Item id="1793183405919" name="machine fumée">
+          <Color>#aaaaaa</Color>
+          <Type>GENERATOR</Type>
+          <Path>machine fumée</Path>
+          <Preset name="Preset :1">0</Preset>
+        </Item>
+        <Item id="1793183405920" name="machine fumée">
+          <Color>#aaaaaa</Color>
+          <Key>74</Key>
+          <MidiTrigger channel="0" command="8" control="3" data1="32" device="0"/>
+          <MidiTrigger channel="0" command="9" control="1" data1="32" device="0"/>
+          <MidiOut channel="0" command="10" data1="0" data2Off="-1" data2On="-1" device="0"/>
+          <MidiOut channel="0" command="9" data1="0" data2Off="-1" data2On="-1" device="0"/>
+          <MidiOut channel="0" command="11" data1="0" data2Off="-1" data2On="-1" device="0"/>
+          <MidiOut channel="0" command="12" data1="0" data2Off="-1" data2On="-1" device="0"/>
+          <MidiOut channel="0" command="14" data1="0" data2Off="-1" data2On="-1" device="0"/>
+          <MidiOut channel="0" command="13" data1="0" data2Off="-1" data2On="-1" device="0"/>
+          <MidiOut channel="0" command="0" data1="0" data2Off="-1" data2On="-1" device="0"/>
+          <MidiOut channel="0" command="0" data1="0" data2Off="-1" data2On="-1" device="0"/>
+          <Type>GENERATOR</Type>
+          <Path>machine fumée</Path>
+          <Preset name="Preset :2">1</Preset>
+        </Item>
+        <Item id="1793183716102" name="machine fumée">
+          <Color>#aaaaaa</Color>
+          <Type>GENERATOR</Type>
+          <Path>machine fumée</Path>
+        </Item>
+      </Board>
+      <Board fadeInTime="3000" fadeOutTime="3000" maxItemsInLine="10" name="Faders board 3" type="faders">
+        <Item id="1793183737059" name="Dimmer 1">
+          <Color>#9a802a</Color>
+          <Image>/Users/mac-m3-michel/Pictures/d5c52399-cc86-4433-b284-701ec627cc7e.jpeg</Image>
+          <Type>DIMMER</Type>
+          <Control>SLIDER</Control>
+          <Value>0</Value>
+          <From>-100</From>
+          <To>0</To>
+          <FixtureChannel channelName="green" fixtureId="1789402923000"/>
+          <FixtureChannel channelName="blue" fixtureId="1789402924000"/>
+          <FixtureChannel channelName="white" fixtureId="1789402925000"/>
+          <FixtureChannel channelName="white" fixtureId="1789402927000"/>
+          <FixtureChannel channelName="amber" fixtureId="1789402928000"/>
+        </Item>
+        <Item id="1793183739008" name="Speed 2">
+          <Color>#944d9a</Color>
+          <Image>/Users/mac-m3-michel/Pictures/Capture d’écran 2025-07-15 à 07.16.15.png</Image>
+          <MidiOut channel="0" command="9" data1="0" data2Off="19" data2On="9" device="0"/>
+          <Type>SPEED</Type>
+          <Control>SLIDER</Control>
+          <Value>0</Value>
+          <From>-400</From>
+          <To>400</To>
+        </Item>
+        <Item id="1793183741120" name="Channel 3">
+          <Color>#888888</Color>
+          <MidiTrigger channel="0" command="11" control="0" data1="7" device="0"/>
+          <MidiOut channel="0" command="11" data1="7" data2Off="4" data2On="13" device="0"/>
+          <Type>CHANNEL</Type>
+          <Control>SLIDER</Control>
+          <Value>12</Value>
+          <From>0</From>
+          <To>100</To>
+        </Item>
+      </Board>
+    </Page>
+  </Pages>
+</Boards>

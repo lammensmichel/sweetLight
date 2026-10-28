@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Groups>
+  <Group>
+    <Name></Name>
+    <Fixtures/>
+  </Group>
+  <Group>
+    <Name>machine etiencelle test</Name>
+    <Fixtures>
+      <Fixture id="1789402942000"/>
+      <Fixture id="1789402943000"/>
+    </Fixtures>
+  </Group>
+  <Group>
+    <Name>test2</Name>
+    <Fixtures>
+      <Fixture id="1789402941000"/>
+    </Fixtures>
+  </Group>
+</Groups>

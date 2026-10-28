@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Generator>
+  <Params>
+    <Duration>5000</Duration>
+  </Params>
+  <Fixtures>
+    <Fixture>
+      <Id>1789402928000</Id>
+      <ReversePan>FALSE</ReversePan>
+      <ReverseTilt>FALSE</ReverseTilt>
+    </Fixture>
+    <Fixture>
+      <Id>1789402930000</Id>
+      <ReversePan>FALSE</ReversePan>
+      <ReverseTilt>FALSE</ReverseTilt>
+    </Fixture>
+  </Fixtures>
+  <Channels>
+    <Channel name="RGB">
+      <Selected>TRUE</Selected>
+      <Type>3</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="curve" value="0" x="24997" y="47034"/>
+        <FixturePoint disabled="FALSE" id="1789402928000" transition="curve" value="0" x="27257" y="53408"/>
+        <Point disabled="FALSE" time="10922" transition="curve" value="65535" x="10024" y="44437"/>
+        <Point disabled="FALSE" time="21845" transition="curve" value="0" x="25448" y="18279"/>
+        <Point disabled="FALSE" time="43690" transition="curve" value="0" x="49545" y="31653"/>
+      </Points>
+    </Channel>
+    <Channel name="white">
+      <Selected>TRUE</Selected>
+      <Type>0</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="0" y="65535"/>
+        <FixturePoint disabled="FALSE" id="1789402928000" transition="point" value="0" x="0" y="54404"/>
+        <FixturePoint disabled="FALSE" id="1789402930000" transition="point" value="0" x="0" y="59637"/>
+        <Point disabled="FALSE" time="65535" transition="point" value="0" x="65535" y="65535"/>
+        <FixturePoint disabled="FALSE" id="1789402928000" transition="point" value="0" x="65535" y="54404"/>
+        <FixturePoint disabled="FALSE" id="1789402930000" transition="point" value="0" x="65535" y="59637"/>
+      </Points>
+    </Channel>
+    <Channel name="amber">
+      <Selected>TRUE</Selected>
+      <Type>0</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="0" y="65535"/>
+        <FixturePoint disabled="FALSE" id="1789402928000" transition="point" value="0" x="0" y="29237"/>
+        <Point disabled="FALSE" time="65535" transition="point" value="0" x="65535" y="65535"/>
+        <FixturePoint disabled="FALSE" id="1789402928000" transition="point" value="0" x="65535" y="29237"/>
+      </Points>
+    </Channel>
+    <Channel name="strobe_dimmer">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points/>
+    </Channel>
+    <Channel name="animation">
+      <Selected>TRUE</Selected>
+      <Type>1</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="3840" x="8202" y="42366"/>
+        <Point disabled="FALSE" time="16383" transition="point" value="12032" x="24689" y="45505"/>
+        <Point disabled="FALSE" time="24575" transition="point" value="28416" x="33637" y="38397"/>
+        <Point disabled="FALSE" time="28671" transition="point" value="20224" x="36040" y="36736"/>
+        <Point disabled="FALSE" time="29695" transition="point" value="61184" x="39188" y="25106"/>
+        <Point disabled="FALSE" time="30207" transition="point" value="52992" x="45567" y="15322"/>
+        <Point disabled="FALSE" time="30719" transition="point" value="44800" x="39851" y="49566"/>
+        <Point disabled="FALSE" time="32767" transition="point" value="3840" x="8202" y="42366"/>
+      </Points>
+    </Channel>
+    <Channel name="animation_speed">
+      <Selected>TRUE</Selected>
+      <Type>0</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="0" y="65535"/>
+        <Point disabled="FALSE" time="6379" transition="point" value="0" x="6379" y="44271"/>
+        <Point disabled="FALSE" time="65535" transition="point" value="0" x="65535" y="65535"/>
+      </Points>
+    </Channel>
+    <Channel name="dimmer">
+      <Selected>TRUE</Selected>
+      <Type>0</Type>
+      <Shift>0</Shift>
+      <SubGroups>0</SubGroups>
+      <LastEqFirst>FALSE</LastEqFirst>
+      <Points>
+        <Point disabled="FALSE" time="0" transition="point" value="0" x="0" y="65535"/>
+        <Point disabled="FALSE" time="12261" transition="point" value="0" x="12261" y="45517"/>
+        <Point disabled="FALSE" time="65535" transition="point" value="0" x="65535" y="65535"/>
+      </Points>
+    </Channel>
+  </Channels>
+</Generator>
