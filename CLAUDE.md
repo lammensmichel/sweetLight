@@ -114,8 +114,14 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
     `DIMMER` (+ `<FixtureChannel channelName fixtureId>`), `SPEED` (From -400 To 400), `CHANNEL`.
   - **MIDI** : par item, `<MidiTrigger channel="0" command="9" control="1" data1="32"/>` (note on,
     canal 0 = canal 1) + `command="8" control="3"` (note off) ; fader = `command="11" control="0"
-    data1="7"` (CC7). 8 `<MidiOut … data2On data2Off>` = retour LED (-1 = non défini). Ports MIDI
-    globaux dans `~/TheLightingController_II/param.ini` `[Midi]` (`MIDIINDEVICE_0`, `MIDIOUTDEVICE_0`).
+    data1="7"` (CC7). `<MidiOut command="9" data1=note data2On=couleur data2Off=couleur>` = retour
+    LED APC (-1 = non défini). Ports MIDI globaux dans `~/TheLightingController_II/param.ini`
+    `[Midi]` (`MIDIINDEVICE_0`, `MIDIOUTDEVICE_0`).
+  - **Doc officielle** : https://download.thelightingcontroller.com/software/V_II/manual/user_guide.pdf.
+    Points utiles : canal `Selected=FALSE` = n'écrase pas les autres scènes ; `Shift`/`SubGroups`/Mirror
+    = décalage entre machines (chenillards) ; un fader **SPEED** n'agit que sur ses **boutons liés**
+    (pas global comme en v1) ; une page a ses propres « Triggers » MIDI (≈ Clip Stop) ; « Generator
+    Presets » = 1 bouton par point d'un canal ; option bouton « Static #n » = joue le point n.
 - **`generate_page.py` est la source unique de vérité** : ne **jamais** éditer les fichiers générés (`.scex`, `.gpj`, `live.ini`) à la main ; modifier le script puis régénérer.
 - Toujours **valider sur la copie `v1/`** avant d'appliquer au show réel (`Summer_stromming`).
 - Les valeurs DMX (couleurs, strobes, gobos) se règlent **par essais** ; les messages de commit historiques documentent ces calages — les consulter avant de retoucher une valeur.
