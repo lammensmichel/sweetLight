@@ -124,6 +124,7 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
     data1="7"` (CC7). `<MidiOut command="9" data1=note data2On=couleur data2Off=couleur>` = retour
     LED APC (-1 = non défini). Ports MIDI globaux dans `~/TheLightingController_II/param.ini`
     `[Midi]` (`MIDIINDEVICE_0`, `MIDIOUTDEVICE_0`).
+  - **Exemples de référence** (faits dans l'appli, retirés du show) : `tools/tlc2_samples/`.
   - **Doc officielle** : https://download.thelightingcontroller.com/software/V_II/manual/user_guide.pdf.
     Points utiles : canal `Selected=FALSE` = n'écrase pas les autres scènes ; `Shift`/`SubGroups`/Mirror
     = décalage entre machines (chenillards) ; un fader **SPEED** n'agit que sur ses **boutons liés**
