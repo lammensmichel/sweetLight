@@ -9,7 +9,7 @@ dans l'appli :
   - mouvements <v1>/Editor/Generator/projects/*.gpj          -> idem (<nom>_MV si homonyme d'une scene)
   - pages    <v1>/Live/live.ini (boutons, MIDI, LED, master faders) -> <v2>/boards/projects/Generaliste.xml
     (1 page par onglet v1, 1 tableau de boutons par ligne, tableau MASTERS sur chaque page)
-Pas encore : declencheurs MIDI des pages (Clip Stop), liens boutons <-> fader SPEED (format inconnu).
+Pas encore : liens boutons <-> fader SPEED (format inconnu).
 (Format v2 documente dans CLAUDE.md, releve sur des exemples faits dans l'appli.)
 
 Usage : python3 tools/convert_tlc2_show.py [show_v1] [show_v2_patch] [show_v2_sortie]
@@ -423,7 +423,23 @@ def convert_live(names):
     order = sorted((int(d['screen']), int(d['page'])) for s, d in secs.items()
                    if re.fullmatch(r'board\d+', s) and 'page' in d)
     pages = [p for _, p in order] or list(range(1, int(secs['page']['number']) + 1))
-    out = ['<?xml version="1.0" encoding="UTF-8"?>', '<Boards>', '  <Items/>', '  <Pages>']
+    # bascule d'onglet (buttonstabK v1 = K-ieme onglet) -> <Item id="boardsPage|K"> (releve dans l'appli :
+    # note on + note off, control=0). Les Clip Stop APC40 = meme note 52, le CANAL change.
+    items = []
+    for k in range(1, len(pages) + 1):
+        if f'buttonstab{k}_midi_note' not in live:
+            continue
+        g = lambda key, d='-1': live.get(f'buttonstab{k}_{key}', d)  # noqa: E731
+        dev, ch, note = g('midi_device'), int(g('midi_channel')) - 1, g('midi_note')
+        on, off = g('midiout_data'), g('midiout_data_off')
+        if on == '-1':  # LED jamais apprise en v1 : allume/eteint comme les autres onglets
+            on, off = '1', '0'
+        items += [f'    <Item id="boardsPage|{k}">',
+                  f'      <MidiTrigger channel="{ch}" command="9" control="0" data1="{note}" device="{dev}"/>',
+                  f'      <MidiTrigger channel="{ch}" command="8" control="0" data1="{note}" device="{dev}"/>',
+                  f'      <MidiOut channel="{ch}" command="9" data1="{note}" data2Off="{off}" data2On="{on}" device="{dev}"/>',
+                  '    </Item>']
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', '<Boards>', '  <Items>', *items, '  </Items>', '  <Pages>']
     nb = 0
     for p in pages:
         pname = secs.get(f'page{p}', {}).get('name', f'Page {p}')
