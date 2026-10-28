@@ -106,7 +106,9 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
     (`<Params><Duration>` ms, `<Fixtures>` = Id + ReversePan/Tilt, `<Channels><Channel name=…>`
     avec `Selected`, `Type`, `Shift`, `SubGroups`, `<Points>`). `Type 0` = courbe (x = temps 0-65535,
     y = niveau **inversé** : 65535 = 0), `Type 1` = valeurs discrètes (`time`, `value` = DMX×256),
-    `Type 2` = Pan/Tilt (x/y), `3` = RGB, `4` = CMY.
+    `Type 2` = Pan/Tilt (x/y), `3` = RGB (x/y = position sur la roue chromatique, centre 32767),
+    `4` = CMY. **Valeur différente par machine** : `<FixturePoint id=<fixtureId> x y value …/>`
+    juste après le `<Point>` qu'il surcharge (les machines sans FixturePoint suivent le Point).
   - **Groupes** : `groups.xml` (`<Group><Name>` + `<Fixture id=…/>`).
   - **Boards** : `boards/projects/<nom>.xml` → `<Page name>` → `<Board type="buttons|faders">` →
     `<Item id name>` : `Color`, `Image` (chemin absolu, jpeg/png OK), `Type` (`GENERATOR`, + `Path` =
