@@ -96,6 +96,12 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   décor or & noir sur COULEUR+ (TOUT_OR / TOUT_CHAMPAGNE / TOUT_AMBRE, cases (3,8) (4,6) (4,7), scènes
   `ON_*.scex`, toutes les machines) — à relancer après `add_couleur_plus.py` (qui réécrit la page). Ces scripts ferment
   Sweetlight, sauvegardent, appliquent, commitent le show et le relancent tout seuls.
+- **Migration vers TheLightingController II** (`/Applications/TheLightingController_II`, shows dans
+  `~/TheLightingController_II/LightShows/`, format XML different, aucun import de l'ancien format) :
+  `tools/convert_tlc2.py [show_v1] [show_v2]` convertit le **patch + fiches machines** (`fixtures.ini` +
+  `fixtures/*.txt` -> `fixtures.xml` + `fixtures/<modele>.xml`, adresses globales -> univers/adresse,
+  noms de canaux v1 -> noms v2 via `CH_MAP`). Scenes/boutons/generateurs/MIDI pas encore convertis :
+  format v2 inconnu tant qu'on n'a pas un exemple produit par l'appli (scenes stockees en binaire).
 - **`generate_page.py` est la source unique de vérité** : ne **jamais** éditer les fichiers générés (`.scex`, `.gpj`, `live.ini`) à la main ; modifier le script puis régénérer.
 - Toujours **valider sur la copie `v1/`** avant d'appliquer au show réel (`Summer_stromming`).
 - Les valeurs DMX (couleurs, strobes, gobos) se règlent **par essais** ; les messages de commit historiques documentent ces calages — les consulter avant de retoucher une valeur.
