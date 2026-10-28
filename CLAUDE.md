@@ -100,8 +100,22 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   `~/TheLightingController_II/LightShows/`, format XML different, aucun import de l'ancien format) :
   `tools/convert_tlc2.py [show_v1] [show_v2]` convertit le **patch + fiches machines** (`fixtures.ini` +
   `fixtures/*.txt` -> `fixtures.xml` + `fixtures/<modele>.xml`, adresses globales -> univers/adresse,
-  noms de canaux v1 -> noms v2 via `CH_MAP`). Scenes/boutons/generateurs/MIDI pas encore convertis :
-  format v2 inconnu tant qu'on n'a pas un exemple produit par l'appli (scenes stockees en binaire).
+  noms de canaux v1 -> noms v2 via `CH_MAP`). Scenes/boutons/generateurs/MIDI pas encore convertis.
+  **Format v2 relevé sur des exemples faits dans l'appli (2026-10-28, show Generaliste)** :
+  - Plus de module « scènes » : **scène = projet Generator** `generator/projects/<nom>.xml`
+    (`<Params><Duration>` ms, `<Fixtures>` = Id + ReversePan/Tilt, `<Channels><Channel name=…>`
+    avec `Selected`, `Type`, `Shift`, `SubGroups`, `<Points>`). `Type 0` = courbe (x = temps 0-65535,
+    y = niveau **inversé** : 65535 = 0), `Type 1` = valeurs discrètes (`time`, `value` = DMX×256),
+    `Type 2` = Pan/Tilt (x/y), `3` = RGB, `4` = CMY.
+  - **Groupes** : `groups.xml` (`<Group><Name>` + `<Fixture id=…/>`).
+  - **Boards** : `boards/projects/<nom>.xml` → `<Page name>` → `<Board type="buttons|faders">` →
+    `<Item id name>` : `Color`, `Image` (chemin absolu, jpeg/png OK), `Type` (`GENERATOR`, + `Path` =
+    nom du projet Generator), `Flash`/`AutoStart`/`HTP`/`FadeIn`/`FadeOut`. Faders : `Type`
+    `DIMMER` (+ `<FixtureChannel channelName fixtureId>`), `SPEED` (From -400 To 400), `CHANNEL`.
+  - **MIDI** : par item, `<MidiTrigger channel="0" command="9" control="1" data1="32"/>` (note on,
+    canal 0 = canal 1) + `command="8" control="3"` (note off) ; fader = `command="11" control="0"
+    data1="7"` (CC7). 8 `<MidiOut … data2On data2Off>` = retour LED (-1 = non défini). Ports MIDI
+    globaux dans `~/TheLightingController_II/param.ini` `[Midi]` (`MIDIINDEVICE_0`, `MIDIOUTDEVICE_0`).
 - **`generate_page.py` est la source unique de vérité** : ne **jamais** éditer les fichiers générés (`.scex`, `.gpj`, `live.ini`) à la main ; modifier le script puis régénérer.
 - Toujours **valider sur la copie `v1/`** avant d'appliquer au show réel (`Summer_stromming`).
 - Les valeurs DMX (couleurs, strobes, gobos) se règlent **par essais** ; les messages de commit historiques documentent ces calages — les consulter avant de retoucher une valeur.
