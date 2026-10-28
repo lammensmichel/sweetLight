@@ -340,10 +340,19 @@ def new_id():
     return _next_id[0]
 
 
+# TLC2_MIDI_DIRECT=1 : tout le MIDI sur un seul peripherique (APC40 = device 0, sans le pont).
+# TLC II plante (midiInCallback / initMidi) avec les 11 entrees du pont v1.
+MIDI_DIRECT = os.environ.get('TLC2_MIDI_DIRECT') == '1'
+
+
+def dev_of(dev):
+    return 0 if MIDI_DIRECT else int(dev)
+
+
 def midi_trigger(dev, ch, mtype, note):
     """Entree MIDI v1 -> lignes <MidiTrigger> v2 (relevees dans l'appli : note on control=1 + note off
     control=3 ; CC control=0)."""
-    dev, ch = int(dev), int(ch) - 1
+    dev, ch = dev_of(dev), int(ch) - 1
     if str(mtype) == '1':
         return [f'<MidiTrigger channel="{ch}" command="11" control="0" data1="{note}" device="{dev}"/>']
     return [f'<MidiTrigger channel="{ch}" command="8" control="3" data1="{note}" device="{dev}"/>',
@@ -352,7 +361,7 @@ def midi_trigger(dev, ch, mtype, note):
 
 def midi_out(dev, ch, mtype, note, on, off):
     cmd = 11 if str(mtype) == '1' else 9
-    return f'<MidiOut channel="{int(ch) - 1}" command="{cmd}" data1="{note}" data2Off="{off}" data2On="{on}" device="{dev}"/>'
+    return f'<MidiOut channel="{int(ch) - 1}" command="{cmd}" data1="{note}" data2Off="{off}" data2On="{on}" device="{dev_of(dev)}"/>'
 
 
 def button_item(b, names):
@@ -430,7 +439,7 @@ def convert_live(names):
         if f'buttonstab{k}_midi_note' not in live:
             continue
         g = lambda key, d='-1': live.get(f'buttonstab{k}_{key}', d)  # noqa: E731
-        dev, ch, note = g('midi_device'), int(g('midi_channel')) - 1, g('midi_note')
+        dev, ch, note = dev_of(g('midi_device')), int(g('midi_channel')) - 1, g('midi_note')
         on, off = g('midiout_data'), g('midiout_data_off')
         if on == '-1':  # LED jamais apprise en v1 : allume/eteint comme les autres onglets
             on, off = '1', '0'
