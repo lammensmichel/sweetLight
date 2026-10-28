@@ -100,7 +100,10 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   `~/TheLightingController_II/LightShows/`, format XML different, aucun import de l'ancien format) :
   `tools/convert_tlc2.py [show_v1] [show_v2]` convertit le **patch + fiches machines** (`fixtures.ini` +
   `fixtures/*.txt` -> `fixtures.xml` + `fixtures/<modele>.xml`, adresses globales -> univers/adresse,
-  noms de canaux v1 -> noms v2 via `CH_MAP`). Scenes/boutons/generateurs/MIDI pas encore convertis.
+  noms de canaux v1 -> noms v2 via `CH_MAP`). **`tools/convert_tlc2_show.py`** (étape 2) écrit dans
+  une copie `Generaliste_conv` : groupes (`groups.xml`) + 379 scènes `.scex` -> projets Generator
+  (pas v1 -> points snap, `fade` -> transition `line`, RGB/CMY -> roue, valeurs différentes ->
+  `FixturePoint`). Pas encore : générateurs `.gpj`, pages -> Boards, MIDI.
   **Format v2 relevé sur des exemples faits dans l'appli (2026-10-28, show Generaliste)** :
   - Plus de module « scènes » : **scène = projet Generator** `generator/projects/<nom>.xml`
     (`<Params><Duration>` ms, `<Fixtures>` = Id + ReversePan/Tilt, `<Channels><Channel name=…>`
