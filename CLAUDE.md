@@ -105,7 +105,10 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   (pas v1 -> points snap, `fade` -> transition `line`, RGB/CMY -> roue, valeurs différentes ->
   `FixturePoint`), 112 `.gpj` -> Generator (Offset pan/tilt -> `FixturePoint`, durée = Duration×10 ms
   ×nb points, à caler), `live.ini` -> Boards `Generaliste` (MIDI + LED, mêmes n° de périphériques :
-  `param.ini` v2 recopié de la v1). Pas encore : MIDI des onglets, liens fader SPEED.
+  `param.ini` v2 recopié de la v1), onglets = `<Item id="boardsPage|K">` (Clip Stop). Pas encore :
+  liens fader SPEED. **Test 2026-10-28 (faux APC40 virtuel)** : retour LED OK de bout en bout ;
+  Learn d'un Clip Stop OK (device 7) ; mais les pads routés par le pont (devices 0-10) n'ont PAS
+  déclenché les boutons -> à revérifier avec le vrai APC40 (mode Edit ? entrées pont non écoutées ?).
   **Format v2 relevé sur des exemples faits dans l'appli (2026-10-28, show Generaliste)** :
   - Plus de module « scènes » : **scène = projet Generator** `generator/projects/<nom>.xml`
     (`<Params><Duration>` ms, `<Fixtures>` = Id + ReversePan/Tilt, `<Channels><Channel name=…>`
