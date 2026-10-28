@@ -448,8 +448,8 @@ def convert_live(names):
         for b in buttons:
             lines.setdefault(int(b['line']), []).append(b)
         out.append(f'    <Page maxBoardsInLine="1" name={quoteattr(pname)}>')
-        for ln in sorted(lines):  # 1 tableau par ligne v1 = la grille de l'APC40 reste lisible
-            out.append(f'      <Board fadeInTime="0" fadeOutTime="0" maxItemsInLine="9" name="{escape(pname)} L{ln}" type="buttons">')
+        for ln in sorted(lines):  # 1 tableau par ligne v1 ; maxItemsInLine = boutons PAR COLONNE (1 => rangee horizontale)
+            out.append(f'      <Board fadeInTime="0" fadeOutTime="0" maxItemsInLine="1" name="{escape(pname)} L{ln}" type="buttons">')
             for b in sorted(lines[ln], key=lambda b: int(b['column'])):
                 item = button_item(b, names)
                 nb += bool(item)
