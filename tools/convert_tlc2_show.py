@@ -6,6 +6,10 @@ Ecrit dans une COPIE du show v2 (defaut Generaliste_conv) pour ne pas toucher au
 dans l'appli :
   - groupes  <v1>/Editor/groups.ini + fixtures.ini `group`  -> <v2>/groups.xml
   - scenes   <v1>/scenes/*.scex                             -> <v2>/generator/projects/<nom>.xml
+  - mouvements <v1>/Editor/Generator/projects/*.gpj          -> idem (<nom>_MV si homonyme d'une scene)
+  - pages    <v1>/Live/live.ini (boutons, MIDI, LED, master faders) -> <v2>/boards/projects/Generaliste.xml
+    (1 page par onglet v1, 1 tableau de boutons par ligne, tableau MASTERS sur chaque page)
+Pas encore : declencheurs MIDI des pages (Clip Stop), liens boutons <-> fader SPEED (format inconnu).
 (Format v2 documente dans CLAUDE.md, releve sur des exemples faits dans l'appli.)
 
 Usage : python3 tools/convert_tlc2_show.py [show_v1] [show_v2_patch] [show_v2_sortie]
@@ -207,6 +211,242 @@ def convert_scenes():
     print(f'scenes  {n} -> {DST}/generator/projects/')
 
 
+# ---------------------------------------------------------------- generateurs .gpj (mouvements)
+GPJ_TRANSITION = {'0': 'point', '1': 'line', '2': 'curve'}  # v1 : 0 snap, 1 droite (carre), 2 courbe (cercle)
+GPJ_MS_PER_SEGMENT = 10  # v1 applique Duration PAR SEGMENT (cf. generate_page.py) ; total = Duration*10ms*nb points
+
+
+def parse_ini_sections(text):
+    out = []
+    for sec, body in re.findall(r'^\[([^\]]+)\]\n(.*?)(?=^\[|\Z)', text, re.M | re.S):
+        d = {}
+        for line in body.splitlines():
+            if ' = ' in line:
+                k, v = line.split(' = ', 1)
+                d[k.strip()] = v.strip()
+        out.append((sec, d))
+    return out
+
+
+def gpj_points(d):
+    pts = []
+    i = 0
+    while f'Point_{i}' in d:
+        x, y = d[f'Point_{i}'].split(',')
+        pts.append((int(x), int(y)))
+        i += 1
+    return pts
+
+
+def clamp(v):
+    return max(0, min(65535, v))
+
+
+def convert_gpj(path):
+    secs = parse_ini_sections(open(path, encoding='utf-8-sig').read())
+    fixtures = [d for s, d in secs if s.startswith('Fixture_')]
+    chans = [(s, d) for s, d in secs if not s.startswith('Fixture_') and s != 'Params'
+             and d.get('Selected') == '1']
+    durations = []
+    out_ch = []
+    rgb = {}
+    for sec, d in chans:
+        pts = gpj_points(d)
+        if not pts:
+            continue
+        tr = GPJ_TRANSITION.get(d.get('Transition', '0'), 'line')
+        shift = round(float(d.get('Shift', '0') or 0))
+        durations.append(int(d.get('Duration', '50')) * GPJ_MS_PER_SEGMENT * len(pts))
+        if sec.startswith('Pan/Tilt'):
+            lines = []
+            for i, (x, y) in enumerate(pts):
+                t = round(i * 65536 / len(pts))
+                lines.append(f'        <Point disabled="FALSE" time="{t}" transition="{tr}" value="0" x="{x}" y="{y}"/>')
+                for fx in fixtures:  # decalage propre a chaque machine (OffsetPan/Tilt v1)
+                    op, ot = int(fx.get('OffsetPan', '0')), int(fx.get('OffsetTilt', '0'))
+                    if op or ot:
+                        lines.append(f'        <FixturePoint disabled="FALSE" id="{v2_id(fx["ID"])}" transition="{tr}"'
+                                     f' value="0" x="{clamp(x + op)}" y="{clamp(y + ot)}"/>')
+            out_ch.append(('Pan/Tilt', 2, shift, lines))
+        elif sec in RGB:
+            rgb[sec] = (pts, tr, shift)
+        else:
+            name = CH_MAP.get(sec, (sec, ''))[0]
+            lines = [f'        <Point disabled="FALSE" time="{x}" transition="{tr}" value="0" x="{x}" y="{y}"/>'
+                     for x, y in pts]
+            out_ch.append((name, 0, shift, lines))
+    if rgb:  # courbes rouge/vert/bleu v1 -> un seul canal RGB (roue), echantillonne aux temps des points
+        times = sorted({x for pts, _, _ in rgb.values() for x, _ in pts})
+
+        def level(pts, t):
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+                if x0 <= t <= x1:
+                    y = y0 if x1 == x0 else y0 + (y1 - y0) * (t - x0) / (x1 - x0)
+                    return round((65535 - y) / 257)
+            return round((65535 - pts[-1][1]) / 257)
+        tr = next(iter(rgb.values()))[1]
+        lines = []
+        for t in times:
+            c = [level(rgb[k][0], t) if k in rgb else 0 for k in RGB]
+            x, y = wheel_xy(*c)
+            lines.append(f'        <Point disabled="FALSE" time="{t}" transition="curve" value="0" x="{x}" y="{y}"/>')
+        out_ch.append(('RGB', 3, next(iter(rgb.values()))[2], lines))
+
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', '<Generator>', '  <Params>',
+           f'    <Duration>{max(durations) if durations else 5000}</Duration>', '  </Params>', '  <Fixtures>']
+    for fx in fixtures:
+        out += ['    <Fixture>', f'      <Id>{v2_id(fx["ID"])}</Id>',
+                f'      <ReversePan>{"TRUE" if fx.get("ReversePan") == "1" else "FALSE"}</ReversePan>',
+                f'      <ReverseTilt>{"TRUE" if fx.get("ReverseTilt") == "1" else "FALSE"}</ReverseTilt>',
+                '    </Fixture>']
+    out += ['  </Fixtures>', '  <Channels>']
+    for name, ctype, shift, lines in out_ch:
+        out += [f'    <Channel name={quoteattr(name)}>', '      <Selected>TRUE</Selected>',
+                f'      <Type>{ctype}</Type>', f'      <Shift>{shift}</Shift>', '      <SubGroups>0</SubGroups>',
+                '      <LastEqFirst>FALSE</LastEqFirst>', '      <Points>', *lines, '      </Points>', '    </Channel>']
+    out += ['  </Channels>', '</Generator>', '']
+    return '\n'.join(out)
+
+
+def project_names():
+    """fichier v1 (bouton live.ini) -> nom du projet Generator v2 (les .gpj homonymes d'une scene : suffixe _MV)."""
+    scenes = {fn[:-5] for fn in os.listdir(f'{SRC}/scenes') if fn.endswith('.scex')}
+    names = {f'{s}.scex': s for s in scenes}
+    for fn in os.listdir(f'{SRC}/Editor/Generator/projects'):
+        if fn.endswith('.gpj'):
+            stem = fn[:-4]
+            names[fn] = f'{stem}_MV' if stem in scenes else stem
+    return names
+
+
+def convert_gpjs(names):
+    d = f'{SRC}/Editor/Generator/projects'
+    n = 0
+    for fn in sorted(os.listdir(d)):
+        if fn.endswith('.gpj'):
+            with open(f'{DST}/generator/projects/{names[fn]}.xml', 'w', encoding='utf-8') as f:
+                f.write(convert_gpj(f'{d}/{fn}'))
+            n += 1
+    print(f'mouvements {n} .gpj -> {DST}/generator/projects/')
+
+
+# ---------------------------------------------------------------- pages live.ini -> Boards
+BOARDS_PROJECT = 'Generaliste'
+_next_id = [1793200000000]
+
+
+def new_id():
+    _next_id[0] += 1
+    return _next_id[0]
+
+
+def midi_trigger(dev, ch, mtype, note):
+    """Entree MIDI v1 -> lignes <MidiTrigger> v2 (relevees dans l'appli : note on control=1 + note off
+    control=3 ; CC control=0)."""
+    dev, ch = int(dev), int(ch) - 1
+    if str(mtype) == '1':
+        return [f'<MidiTrigger channel="{ch}" command="11" control="0" data1="{note}" device="{dev}"/>']
+    return [f'<MidiTrigger channel="{ch}" command="8" control="3" data1="{note}" device="{dev}"/>',
+            f'<MidiTrigger channel="{ch}" command="9" control="1" data1="{note}" device="{dev}"/>']
+
+
+def midi_out(dev, ch, mtype, note, on, off):
+    cmd = 11 if str(mtype) == '1' else 9
+    return f'<MidiOut channel="{int(ch) - 1}" command="{cmd}" data1="{note}" data2Off="{off}" data2On="{on}" device="{dev}"/>'
+
+
+def button_item(b, names):
+    proj = names.get(b['name'])
+    if proj is None:
+        print(f'  ! bouton {b.get("title")} : fichier {b["name"]} inconnu, ignore')
+        return []
+    x = [f'<Item id="{new_id()}" name={quoteattr(b.get("title", proj))}>']
+    if b.get('color'):
+        c = int(b['color'])
+        x.append(f'  <Color>#{c >> 16 & 255:02x}{c >> 8 & 255:02x}{c & 255:02x}</Color>')
+    else:
+        x.append('  <Color>#aaaaaa</Color>')
+    if b.get('imgpath'):
+        x.append(f'  <Image>{escape(b["imgpath"])}</Image>')
+    if 'trigger_midi_note' in b:
+        x += ['  ' + m for m in midi_trigger(b['trigger_midi_device'], b['trigger_midi_channel'],
+                                             b.get('trigger_midi_type', '0'), b['trigger_midi_note'])]
+    if 'trigger_midiout_note' in b:
+        x.append('  ' + midi_out(b['trigger_midiout_device'], b['trigger_midiout_channel'],
+                                 b.get('trigger_midiout_type', '0'), b['trigger_midiout_note'],
+                                 b.get('trigger_midiout_data', '-1'), b.get('trigger_midiout_data_off', '-1')))
+    x += ['  <Type>GENERATOR</Type>', f'  <Path>{escape(proj)}</Path>']
+    if b.get('flash') == 'yes':
+        x.append('  <Flash>TRUE</Flash>')
+    if b.get('fade_in') == 'yes':
+        x.append('  <FadeIn>TRUE</FadeIn>')
+    if b.get('fader') == 'yes':
+        x.append('  <FaderSlider>1</FaderSlider>')
+    if b.get('speed_slider') == 'yes':
+        x.append('  <SpeedSlider>1</SpeedSlider>')
+    x.append('</Item>')
+    return x
+
+
+def master_faders_board(live, mf):
+    """[master_faders] + faderN_midi_* v1 -> un tableau de faders v2."""
+    x = ['<Board fadeInTime="0" fadeOutTime="0" maxItemsInLine="10" name="MASTERS" type="faders">']
+    n = int(live.get('master_faders', '0'))
+    for i in range(n + 1):
+        if f'caption_fader{i}' not in mf:
+            continue
+        speed = mf.get(f'type_fader{i}') == '1'
+        x.append(f'  <Item id="{new_id()}" name={quoteattr(mf[f"caption_fader{i}"])}>')
+        x.append(f'    <Color>{"#944d9a" if speed else "#888888"}</Color>')
+        if f'fader{i}_midi_note' in live:
+            x += ['    ' + m for m in midi_trigger(live[f'fader{i}_midi_device'], live[f'fader{i}_midi_channel'],
+                                                   '1', live[f'fader{i}_midi_note'])]
+        if speed:  # NB : en v2 un fader SPEED n'agit que sur ses boutons lies (format inconnu, a lier dans l'appli)
+            x += ['    <Type>SPEED</Type>', '    <Control>SLIDER</Control>', '    <Value>0</Value>',
+                  '    <From>-400</From>', '    <To>400</To>']
+        else:
+            x += ['    <Type>DIMMER</Type>', '    <Control>SLIDER</Control>', '    <Value>0</Value>',
+                  '    <From>-100</From>', '    <To>0</To>']
+            for pair in filter(None, mf.get(f'v8_master_fader{i}', '').split('|')):
+                fid, ch = pair.split(',', 1)
+                v2ch = CH_MAP.get(ch, (ch, ''))[0]
+                x.append(f'    <FixtureChannel channelName={quoteattr(v2ch)} fixtureId="{v2_id(fid)}"/>')
+        x.append('  </Item>')
+    x.append('</Board>')
+    return x
+
+
+def convert_live(names):
+    secs = dict(parse_ini_sections(open(f'{SRC}/Live/live.ini', encoding='utf-8-sig').read()))
+    live, mf = secs.get('live', {}), secs.get('master_faders', {})
+    # ordre des onglets : [boardK] screen=s page=p
+    order = sorted((int(d['screen']), int(d['page'])) for s, d in secs.items()
+                   if re.fullmatch(r'board\d+', s) and 'page' in d)
+    pages = [p for _, p in order] or list(range(1, int(secs['page']['number']) + 1))
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', '<Boards>', '  <Items/>', '  <Pages>']
+    nb = 0
+    for p in pages:
+        pname = secs.get(f'page{p}', {}).get('name', f'Page {p}')
+        buttons = [d for s, d in secs.items() if re.fullmatch(rf'page{p}_button\d+', s)]
+        lines = {}
+        for b in buttons:
+            lines.setdefault(int(b['line']), []).append(b)
+        out.append(f'    <Page maxBoardsInLine="1" name={quoteattr(pname)}>')
+        for ln in sorted(lines):  # 1 tableau par ligne v1 = la grille de l'APC40 reste lisible
+            out.append(f'      <Board fadeInTime="0" fadeOutTime="0" maxItemsInLine="9" name="{escape(pname)} L{ln}" type="buttons">')
+            for b in sorted(lines[ln], key=lambda b: int(b['column'])):
+                item = button_item(b, names)
+                nb += bool(item)
+                out += ['        ' + l for l in item]
+            out.append('      </Board>')
+        out += ['      ' + l for l in master_faders_board(live, mf)]  # ids uniques par page
+        out.append('    </Page>')
+    out += ['  </Pages>', '</Boards>', '']
+    with open(f'{DST}/boards/projects/{BOARDS_PROJECT}.xml', 'w', encoding='utf-8') as f:
+        f.write('\n'.join(out))
+    print(f'boards  {len(pages)} pages, {nb} boutons -> {DST}/boards/projects/{BOARDS_PROJECT}.xml')
+
+
 def main():
     if not os.path.isfile(f'{PATCH}/fixtures.xml'):
         sys.exit(f'Patch v2 introuvable : {PATCH}/fixtures.xml (lancer tools/convert_tlc2.py)')
@@ -217,6 +457,9 @@ def main():
     shutil.copytree(f'{PATCH}/fixtures', f'{DST}/fixtures', dirs_exist_ok=True)
     convert_groups()
     convert_scenes()
+    names = project_names()
+    convert_gpjs(names)
+    convert_live(names)
 
 
 if __name__ == '__main__':

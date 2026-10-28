@@ -103,7 +103,9 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   noms de canaux v1 -> noms v2 via `CH_MAP`). **`tools/convert_tlc2_show.py`** (étape 2) écrit dans
   une copie `Generaliste_conv` : groupes (`groups.xml`) + 379 scènes `.scex` -> projets Generator
   (pas v1 -> points snap, `fade` -> transition `line`, RGB/CMY -> roue, valeurs différentes ->
-  `FixturePoint`). Pas encore : générateurs `.gpj`, pages -> Boards, MIDI.
+  `FixturePoint`), 112 `.gpj` -> Generator (Offset pan/tilt -> `FixturePoint`, durée = Duration×10 ms
+  ×nb points, à caler), `live.ini` -> Boards `Generaliste` (MIDI + LED, mêmes n° de périphériques :
+  `param.ini` v2 recopié de la v1). Pas encore : MIDI des onglets, liens fader SPEED.
   **Format v2 relevé sur des exemples faits dans l'appli (2026-10-28, show Generaliste)** :
   - Plus de module « scènes » : **scène = projet Generator** `generator/projects/<nom>.xml`
     (`<Params><Duration>` ms, `<Fixtures>` = Id + ReversePan/Tilt, `<Channels><Channel name=…>`
