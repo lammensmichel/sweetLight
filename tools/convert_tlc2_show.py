@@ -401,6 +401,51 @@ def button_item(b, names, page_idx):
     return x
 
 
+GRID_LINES, GRID_COLS = 5, 8  # grille de pads de l'APC40 mkII
+# Cases vides de la grille v1 remplies avec des scenes existantes (sinon trous sur l'APC40) :
+# page -> {(ligne, colonne): scene}. LED = celles du voisin de gauche, note MIDI = position du pad.
+FILL = {
+    'GOBO': {(5, 2): 'MB_SHOW_OUVERT', (5, 3): 'MB_SHOW_GOBO3', (5, 4): 'MB_SHOW_GOBO5',
+             (5, 5): 'MB_SHOW_PRISME', (5, 6): 'MB_SHOW_G3_PRISME', (5, 7): 'MB_SHOW_G5_PRISME',
+             (5, 8): 'MB_SHOW_G7_PRISME'},
+    'STROBE': {(2, 6): 'ADJFX_FLASH_ALEATOIRE', (3, 6): 'FXT_TOUT_FLASH_ALEATOIRE',
+               (4, 6): 'BB_STROBE_ALEATOIRE', (5, 6): 'BB_FLASH_BLANC',
+               (1, 7): 'BB_STROBE_LENT', (2, 7): 'BB_STROBE_MOYEN', (3, 7): 'BB_STROBE_RAPIDE',
+               (4, 7): 'ADJFX_STROBE_LENT', (5, 7): 'ADJFX_STROBE_RAPIDE',
+               (1, 8): 'FXT_TOUT_STROBE', (2, 8): 'DJ_HIT_STROBE', (3, 8): 'FXT_TOUT_BLINDER',
+               (4, 8): 'DJ_HIT_BLINDERS', (5, 8): 'ADJFX_BLINDER'},
+    'MANUEL': {(2, 4): 'TEST_PATCH', (4, 4): 'KR_CENTRE', (5, 4): 'MINIBEAM_ARC_EN_CIEL',
+               (5, 8): 'FX_HAZER_STOP'},
+}
+
+
+def fill_button(scene, line, col, neighbour):
+    """Bouton v1 synthetique (meme format que live.ini) pour une case de FILL."""
+    note = (GRID_LINES - line) * 8 + col - 1
+    b = {'name': f'{scene}.scex', 'title': scene, 'line': str(line), 'column': str(col),
+         'trigger_midi_device': '0', 'trigger_midi_channel': '1', 'trigger_midi_type': '0',
+         'trigger_midi_note': str(note), 'trigger_midiout_device': '0', 'trigger_midiout_channel': '1',
+         'trigger_midiout_type': '0', 'trigger_midiout_note': str(note),
+         'trigger_midiout_data': (neighbour or {}).get('trigger_midiout_data', '1'),
+         'trigger_midiout_data_off': (neighbour or {}).get('trigger_midiout_data_off', '0')}
+    for k in ('color', 'speed_slider'):
+        if neighbour and k in neighbour:
+            b[k] = neighbour[k]
+    return b
+EMPTY_PROJECT = '_VIDE'       # projet Generator sans machine ni canal : case vide (ne fait rien)
+
+
+def empty_item():
+    return [f'<Item id="{new_id()}" name=" ">', '  <Color>#3a3a3a</Color>', '  <Type>GENERATOR</Type>',
+            f'  <Path>{EMPTY_PROJECT}</Path>', '</Item>']
+
+
+def write_empty_project():
+    with open(f'{DST}/generator/projects/{EMPTY_PROJECT}.xml', 'w', encoding='utf-8') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<Generator>\n  <Params>\n    <Duration>500</Duration>\n'
+                '  </Params>\n  <Fixtures/>\n  <Channels/>\n</Generator>\n')
+
+
 def master_faders_board(live, mf):
     """[master_faders] + faderN_midi_* v1 -> un tableau de faders v2."""
     x = ['<Board fadeInTime="0" fadeOutTime="0" maxItemsInLine="10" name="MASTERS" type="faders">']
@@ -462,11 +507,26 @@ def convert_live(names):
         for b in buttons:
             lines.setdefault(int(b['line']), []).append(b)
         out.append(f'    <Page maxBoardsInLine="1" name={quoteattr(pname)}>')
-        for ln in sorted(lines):  # 1 tableau par ligne v1 ; maxItemsInLine = boutons PAR COLONNE (1 => rangee horizontale)
+        # 1 tableau par ligne v1 ; maxItemsInLine = boutons PAR COLONNE (1 => rangee horizontale).
+        # Cases sans bouton = bouton VIDE (sinon TLC II tasse la rangee et les boutons ne sont plus
+        # en face de leur pad APC40) ; au moins les 5 rangees x 8 colonnes de la grille.
+        last_line = max([GRID_LINES, *lines])
+        fill = FILL.get(pname, {})
+        for ln in range(1, last_line + 1):
+            row = {}
+            for b in sorted(lines.get(ln, []), key=lambda b: b['title'] in {s for s in fill.values()}):
+                row.setdefault(int(b['column']), b)  # 2 boutons sur la meme case : FILL replace l'autre
+            for (fl, fc), scene in fill.items():
+                if fl == ln and fc not in row:
+                    left = row.get(fc - 1) or next((row[c] for c in sorted(row, reverse=True) if c < fc), None)
+                    row[fc] = fill_button(scene, fl, fc, left)
             out.append(f'      <Board fadeInTime="0" fadeOutTime="0" maxItemsInLine="1" name="{escape(pname)} L{ln}" type="buttons">')
-            for b in sorted(lines[ln], key=lambda b: int(b['column'])):
-                item = button_item(b, names, page_idx)
-                nb += bool(item)
+            for col in range(1, max([GRID_COLS, *row]) + 1):
+                if col in row:
+                    item = button_item(row[col], names, page_idx)
+                    nb += bool(item)
+                else:
+                    item = empty_item()
                 out += ['        ' + l for l in item]
             out.append('      </Board>')
         out += ['      ' + l for l in master_faders_board(live, mf)]  # ids uniques par page
@@ -489,6 +549,7 @@ def main():
     convert_scenes()
     names = project_names()
     convert_gpjs(names)
+    write_empty_project()
     convert_live(names)
 
 
