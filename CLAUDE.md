@@ -110,6 +110,10 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   périphérique `APC40 mkII`, tout en device 0 ; l'ancienne config pont est dans `param.ini.pont`) :
   TLC II plante (`App::midiInCallback`) avec les 11 entrées du pont. Triggers des boutons en
   `control="0"` (le Learn met 1/3 -> le bouton s'éteint au relâchement du pad). Faders OK (2026-10-29).
+  **LED** : TLC II n'envoie une LED qu'au changement d'état -> `apc40_bridge/tlc2_leds.py` (service
+  `start_tlc2.command`, remplace `bridge.py` en v2) : port virtuel `SweetLight2-LED` = sortie MIDI
+  de TLC II, LED des boutons envoyées sur **canal = n° de page**, il repeint l'APC40 à chaque
+  Clip Stop / au démarrage (couleurs de repos lues dans le projet Boards).
   **Format v2 relevé sur des exemples faits dans l'appli (2026-10-28, show Generaliste)** :
   - Plus de module « scènes » : **scène = projet Generator** `generator/projects/<nom>.xml`
     (`<Params><Duration>` ms, `<Fixtures>` = Id + ReversePan/Tilt, `<Channels><Channel name=…>`

@@ -365,7 +365,9 @@ def midi_out(dev, ch, mtype, note, on, off):
     return f'<MidiOut channel="{int(ch) - 1}" command="{cmd}" data1="{note}" data2Off="{off}" data2On="{on}" device="{dev_of(dev)}"/>'
 
 
-def button_item(b, names):
+def button_item(b, names, page_idx):
+    """page_idx : rang de l'onglet (0 = 1er). En mode direct, la LED part sur le port virtuel de
+    apc40_bridge/tlc2_leds.py avec CANAL = page (il n'affiche sur l'APC40 que la page active)."""
     proj = names.get(b['name'])
     if proj is None:
         print(f'  ! bouton {b.get("title")} : fichier {b["name"]} inconnu, ignore')
@@ -382,7 +384,8 @@ def button_item(b, names):
         x += ['  ' + m for m in midi_trigger(b['trigger_midi_device'], b['trigger_midi_channel'],
                                              b.get('trigger_midi_type', '0'), b['trigger_midi_note'])]
     if 'trigger_midiout_note' in b:
-        x.append('  ' + midi_out(b['trigger_midiout_device'], b['trigger_midiout_channel'],
+        x.append('  ' + midi_out(b['trigger_midiout_device'],
+                                 page_idx + 1 if MIDI_DIRECT else b['trigger_midiout_channel'],
                                  b.get('trigger_midiout_type', '0'), b['trigger_midiout_note'],
                                  b.get('trigger_midiout_data', '-1'), b.get('trigger_midiout_data_off', '-1')))
     x += ['  <Type>GENERATOR</Type>', f'  <Path>{escape(proj)}</Path>']
@@ -447,11 +450,12 @@ def convert_live(names):
         items += [f'    <Item id="boardsPage|{k}">',
                   f'      <MidiTrigger channel="{ch}" command="9" control="0" data1="{note}" device="{dev}"/>',
                   f'      <MidiTrigger channel="{ch}" command="8" control="0" data1="{note}" device="{dev}"/>',
-                  f'      <MidiOut channel="{ch}" command="9" data1="{note}" data2Off="{off}" data2On="{on}" device="{dev}"/>',
+                  *([] if MIDI_DIRECT else  # LED des boutons de page : peintes par tlc2_leds.py
+                    [f'      <MidiOut channel="{ch}" command="9" data1="{note}" data2Off="{off}" data2On="{on}" device="{dev}"/>']),
                   '    </Item>']
     out = ['<?xml version="1.0" encoding="UTF-8"?>', '<Boards>', '  <Items>', *items, '  </Items>', '  <Pages>']
     nb = 0
-    for p in pages:
+    for page_idx, p in enumerate(pages):
         pname = secs.get(f'page{p}', {}).get('name', f'Page {p}')
         buttons = [d for s, d in secs.items() if re.fullmatch(rf'page{p}_button\d+', s)]
         lines = {}
@@ -461,7 +465,7 @@ def convert_live(names):
         for ln in sorted(lines):  # 1 tableau par ligne v1 ; maxItemsInLine = boutons PAR COLONNE (1 => rangee horizontale)
             out.append(f'      <Board fadeInTime="0" fadeOutTime="0" maxItemsInLine="1" name="{escape(pname)} L{ln}" type="buttons">')
             for b in sorted(lines[ln], key=lambda b: int(b['column'])):
-                item = button_item(b, names)
+                item = button_item(b, names, page_idx)
                 nb += bool(item)
                 out += ['        ' + l for l in item]
             out.append('      </Board>')
