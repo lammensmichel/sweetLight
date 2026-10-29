@@ -340,9 +340,9 @@ def new_id():
     return _next_id[0]
 
 
-# TLC2_MIDI_DIRECT=1 : tout le MIDI sur un seul peripherique (APC40 = device 0, sans le pont).
-# TLC II plante (midiInCallback / initMidi) avec les 11 entrees du pont v1.
-MIDI_DIRECT = os.environ.get('TLC2_MIDI_DIRECT') == '1'
+# Par defaut tout le MIDI sur un seul peripherique (APC40 = device 0, SANS le pont) : TLC II plante
+# (midiInCallback / initMidi) avec les 11 entrees du pont v1. TLC2_MIDI_DIRECT=0 = numeros v1 (pont).
+MIDI_DIRECT = os.environ.get('TLC2_MIDI_DIRECT', '1') == '1'
 
 
 def dev_of(dev):
@@ -350,13 +350,14 @@ def dev_of(dev):
 
 
 def midi_trigger(dev, ch, mtype, note):
-    """Entree MIDI v1 -> lignes <MidiTrigger> v2 (relevees dans l'appli : note on control=1 + note off
-    control=3 ; CC control=0)."""
+    """Entree MIDI v1 -> lignes <MidiTrigger> v2. control="0" (type « default ») sur note on ET note off :
+    corrige a la main dans l'appli et valide sur l'APC40 (le Learn met 1/3, et 3 eteint le bouton au
+    relachement du pad)."""
     dev, ch = dev_of(dev), int(ch) - 1
     if str(mtype) == '1':
         return [f'<MidiTrigger channel="{ch}" command="11" control="0" data1="{note}" device="{dev}"/>']
-    return [f'<MidiTrigger channel="{ch}" command="8" control="3" data1="{note}" device="{dev}"/>',
-            f'<MidiTrigger channel="{ch}" command="9" control="1" data1="{note}" device="{dev}"/>']
+    return [f'<MidiTrigger channel="{ch}" command="8" control="0" data1="{note}" device="{dev}"/>',
+            f'<MidiTrigger channel="{ch}" command="9" control="0" data1="{note}" device="{dev}"/>']
 
 
 def midi_out(dev, ch, mtype, note, on, off):
