@@ -372,7 +372,7 @@ def button_item(b, names, page_idx):
     if proj is None:
         print(f'  ! bouton {b.get("title")} : fichier {b["name"]} inconnu, ignore')
         return []
-    x = [f'<Item id="{new_id()}" name={quoteattr(b.get("title", proj))}>']
+    x = [f'<Item id="{new_id()}" name={quoteattr(b.get("title") or proj)}>']  # titre vide en v1 (cache par l image)
     if b.get('color'):
         c = int(b['color'])
         x.append(f'  <Color>#{c >> 16 & 255:02x}{c >> 8 & 255:02x}{c & 255:02x}</Color>')
@@ -419,6 +419,30 @@ FILL = {
 }
 
 
+def is_animated(b):
+    """Bouton dont la vitesse se regle (mouvement .gpj, effet suivant le fader Vitesse, curseur Speed)."""
+    return b['name'].endswith('.gpj') or b.get('masterspeedfader') == '1' or b.get('speed_slider') == 'yes'
+
+
+def reflow_animated_first(rows):
+    """Grille des pads (5 x 8) : boutons animes d'abord (rangees du haut), puis les autres, ordre de
+    lecture conserve ; note MIDI recalculee d'apres la nouvelle case. Hors grille (colonne 9, rangees
+    6+) : inchange (pas de pad)."""
+    cells = [(l, c) for l in range(1, GRID_LINES + 1) for c in range(1, GRID_COLS + 1)]
+    btns = [rows.get(l, {}).get(c) for l, c in cells]
+    order = [b for b in btns if b and is_animated(b)] + [b for b in btns if b and not is_animated(b)]
+    for l, c in cells:
+        rows.setdefault(l, {}).pop(c, None)
+    for (l, c), b in zip(cells, order):
+        note = str((GRID_LINES - l) * 8 + c - 1)
+        b = dict(b, line=str(l), column=str(c))
+        if 'trigger_midi_note' in b:
+            b['trigger_midi_note'] = note
+        if 'trigger_midiout_note' in b:
+            b['trigger_midiout_note'] = note
+        rows[l][c] = b
+
+
 def fill_button(scene, line, col, neighbour):
     """Bouton v1 synthetique (meme format que live.ini) pour une case de FILL."""
     note = (GRID_LINES - line) * 8 + col - 1
@@ -428,7 +452,7 @@ def fill_button(scene, line, col, neighbour):
          'trigger_midiout_type': '0', 'trigger_midiout_note': str(note),
          'trigger_midiout_data': (neighbour or {}).get('trigger_midiout_data', '1'),
          'trigger_midiout_data_off': (neighbour or {}).get('trigger_midiout_data_off', '0')}
-    for k in ('color', 'speed_slider'):
+    for k in ('color',):  # pas speed_slider : la case remplie n'est pas forcement animee
         if neighbour and k in neighbour:
             b[k] = neighbour[k]
     return b
@@ -512,14 +536,18 @@ def convert_live(names):
         # en face de leur pad APC40) ; au moins les 5 rangees x 8 colonnes de la grille.
         last_line = max([GRID_LINES, *lines])
         fill = FILL.get(pname, {})
+        rows = {}
         for ln in range(1, last_line + 1):
-            row = {}
+            row = rows[ln] = {}
             for b in sorted(lines.get(ln, []), key=lambda b: b['title'] in {s for s in fill.values()}):
                 row.setdefault(int(b['column']), b)  # 2 boutons sur la meme case : FILL replace l'autre
             for (fl, fc), scene in fill.items():
                 if fl == ln and fc not in row:
                     left = row.get(fc - 1) or next((row[c] for c in sorted(row, reverse=True) if c < fc), None)
                     row[fc] = fill_button(scene, fl, fc, left)
+        reflow_animated_first(rows)
+        for ln in range(1, last_line + 1):
+            row = rows[ln]
             out.append(f'      <Board fadeInTime="0" fadeOutTime="0" maxItemsInLine="1" name="{escape(pname)} L{ln}" type="buttons">')
             for col in range(1, max([GRID_COLS, *row]) + 1):
                 if col in row:
