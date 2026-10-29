@@ -146,7 +146,11 @@ def main():
     log.info('Port virtuel "%s" ouvert (= sortie MIDI de TLC II)', LED_PORT)
     apc_in = None
     while True:  # (re)connexion de l'APC40 : rtmidi ne notifie pas les branchements
-        ins, outs = rtmidi.MidiIn().get_ports(), rtmidi.MidiOut().get_ports()
+        try:  # la liste peut changer pendant la lecture (APC40 / VirtualHere debranche)
+            ins, outs = rtmidi.MidiIn().get_ports(), rtmidi.MidiOut().get_ports()
+        except Exception:  # noqa: BLE001
+            time.sleep(1)
+            continue
         ii, oi = find(ins), find(outs)
         if apc_out is None and ii is not None and oi is not None:
             apc_in = rtmidi.MidiIn()
