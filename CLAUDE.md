@@ -114,6 +114,9 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   `start_tlc2.command`, remplace `bridge.py` en v2) : port virtuel `SweetLight2-LED` = sortie MIDI
   de TLC II, LED des boutons envoyées sur **canal = n° de page**, il repeint l'APC40 à chaque
   Clip Stop / au démarrage (couleurs de repos lues dans le projet Boards).
+  Mise en page v2 (convertisseur) : boutons animés en haut de chaque page (notes = position),
+  trous comblés (`FILL`), BAD BOY découpée (`SPLIT`) en BAD BOY / BB COULEURS (note 83) / BB EFFETS
+  (note 84) ; `tlc2_leds.py` lit les boutons de page dans le projet Boards (`boardsPage|K`).
   **Format v2 relevé sur des exemples faits dans l'appli (2026-10-28, show Generaliste)** :
   - Plus de module « scènes » : **scène = projet Generator** `generator/projects/<nom>.xml`
     (`<Params><Duration>` ms, `<Fixtures>` = Id + ReversePan/Tilt, `<Channels><Channel name=…>`

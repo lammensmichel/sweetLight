@@ -37,7 +37,31 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)-7s %(me
 log = logging.getLogger('tlc2_leds')
 
 lock = threading.Lock()
-pages = json.load(open(os.path.join(HERE, 'pages.json')))['pages']  # meme ordre que les onglets TLC II
+def load_pages():
+    """Boutons de page = <Item id="boardsPage|K"> du projet Boards (ordre des onglets TLC II) ; couleurs
+    de LED reprises de pages.json (meme note/canal), sinon 1/0 (Clip Stop) ou 21/0 (Scene Launch)."""
+    known = {(p['note'], p['channel']): p for p in json.load(open(os.path.join(HERE, 'pages.json')))['pages']}
+    out = []
+    try:
+        root = ET.parse(BOARDS).getroot()
+        names = [p.get('name') for p in root.iter('Page')]
+        items = root.find('Items')
+        for it in sorted(list(items) if items is not None else [], key=lambda i: int(i.get('id').split('|')[1])):
+            if not it.get('id', '').startswith('boardsPage|'):
+                continue
+            k = int(it.get('id').split('|')[1])
+            mt = it.find('MidiTrigger')
+            note, ch = int(mt.get('data1')), int(mt.get('channel')) + 1
+            ref = known.get((note, ch), {})
+            out.append({'name': names[k - 1] if k <= len(names) else f'page {k}', 'note': note, 'channel': ch,
+                        'data_on': ref.get('data_on', 1 if note == 52 else 21), 'data_off': ref.get('data_off', 0)})
+    except Exception as e:  # noqa: BLE001
+        log.warning('Boutons de page illisibles dans %s (%s) : pages.json', BOARDS, e)
+        out = list(known.values())
+    return out
+
+
+pages = load_pages()
 leds = [dict() for _ in pages]   # page -> {note: couleur}
 current = 0
 apc_out = None

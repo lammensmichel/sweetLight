@@ -402,6 +402,30 @@ def button_item(b, names, page_idx):
 
 
 GRID_LINES, GRID_COLS = 5, 8  # grille de pads de l'APC40 mkII
+# Pages v1 trop hautes (TLC II tasse tout dans la hauteur de l'ecran) : decoupees en pages de 5 rangees.
+# nom v1 -> [(nom de page, 1re ligne v1, derniere ligne v1, note du bouton de page ou None = celui de v1)]
+# Notes 83/84 = boutons Scene Launch 2/3 de l'APC40 (82 = BAD BOY en v1).
+SPLIT = {'BAD BOY': [('BAD BOY', 1, 5, None), ('BB COULEURS', 6, 10, 83), ('BB EFFETS', 11, 16, 84)]}
+
+
+def apc_palette():
+    """Palette velocity -> RGB des pads APC40 mkII, reprise de apc40_bridge/bridge.py (APC_PALETTE)."""
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'apc40_bridge', 'bridge.py'),
+               encoding='utf-8').read()
+    block = src[src.index('APC_PALETTE = ['):]
+    block = block[:block.index(']\n')]
+    return [tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) for h in re.findall(r'\("([0-9A-Fa-f]{6})"', block)]
+
+
+def nearest_led(rgb, palette):
+    return min(range(1, len(palette)), key=lambda i: sum((a - b) ** 2 for a, b in zip(palette[i], rgb)))
+
+
+def led_from_color(b, palette):
+    """(allume, eteint) pour un bouton sans LED en v1 : couleur du bouton, eteint = la meme en sombre."""
+    c = int(b.get('color') or 0xAAAAAA)
+    rgb = (c >> 16 & 255, c >> 8 & 255, c & 255)
+    return str(nearest_led(rgb, palette)), str(nearest_led(tuple(v // 5 for v in rgb), palette))
 # Cases vides de la grille v1 remplies avec des scenes existantes (sinon trous sur l'APC40) :
 # page -> {(ligne, colonne): scene}. LED = celles du voisin de gauche, note MIDI = position du pad.
 FILL = {
@@ -424,7 +448,7 @@ def is_animated(b):
     return b['name'].endswith('.gpj') or b.get('masterspeedfader') == '1' or b.get('speed_slider') == 'yes'
 
 
-def reflow_animated_first(rows):
+def reflow_animated_first(rows, palette=None):
     """Grille des pads (5 x 8) : boutons animes d'abord (rangees du haut), puis les autres, ordre de
     lecture conserve ; note MIDI recalculee d'apres la nouvelle case. Hors grille (colonne 9, rangees
     6+) : inchange (pas de pad)."""
@@ -436,10 +460,17 @@ def reflow_animated_first(rows):
     for (l, c), b in zip(cells, order):
         note = str((GRID_LINES - l) * 8 + c - 1)
         b = dict(b, line=str(l), column=str(c))
-        if 'trigger_midi_note' in b:
-            b['trigger_midi_note'] = note
-        if 'trigger_midiout_note' in b:
-            b['trigger_midiout_note'] = note
+        if 'trigger_midi_note' not in b and palette:  # bouton sans pad en v1 (page decoupee)
+            on, off = led_from_color(b, palette)
+            b.update({'trigger_midi_device': '0', 'trigger_midi_channel': '1', 'trigger_midi_type': '0',
+                      'trigger_midi_note': note,
+                      'trigger_midiout_device': '0', 'trigger_midiout_channel': '1',
+                      'trigger_midiout_type': '0', 'trigger_midiout_data': on, 'trigger_midiout_data_off': off})
+        if b.get('trigger_midi_type', '0') != '1':  # pad (note) ; un CC de fader garde son numero
+            if 'trigger_midi_note' in b:
+                b['trigger_midi_note'] = note
+            if 'trigger_midiout_note' in b or 'trigger_midi_note' in b:
+                b['trigger_midiout_note'] = note
         rows[l][c] = b
 
 
@@ -522,11 +553,27 @@ def convert_live(names):
                   *([] if MIDI_DIRECT else  # LED des boutons de page : peintes par tlc2_leds.py
                     [f'      <MidiOut channel="{ch}" command="9" data1="{note}" data2Off="{off}" data2On="{on}" device="{dev}"/>']),
                   '    </Item>']
-    out = ['<?xml version="1.0" encoding="UTF-8"?>', '<Boards>', '  <Items>', *items, '  </Items>', '  <Pages>']
-    nb = 0
-    for page_idx, p in enumerate(pages):
+    # pages finales : (nom, boutons, n° de tab v1) ; les pages issues d'un decoupage (SPLIT) sont
+    # ajoutees a la fin (les onglets v1 gardent leur rang = leur bouton de page / canal LED)
+    specs, extra = [], []
+    for p in pages:
         pname = secs.get(f'page{p}', {}).get('name', f'Page {p}')
         buttons = [d for s, d in secs.items() if re.fullmatch(rf'page{p}_button\d+', s)]
+        for sname, first, last, note in SPLIT.get(pname, [(pname, 1, 10 ** 6, None)]):
+            part = [dict(b, line=str(int(b['line']) - first + 1)) for b in buttons
+                    if first <= int(b['line']) <= last]
+            (specs if note is None else extra).append((sname, part, note))
+    specs += extra
+    for k, (sname, _, note) in enumerate(specs, 1):
+        if note is not None:  # nouveau bouton de page (Scene Launch APC40, canal 1)
+            items += [f'    <Item id="boardsPage|{k}">',
+                      f'      <MidiTrigger channel="0" command="9" control="0" data1="{note}" device="0"/>',
+                      f'      <MidiTrigger channel="0" command="8" control="0" data1="{note}" device="0"/>',
+                      '    </Item>']
+    palette = apc_palette()
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', '<Boards>', '  <Items>', *items, '  </Items>', '  <Pages>']
+    nb = 0
+    for page_idx, (pname, buttons, _) in enumerate(specs):
         lines = {}
         for b in buttons:
             lines.setdefault(int(b['line']), []).append(b)
@@ -545,7 +592,7 @@ def convert_live(names):
                 if fl == ln and fc not in row:
                     left = row.get(fc - 1) or next((row[c] for c in sorted(row, reverse=True) if c < fc), None)
                     row[fc] = fill_button(scene, fl, fc, left)
-        reflow_animated_first(rows)
+        reflow_animated_first(rows, palette)
         for ln in range(1, last_line + 1):
             row = rows[ln]
             out.append(f'      <Board fadeInTime="0" fadeOutTime="0" maxItemsInLine="1" name="{escape(pname)} L{ln}" type="buttons">')
@@ -562,7 +609,7 @@ def convert_live(names):
     out += ['  </Pages>', '</Boards>', '']
     with open(f'{DST}/boards/projects/{BOARDS_PROJECT}.xml', 'w', encoding='utf-8') as f:
         f.write('\n'.join(out))
-    print(f'boards  {len(pages)} pages, {nb} boutons -> {DST}/boards/projects/{BOARDS_PROJECT}.xml')
+    print(f'boards  {len(specs)} pages, {nb} boutons -> {DST}/boards/projects/{BOARDS_PROJECT}.xml')
 
 
 def main():
