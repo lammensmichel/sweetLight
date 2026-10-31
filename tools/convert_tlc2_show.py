@@ -363,6 +363,8 @@ def midi_trigger(dev, ch, mtype, note):
 
 def midi_out(dev, ch, mtype, note, on, off):
     cmd = 11 if str(mtype) == '1' else 9
+    if (str(on), str(off)) == ('21', '23'):  # repos vert : 23 presque eteint, 22 aussi visible que les autres couleurs
+        off = '22'
     return f'<MidiOut channel="{int(ch) - 1}" command="{cmd}" data1="{note}" data2Off="{off}" data2On="{on}" device="{dev_of(dev)}"/>'
 
 
