@@ -335,7 +335,7 @@ def convert_gpjs(names):
 
 
 # ---------------------------------------------------------------- pages live.ini -> Boards
-BOARDS_PROJECT = 'Generaliste'
+BOARDS_PROJECT = os.environ.get('TLC2_BOARDS', 'Generaliste')
 _next_id = [1793200000000]
 
 
@@ -599,7 +599,7 @@ def convert_live(names):
             for b in sorted(lines.get(ln, []), key=lambda b: b['title'] in {s for s in fill.values()}):
                 row.setdefault(int(b['column']), b)  # 2 boutons sur la meme case : FILL replace l'autre
             for (fl, fc), scene in fill.items():
-                if fl == ln and fc not in row:
+                if fl == ln and fc not in row and f'{scene}.scex' in names:  # scene absente de ce show : case vide
                     left = row.get(fc - 1) or next((row[c] for c in sorted(row, reverse=True) if c < fc), None)
                     row[fc] = fill_button(scene, fl, fc, left)
         reflow_animated_first(rows, palette)
@@ -628,8 +628,9 @@ def main():
     for sub in ('boards/projects', 'generator/projects', 'standalone/scenes',
                 'timeline/projects', 'Pixels/projects'):
         os.makedirs(f'{DST}/{sub}', exist_ok=True)
-    shutil.copy2(f'{PATCH}/fixtures.xml', f'{DST}/fixtures.xml')
-    shutil.copytree(f'{PATCH}/fixtures', f'{DST}/fixtures', dirs_exist_ok=True)
+    if os.path.realpath(PATCH) != os.path.realpath(DST):
+        shutil.copy2(f'{PATCH}/fixtures.xml', f'{DST}/fixtures.xml')
+        shutil.copytree(f'{PATCH}/fixtures', f'{DST}/fixtures', dirs_exist_ok=True)
     convert_groups()
     convert_scenes()
     names = project_names()

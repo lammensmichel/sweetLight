@@ -106,7 +106,7 @@ def check_generators(fixtures):
 
 
 def check_boards(fixtures, projects):
-    path = f'{SHOW}/boards/projects/Generaliste.xml'
+    path = __import__('glob').glob(f'{SHOW}/boards/projects/*.xml')[0]
     root = ET.parse(path).getroot()
     ids = Counter(i.get('id') for i in root.iter('Item'))
     for i, n in ids.items():

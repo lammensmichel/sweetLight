@@ -96,6 +96,11 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   décor or & noir sur COULEUR+ (TOUT_OR / TOUT_CHAMPAGNE / TOUT_AMBRE, cases (3,8) (4,6) (4,7), scènes
   `ON_*.scex`, toutes les machines) — à relancer après `add_couleur_plus.py` (qui réécrit la page). Ces scripts ferment
   Sweetlight, sauvegardent, appliquent, commitent le show et le relancent tout seuls.
+- **Show Buddha** (`tools/new_buddha.py`) : structure de Generaliste (9 pages APC40 : DJ LIVE, COULEUR, GOBO, MANUEL, STROBE,
+  FX, MOUVEMENT, EFFETS, COULEUR+) pour un rig de lyres Mini Beam seules, écrite en v1 (`LightShows/Buddha`) puis convertie en
+  TLC II (`TheLightingController_II/LightShows/Buddha`). **Changer le rig = bloc CONFIG en haut du script** (nombre, adresses,
+  fiche, rôles de canaux, valeurs DMX) puis relancer : tout est recalculé, ⚠️ retouches faites dans l'appli écrasées (v1 : gardées
+  dans l'historique git du show). Ne change jamais le show actif ; refuse si le logiciel est ouvert sur Buddha.
 - **Migration vers TheLightingController II** (`/Applications/TheLightingController_II`, shows dans
   `~/TheLightingController_II/LightShows/`, format XML different, aucun import de l'ancien format) :
   `tools/convert_tlc2.py [show_v1] [show_v2]` convertit le **patch + fiches machines** (`fixtures.ini` +
