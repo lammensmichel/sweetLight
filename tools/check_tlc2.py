@@ -7,11 +7,12 @@ Controles hors ligne (pas besoin de l'APC40 ni de l'appli) :
   - Generator : XML valide, machines du patch, canaux existant dans le modele de chaque machine
   - Boards : scene de chaque bouton presente, ids uniques, notes MIDI uniques par page et dans la
     grille, LED 0-127, boutons de page uniques, images presentes, faders -> canaux du patch
-  - services : tlc2_leds.py lance, Pi / VirtualHere joignables
+  - services : bridge.py lance en mode v2, Pi / VirtualHere joignables
 Usage : python3 tools/check_tlc2.py [show_v2]
 """
 import os
 import socket
+import json
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -40,7 +41,7 @@ def check_param():
     if d.get('MIDIINDEVICE_0') != 'APC40 mkII':
         err('param.ini : MIDIINDEVICE_0 doit etre "APC40 mkII"')
     if d.get('MIDIOUTDEVICE_0') != 'SweetLight2-LED':
-        err('param.ini : MIDIOUTDEVICE_0 doit etre "SweetLight2-LED" (LED par page via tlc2_leds.py)')
+        err('param.ini : MIDIOUTDEVICE_0 doit etre "SweetLight2-LED" (LED par page via bridge.py, mode v2)')
     n_in = sum(1 for k in d if k.startswith('MIDIINDEVICE_'))
     if n_in > 2:
         err(f'param.ini : {n_in} entrees MIDI (TLC II plante avec beaucoup d entrees)')
@@ -172,11 +173,14 @@ def port_open(host, port):
 
 
 def check_services():
-    leds = subprocess.run(['pgrep', '-f', 'tlc2_leds.py'], capture_output=True).returncode == 0
-    print(f"services  : tlc2_leds.py {'lance' if leds else 'ARRETE'} ; Pi VirtualHere "
+    running = subprocess.run(['pgrep', '-f', 'apc40_bridge/bridge.py'], capture_output=True).returncode == 0
+    cfg = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'apc40_bridge', 'pages.json')
+    mode = json.load(open(cfg)).get('mode', 'v1')
+    leds = running and mode == 'v2'
+    print(f"services  : bridge.py {'lance' if running else 'ARRETE'}, mode {mode} ; Pi VirtualHere "
           f"{'joignable' if port_open('192.168.8.192', 7575) else 'injoignable'}")
     if not leds:
-        warn('tlc2_leds.py arrete : lancer apc40_bridge/start_tlc2.command')
+        warn('LED TLC II inactives : lancer apc40_bridge/start.command et cocher TheLightingController II dans http://localhost:8090')
 
 
 def main():

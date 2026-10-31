@@ -367,7 +367,7 @@ def midi_out(dev, ch, mtype, note, on, off):
 
 def button_item(b, names, page_idx):
     """page_idx : rang de l'onglet (0 = 1er). En mode direct, la LED part sur le port virtuel de
-    apc40_bridge/tlc2_leds.py avec CANAL = page (il n'affiche sur l'APC40 que la page active)."""
+    apc40_bridge/bridge.py (mode v2) avec CANAL = page (il n'affiche sur l'APC40 que la page active)."""
     proj = names.get(b['name'])
     if proj is None:
         print(f'  ! bouton {b.get("title")} : fichier {b["name"]} inconnu, ignore')
@@ -550,7 +550,7 @@ def convert_live(names):
         items += [f'    <Item id="boardsPage|{k}">',
                   f'      <MidiTrigger channel="{ch}" command="9" control="0" data1="{note}" device="{dev}"/>',
                   f'      <MidiTrigger channel="{ch}" command="8" control="0" data1="{note}" device="{dev}"/>',
-                  *([] if MIDI_DIRECT else  # LED des boutons de page : peintes par tlc2_leds.py
+                  *([] if MIDI_DIRECT else  # LED des boutons de page : peintes par bridge.py (mode v2)
                     [f'      <MidiOut channel="{ch}" command="9" data1="{note}" data2Off="{off}" data2On="{on}" device="{dev}"/>']),
                   '    </Item>']
     # pages finales : (nom, boutons, n° de tab v1) ; les pages issues d'un decoupage (SPLIT) sont

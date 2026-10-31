@@ -35,6 +35,15 @@ page 1 = device 0, page 2 = device 1, ... Le device suivant (= nombre de pages) 
 utilise directement par Sweetlight pour les faders/changement de page (REAL_APC_DEVICE dans
 generate_page.py doit valoir le meme nombre de pages).
 
+Deux modes, au choix dans l'interface web (cle "mode" de pages.json, le programme se relance seul) :
+- "v1" = TheLightingController v1 / Sweetlight : le pont decrit ci-dessus.
+- "v2" = TheLightingController II : TLC II plante avec les 11 entrees MIDI du pont et ecoute donc
+  l'APC40 EN DIRECT ; aucun port de page, seulement les LED. Port virtuel "SweetLight2-LED" = sortie MIDI
+  de TLC II (param.ini MIDIOUTDEVICE_0), LED de chaque bouton recue sur CANAL = n° de page
+  (tools/convert_tlc2_show.py). Pages et couleurs de repos lues dans le projet Boards du show actif.
+  TLC II n'envoie une LED qu'au changement d'etat : le programme retient l'etat des pads de chaque
+  page et repeint la page active. Apres un changement de mode : relancer TLC II / Sweetlight.
+
 Lancement : apc40_bridge/start.command (service macOS + journal logs/bridge.log), ou a la main :
 python3 -u bridge.py [nom_a_chercher_dans_les_ports] [--http-port 8090]
 Par defaut cherche "APC40" dans le nom des ports MIDI disponibles.
@@ -51,6 +60,9 @@ import logging
 import platform
 import traceback
 import subprocess
+import re
+import glob
+import xml.etree.ElementTree as ET
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # Journal : tout passe par `log` -> sortie standard, sans tampon (lancer avec python3 -u ; start.command
@@ -81,6 +93,8 @@ threading.excepthook = _log_thread_crash
 # hors repo n'est plus lu que pour migrer.
 CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pages.json")
 OLD_CONFIG_PATH = os.path.expanduser("~/.apc40_bridge_state.json")
+TLC2_DIR = os.path.expanduser("~/TheLightingController_II")
+TLC2_LED_PORT = "SweetLight2-LED"
 
 try:
     import rtmidi
@@ -139,6 +153,9 @@ lock = threading.Lock()
 class State:
     """Etat partage entre le thread MIDI et le serveur web (proteger par `lock`)."""
     def __init__(self):
+        self.mode = "v1"           # "v1" = pont Sweetlight, "v2" = LED TheLightingController II
+        self.led_in = None         # v2 : port virtuel recevant les LED de TLC II
+        self.v2_boards = None      # v2 : projet Boards lu
         self.pages = []            # [{"name":..., "device":int, "note":int, "channel":int,
                                     #   "to_sw":MidiOut, "from_sw":MidiIn}]
         self.current_page = 0      # index dans self.pages
@@ -200,8 +217,10 @@ def make_led_cb(page):
 
 
 def save_config():
+    if ST.mode != "v1":
+        return  # v2 : pages lues dans le projet Boards, pages.json (pages du pont v1) n'est pas touche
     try:
-        data = {"pages": [dict({"name": p["name"], "note": p["note"], "channel": p["channel"],
+        data = {"mode": ST.mode, "pages": [dict({"name": p["name"], "note": p["note"], "channel": p["channel"],
                                 "data_on": p["data_on"], "data_off": p["data_off"]},
                                **({"sl_device": p["sl_device"]} if p.get("sl_device") is not None else {}))
                           for p in ST.pages]}
@@ -220,6 +239,101 @@ def load_config():
             except Exception as e:
                 log.error("Fichier de pages illisible (%s) : %s - pages par defaut utilisees", path, e)
     return None
+
+
+def read_mode():
+    try:
+        with open(CONFIG_PATH, encoding='utf-8') as fh:
+            return "v2" if json.load(fh).get("mode") == "v2" else "v1"
+    except Exception:
+        return "v1"
+
+
+def write_mode(mode):
+    with open(CONFIG_PATH, encoding='utf-8') as fh:
+        data = json.load(fh)
+    data = dict({"mode": mode}, **{k: v for k, v in data.items() if k != "mode"})
+    with open(CONFIG_PATH, 'w', encoding='utf-8') as fh:
+        json.dump(data, fh, indent=2)
+
+
+def restart_self():
+    """Relance le programme a l'identique : referme les ports MIDI de l'ancien mode, ouvre ceux du nouveau."""
+    log.info("Relance du programme pour changer de mode.")
+    os.execv(sys.executable, [sys.executable, "-u"] + sys.argv)
+
+
+def v2_boards_path():
+    """Projet Boards du show actif de TLC II (param.ini PROJECT)."""
+    with open(os.path.join(TLC2_DIR, "param.ini"), encoding='utf-8') as fh:
+        project = re.search(r"^PROJECT\s*=\s*(.+?)\s*$", fh.read(), re.M).group(1)
+    files = glob.glob(os.path.join(TLC2_DIR, "LightShows", project, "boards", "projects", "*.xml"))
+    if not files:
+        raise FileNotFoundError("aucun projet Boards dans le show " + project)
+    return max(files, key=os.path.getmtime)
+
+
+def setup_v2():
+    """Pages (boutons de page = <Item id="boardsPage|K">, ordre des onglets) et couleurs de repos
+    (data2Off) depuis le projet Boards ; couleurs du bouton de page reprises de pages.json (meme
+    note/canal), sinon 1/0 (Clip Stop) ou 21/0 (Scene Launch). Puis ouvre le port des LED."""
+    known = {(p.get("note"), p.get("channel")): p for p in (load_config() or [])}
+    try:
+        ST.v2_boards = v2_boards_path()
+        root = ET.parse(ST.v2_boards).getroot()
+        page_nodes = list(root.iter("Page"))
+        items = root.find("Items")
+        buttons = [it for it in (list(items) if items is not None else [])
+                   if it.get("id", "").startswith("boardsPage|")]
+        for it in sorted(buttons, key=lambda i: int(i.get("id").split("|")[1])):
+            k = int(it.get("id").split("|")[1])
+            mt = it.find("MidiTrigger")
+            note, ch = int(mt.get("data1")), int(mt.get("channel")) + 1
+            ref = known.get((note, ch), {})
+            page = {"name": page_nodes[k - 1].get("name") if k <= len(page_nodes) else "page %d" % k,
+                    "device": 0, "note": note, "channel": ch,
+                    "data_on": ref.get("data_on", 1 if note == 52 else 21),
+                    "data_off": ref.get("data_off", 0), "led_cache": {}}
+            if k <= len(page_nodes):
+                for mo in page_nodes[k - 1].iter("MidiOut"):
+                    n, off = int(mo.get("data1")), int(mo.get("data2Off"))
+                    if GRID_NOTE_MIN <= n <= GRID_NOTE_MAX and off >= 0:
+                        page["led_cache"][n] = [0x90, n, off]
+            ST.pages.append(page)
+        log.info("Mode v2 : %d pages lues dans %s : %s", len(ST.pages), ST.v2_boards,
+                 ", ".join(p["name"] for p in ST.pages))
+    except Exception:
+        log.exception("Projet Boards de TLC II illisible : aucune page, pads pilotes par les seuls retours de TLC II")
+    ST.led_in = rtmidi.MidiIn()
+    ST.led_in.open_virtual_port(TLC2_LED_PORT)
+    ST.led_in.set_callback(on_tlc2)
+    log.info('Port virtuel "%s" ouvert (= sortie MIDI de TLC II)', TLC2_LED_PORT)
+
+
+def on_tlc2(event, _data=None):
+    try:
+        _on_tlc2(event)
+    except Exception:
+        log.exception("Erreur en renvoyant une LED de TLC II %s :", event[0] if event else "?")
+
+
+def _on_tlc2(event):
+    """LED envoyee par TLC II : canal = rang de la page."""
+    msg = event[0]
+    if len(msg) < 3 or msg[0] & 0xF0 not in (0x80, 0x90):
+        log.info("LED TLC II ignoree : %s", msg)
+        return
+    idx, note = msg[0] & 0x0F, msg[1]
+    val = msg[2] if msg[0] & 0xF0 == 0x90 else 0
+    with lock:
+        name = ST.pages[idx]["name"] if idx < len(ST.pages) else "?"
+        ST.log("tlc2->pont", name, msg)
+        log.info("LED TLC II : page %s, note %d -> %d", name, note, val)
+        if idx >= len(ST.pages) or not GRID_NOTE_MIN <= note <= GRID_NOTE_MAX:
+            return
+        ST.pages[idx]["led_cache"][note] = [0x90, note, val]
+        if idx == ST.current_page and ST.real_out is not None:
+            ST.real_out.send_message([0x90, note, val])
 
 
 def add_page(name, note=DEFAULT_SWITCH_NOTE, channel=None, data_on=DEFAULT_DATA_ON,
@@ -394,7 +508,7 @@ def _on_physical(event):
         elif status in (0x90, 0x80) and note is not None and GRID_NOTE_MIN <= note <= GRID_NOTE_MAX:
             name = ST.pages[ST.current_page]["name"] if ST.pages else "?"
             ST.log("apc40->page", name, msg)
-            if ST.pages:
+            if ST.pages and "to_sw" in ST.pages[ST.current_page]:  # v2 : TLC II ecoute l'APC40 en direct
                 ST.pages[ST.current_page]["to_sw"].send_message(msg)
         else:
             # Faders (CC) et tout le reste : deja recus directement par Sweetlight depuis l'APC40
@@ -453,7 +567,8 @@ def apc_watcher(needle, poll_interval=4):
                     except Exception:
                         pass
         try:
-            load_led_defaults()        # relit live.ini s'il a change (Sweetlight l'a enregistre)
+            if ST.mode == "v1":
+                load_led_defaults()    # relit live.ini s'il a change (Sweetlight l'a enregistre)
         except Exception:
             log.exception("Lecture des LED de repos dans le show Sweetlight impossible :")
         time.sleep(poll_interval)
@@ -514,8 +629,17 @@ tfoot td.hint{font-size:12px;color:#888;padding-top:2px}
 #apcstatus{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;margin-left:10px}
 #apcstatus.ok{background:#264;color:#7f7}
 #apcstatus.ko{background:#422;color:#f77}
+#modebox{margin:0 0 16px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;background:#1c1c1c;border-radius:10px;padding:12px 14px;font-size:14px}
+#modebox label{cursor:pointer}
+#modeinfo{font-size:12px;color:#fb3}
+body.v2 #pages tfoot,body.v2 #pages td.acts,body.v2 #pages th:last-child,body.v2 #pages td.dev,body.v2 #pages th:nth-child(3){display:none}
+body.v2 #pages tbody{pointer-events:none}
 </style></head><body>
 <h1>APC40 Bridge - SweetLight <span id="apcstatus">...</span></h1>
+<div id="modebox"><b>Logiciel :</b>
+<label><input type="radio" name="mode" value="v1" onchange="setMode('v1')"> TheLightingController v1 / Sweetlight</label>
+<label><input type="radio" name="mode" value="v2" onchange="setMode('v2')"> TheLightingController II</label>
+<span id="modeinfo"></span></div>
 <div class="row">
 <div class="box">
 <h2>Pages</h2>
@@ -598,6 +722,9 @@ let lastSig = '', lastLearnId = null, learnWanted = null, apcConnected = false;
 function esc(s){ const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 async function refresh(){
   const r = await fetch('/state'); const s = await r.json();
+  if(!modePending){ document.querySelectorAll('input[name=mode]').forEach(i => i.checked = i.value === s.mode); }
+  else if(s.mode === modePending){ modePending = null; $('modeinfo').textContent = 'Mode change : relance le logiciel de lumiere pour qu\'il retrouve ses ports MIDI.'; }
+  document.body.classList.toggle('v2', s.mode === 'v2');
   const st = $('apcstatus');
   apcConnected = s.apc_connected;
   if(s.apc_connected){ st.textContent = 'APC40 connecte (' + s.apc_port_name + ')'; st.className='ok'; }
@@ -652,6 +779,13 @@ async function refresh(){
     log.appendChild(d);
   });
 }
+let modePending = null;
+async function setMode(mode){
+  modePending = mode; $('modeinfo').textContent = 'Changement de mode...';
+  try { await fetch('/mode', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({mode})}); }
+  catch(e) { modePending = null; $('modeinfo').textContent = 'Echec : ' + e.message; }
+  lastSig = '';
+}
 function showErr(msg){ const e = $('adderr'); e.textContent = msg || HINT; e.style.color = msg ? '#f77' : ''; }
 async function addPage(){
   const name = $('newname').value.trim();
@@ -690,7 +824,7 @@ async function rebind(i, key, value){
 }
 $('newchan').addEventListener('input', () => { $('newchan').dataset.touched = '1'; });
 document.querySelector('tfoot').addEventListener('keydown', e => { if(e.key === 'Enter') addPage(); });
-setInterval(refresh, 500); refresh();
+setInterval(() => refresh().catch(() => {}), 500); refresh().catch(() => {});
 </script>
 </body></html>"""
 
@@ -724,6 +858,7 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == '/state':
             with lock:
                 self._json({
+                    "mode": ST.mode,
                     "current_page": ST.current_page,
                     "pages": [{"name": p["name"], "device": p["device"], "note": p["note"],
                                "channel": p["channel"], "data_on": p["data_on"],
@@ -748,7 +883,25 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             data = {}
         self._req = (self.path, data)
-        if self.path == '/pages/add':
+        if self.path == '/mode':
+            mode = data.get("mode")
+            if mode not in ("v1", "v2"):
+                self._json({"ok": False, "error": "mode inconnu"}, 400)
+                return
+            if mode == ST.mode:
+                self._json({"ok": True, "changed": False})
+                return
+            try:
+                write_mode(mode)
+            except Exception as e:
+                log.exception("Ecriture du mode impossible :")
+                self._json({"ok": False, "error": str(e)}, 500)
+                return
+            self._json({"ok": True, "changed": True})
+            threading.Timer(0.3, restart_self).start()
+        elif self.path.startswith('/pages/') and ST.mode != "v1":
+            self._json({"ok": False, "error": "pages du projet Boards en mode v2 : non modifiables ici"}, 409)
+        elif self.path == '/pages/add':
             name = str(data.get("name", "")).strip()
             try:
                 note = int(data.get("note", DEFAULT_SWITCH_NOTE))
@@ -859,6 +1012,26 @@ def main_runloop_pump():
         return lambda: time.sleep(1)
 
 
+def setup_v1():
+    saved = load_config()
+    if saved:
+        log.info("%d pages chargees : %s", len(saved), ", ".join(p["name"] for p in saved))
+        for p in saved:
+            add_page(p["name"], note=p.get("note", DEFAULT_SWITCH_NOTE), channel=p.get("channel"),
+                     data_on=p.get("data_on", DEFAULT_DATA_ON), data_off=p.get("data_off", DEFAULT_DATA_OFF),
+                     _save=False)
+            if p.get("sl_device") is not None:
+                ST.pages[-1]["sl_device"] = int(p["sl_device"])
+        save_config()  # (re)cree apc40_pages.json dans le repo, y compris apres migration
+    else:
+        log.warning("Aucune page sauvegardee : creation des %d pages par defaut.", len(DEFAULT_PAGES))
+        for i, name in enumerate(DEFAULT_PAGES, start=1):
+            add_page(name, note=DEFAULT_SWITCH_NOTE, channel=i, _save=False)
+        save_config()
+    log.info("Ports MIDI virtuels crees pour Sweetlight : %s",
+             ", ".join("SweetLight-P%d-%s" % (p["device"] + 1, p["name"]) for p in ST.pages))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("needle", nargs="?", default="APC40")
@@ -886,23 +1059,12 @@ def main():
                      ("Programme qui occupe deja ce port :\n" + who) if who else "(aucun detail lsof)")
         sys.exit(2)
 
-    saved = load_config()
-    if saved:
-        log.info("%d pages chargees : %s", len(saved), ", ".join(p["name"] for p in saved))
-        for p in saved:
-            add_page(p["name"], note=p.get("note", DEFAULT_SWITCH_NOTE), channel=p.get("channel"),
-                     data_on=p.get("data_on", DEFAULT_DATA_ON), data_off=p.get("data_off", DEFAULT_DATA_OFF),
-                     _save=False)
-            if p.get("sl_device") is not None:
-                ST.pages[-1]["sl_device"] = int(p["sl_device"])
-        save_config()  # (re)cree apc40_pages.json dans le repo, y compris apres migration
+    ST.mode = read_mode()
+    log.info("Mode : %s", ST.mode)
+    if ST.mode == "v2":
+        setup_v2()
     else:
-        log.warning("Aucune page sauvegardee : creation des %d pages par defaut.", len(DEFAULT_PAGES))
-        for i, name in enumerate(DEFAULT_PAGES, start=1):
-            add_page(name, note=DEFAULT_SWITCH_NOTE, channel=i, _save=False)
-        save_config()
-    log.info("Ports MIDI virtuels crees pour Sweetlight : %s",
-             ", ".join("SweetLight-P%d-%s" % (p["device"] + 1, p["name"]) for p in ST.pages))
+        setup_v1()
 
     # Le serveur web demarre toujours, meme si l'APC40 n'est pas (encore) branche : c'est le seul
     # moyen de superviser/diagnostiquer l'etat de connexion depuis l'interface.
