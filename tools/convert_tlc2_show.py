@@ -526,6 +526,8 @@ def master_faders_board(live, mf):
             for pair in filter(None, mf.get(f'v8_master_fader{i}', '').split('|')):
                 fid, ch = pair.split(',', 1)
                 v2ch = CH_MAP.get(ch, (ch, ''))[0]
+                if v2ch in ('color_wheel', 'color_presets_rainbow'):  # un fader DIMMER multiplie la valeur :
+                    continue                                          # sur une roue, il fausse la couleur
                 x.append(f'    <FixtureChannel channelName={quoteattr(v2ch)} fixtureId="{v2_id(fid)}"/>')
         x.append('  </Item>')
     x.append('</Board>')
