@@ -1,8 +1,8 @@
 #!/bin/bash
 # LED de l'APC40 pour TheLightingController II : lance (ou relance) tlc2_leds.py en service macOS
 # (LaunchAgent com.sweetlight.tlc2leds, redemarre tout seul). Arrete le pont v1 (bridge.py), qui
-# se disputerait les LED de l APC40. Retour a la v1 : arreter ce service (launchctl bootout
-# gui/$(id -u)/com.sweetlight.tlc2leds) puis ./start.command.
+# se disputerait les LED de l APC40 (et le desactive). Retour a la v1 : ./start.command (qui
+# reactive le pont et desactive ce service).
 # Journal : apc40_bridge/logs/tlc2_leds.log
 set -u
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -13,8 +13,11 @@ DOMAIN="gui/$(id -u)"
 mkdir -p "$DIR/logs" "$HOME/Library/LaunchAgents"
 [ -x "$PY" ] || { echo "Environnement Python absent : lance d'abord ./start.command une fois."; exit 1; }
 
+# pont v1 : arrete ET desactive (sinon son LaunchAgent le relance a la prochaine session)
 launchctl bootout "$DOMAIN/com.sweetlight.apc40bridge" 2>/dev/null && echo "Pont v1 arrete."
+launchctl disable "$DOMAIN/com.sweetlight.apc40bridge" 2>/dev/null
 launchctl bootout "$DOMAIN/$LABEL" 2>/dev/null
+launchctl enable "$DOMAIN/$LABEL" 2>/dev/null
 
 cat > "$PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>

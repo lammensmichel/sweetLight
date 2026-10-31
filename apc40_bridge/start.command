@@ -90,6 +90,10 @@ done
 
 # Arrete l'instance precedente (service, ou lancee a la main, y compris l'ancien tools/apc40_bridge.py).
 launchctl bootout "$DOMAIN/$LABEL" 2>/dev/null
+# retour a la v1 : reactive ce service (desactive par start_tlc2.command) et arrete les LED TLC II
+launchctl enable "$DOMAIN/$LABEL" 2>/dev/null
+launchctl bootout "$DOMAIN/com.sweetlight.tlc2leds" 2>/dev/null
+launchctl disable "$DOMAIN/com.sweetlight.tlc2leds" 2>/dev/null
 pkill -f "apc40_bridge/bridge.py" 2>/dev/null
 pkill -f "tools/apc40_bridge.py" 2>/dev/null
 for _ in $(seq 1 20); do
