@@ -266,8 +266,11 @@ def convert_gpj(path):
                 for fx in fixtures:  # decalage propre a chaque machine (OffsetPan/Tilt v1)
                     op, ot = int(fx.get('OffsetPan', '0')), int(fx.get('OffsetTilt', '0'))
                     if op or ot:
+                        fy = clamp(y + ot)
+                        if 'minibeam' in fx.get('Name', '') and len(pts) > 1:  # eclairaient le plafond : centre et amplitude reduits
+                            fy = max(0, round(7710 + (fy - 9768) * .5))
                         lines.append(f'        <FixturePoint disabled="FALSE" id="{v2_id(fx["ID"])}" transition="{tr}"'
-                                     f' value="0" x="{clamp(x + op)}" y="{clamp(y + ot)}"/>')
+                                     f' value="0" x="{clamp(x + op)}" y="{fy}"/>')
             out_ch.append(('Pan/Tilt', 2, shift, lines))
         elif sec in RGB:
             rgb[sec] = (pts, tr, shift)
