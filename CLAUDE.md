@@ -118,7 +118,7 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   de TLC II, LED des boutons envoyées sur **canal = n° de page**, il repeint l'APC40 à chaque
   Clip Stop / au démarrage (couleurs de repos lues dans le projet Boards).
   **Faders DIMMER v2 = multiplient le canal** : jamais sur `color_wheel`/`color_presets_rainbow` (fausse la couleur) -> fader « Rotation couleur » vidé (inerte) en v2.
-  **Mini Beams en v2** : tilt des mouvements recentré (DMX 30) et amplitude ÷2 dans `convert_gpj` (ils éclairaient le plafond).
+  **Mini Beams en v2** : tilt des mouvements recentré (DMX 18) et amplitude ÷2 dans `convert_gpj` (ils éclairaient le plafond).
   Mise en page v2 (convertisseur) : boutons animés en haut de chaque page (notes = position),
   trous comblés (`FILL`), BAD BOY découpée (`SPLIT`) en BAD BOY / BB COULEURS (note 83) / BB EFFETS
   (note 84) ; `bridge.py` (mode v2) lit les boutons de page dans le projet Boards (`boardsPage|K`).

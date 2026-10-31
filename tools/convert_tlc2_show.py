@@ -268,7 +268,7 @@ def convert_gpj(path):
                     if op or ot:
                         fy = clamp(y + ot)
                         if 'minibeam' in fx.get('Name', '') and len(pts) > 1:  # eclairaient le plafond : centre et amplitude reduits
-                            fy = max(0, round(7710 + (fy - 9768) * .5))
+                            fy = max(0, round(4626 + (fy - 9768) * .5))
                         lines.append(f'        <FixturePoint disabled="FALSE" id="{v2_id(fx["ID"])}" transition="{tr}"'
                                      f' value="0" x="{clamp(x + op)}" y="{fy}"/>')
             out_ch.append(('Pan/Tilt', 2, shift, lines))
