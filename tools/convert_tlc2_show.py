@@ -90,7 +90,8 @@ def convert_groups():
 def wheel_xy(r, g, b):
     """Couleur 0-255 -> position sur la roue du Generator (calage CLAUDE.md : teinte = angle,
     y vers le haut ; rayon/32767 = 1 - luminosite HSL : 0 blanc, 0.5 pur, 1 noir)."""
-    r, g, b = r / 255, g / 255, b / 255
+    # le moteur de TLC II sort le complement de la position (releve sur la sortie DMX le 2026-10-31)
+    r, g, b = 1 - r / 255, 1 - g / 255, 1 - b / 255
     mx, mn = max(r, g, b), min(r, g, b)
     light = (mx + mn) / 2
     if mx == mn:
@@ -111,7 +112,7 @@ def point_attrs(ctype, val, t=None, fade=False):
     """Attributs d'un point. val : int 0-255 (Type 0) ou tuple (Type 2/3/4)."""
     tr = 'line' if fade else 'point'
     if ctype == 0:
-        x, y = (t if t is not None else 0), 65535 - val * 257
+        x, y = (t if t is not None else 0), val * 257  # y = DMX * 257 (releve sur la sortie DMX)
     elif ctype == 2:
         x, y = val[0] * 257, val[1] * 257
         tr = 'curve' if fade else 'point'
@@ -272,7 +273,7 @@ def convert_gpj(path):
             rgb[sec] = (pts, tr, shift)
         else:
             name = CH_MAP.get(sec, (sec, ''))[0]
-            lines = [f'        <Point disabled="FALSE" time="{x}" transition="{tr}" value="0" x="{x}" y="{y}"/>'
+            lines = [f'        <Point disabled="FALSE" time="{x}" transition="{tr}" value="0" x="{x}" y="{65535 - y}"/>'
                      for x, y in pts]
             out_ch.append((name, 0, shift, lines))
     if rgb:  # courbes rouge/vert/bleu v1 -> un seul canal RGB (roue), echantillonne aux temps des points

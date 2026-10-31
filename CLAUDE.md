@@ -124,10 +124,10 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   - Plus de module « scènes » : **scène = projet Generator** `generator/projects/<nom>.xml`
     (`<Params><Duration>` ms, `<Fixtures>` = Id + ReversePan/Tilt, `<Channels><Channel name=…>`
     avec `Selected`, `Type`, `Shift`, `SubGroups`, `<Points>`). `Type 0` = courbe (x = temps 0-65535,
-    y = niveau **inversé** : 65535 = 0), `Type 1` = valeurs discrètes (`time`, `value` = DMX×256),
+    y = **DMX×257** : 0 = DMX 0, relevé sur la sortie DMX le 2026-10-31, malgré l'allure des exemples), `Type 1` = valeurs discrètes (`time`, `value` = DMX×256),
     `Type 2` = Pan/Tilt (x/y), `3` = RGB (x/y = position sur la roue, centre 32767,
     y vers le haut : **teinte = atan2(y-32767, x-32767)** rouge 0°, jaune 60°, vert 120°, bleu 240° ;
-    rayon/32767 : 0 = blanc, ~0.5 = couleur pure, 1 = noir — calé sur capture d'écran),
+    ⚠️ le moteur sort le **complément** de la position : pour sortir une couleur, viser la position de son complément ; à l'écran la roue affichée est donc l'inverse de la sortie),
     `4` = CMY. **Valeur différente par machine** : `<FixturePoint id=<fixtureId> x y value …/>`
     juste après le `<Point>` qu'il surcharge (les machines sans FixturePoint suivent le Point).
   - **Groupes** : `groups.xml` (`<Group><Name>` + `<Fixture id=…/>`).
