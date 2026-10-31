@@ -106,9 +106,12 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   `FixturePoint`), 112 `.gpj` -> Generator (Offset pan/tilt -> `FixturePoint`, durée = Duration×10 ms
   ×nb points, à caler), `live.ini` -> Boards `Generaliste` (MIDI + LED, mêmes n° de périphériques :
   `param.ini` v2 recopié de la v1), onglets = `<Item id="boardsPage|K">` (Clip Stop). Pas encore :
-  liens fader SPEED. **MIDI TLC II = APC40 en direct, SANS le pont** (`param.ini` v2 : 1 seul
-  périphérique `APC40 mkII`, tout en device 0 ; l'ancienne config pont est dans `param.ini.pont`) :
-  TLC II plante (`App::midiInCallback`) avec les 11 entrées du pont. Triggers des boutons en
+  liens fader SPEED. **MIDI TLC II = 1 seule entrée, port virtuel `SweetLight2-IN` de `bridge.py` mode v2** (⚠️ `bridge.py`
+  doit tourner AVANT TLC II ; tout en device 0 ; ancienne config dans `param.ini.pont`) : TLC II déclenche
+  une même note sur **toutes** les pages (12 scènes par appui, couleur écrasée, plantage constaté le
+  2026-10-31) -> le pont met les pads (notes 0-39) sur **canal = n° de page active** et les triggers des
+  boutons sont sur ce canal ; faders et boutons de page passent tels quels.
+  TLC II plante (`App::midiInCallback`) avec les 11 entrées du pont v1. Triggers des boutons en
   `control="0"` (le Learn met 1/3 -> le bouton s'éteint au relâchement du pad). Faders OK (2026-10-29).
   **LED** : TLC II n'envoie une LED qu'au changement d'état -> `apc40_bridge/bridge.py` en **mode v2**
   (à cocher dans http://localhost:8090, clé `mode` de `pages.json` ; pas de ports de page) : port virtuel `SweetLight2-LED` = sortie MIDI

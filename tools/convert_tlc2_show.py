@@ -381,7 +381,9 @@ def button_item(b, names, page_idx):
     if b.get('imgpath'):
         x.append(f'  <Image>{escape(b["imgpath"])}</Image>')
     if 'trigger_midi_note' in b:
-        x += ['  ' + m for m in midi_trigger(b['trigger_midi_device'], b['trigger_midi_channel'],
+        # pads : canal = page (bridge.py mode v2), car TLC II declenche la note sur toutes les pages
+        grid = MIDI_DIRECT and str(b.get('trigger_midi_type', '0')) != '1' and int(b['trigger_midi_note']) < 40
+        x += ['  ' + m for m in midi_trigger(b['trigger_midi_device'], page_idx + 1 if grid else b['trigger_midi_channel'],
                                              b.get('trigger_midi_type', '0'), b['trigger_midi_note'])]
     if 'trigger_midiout_note' in b:
         x.append('  ' + midi_out(b['trigger_midiout_device'],

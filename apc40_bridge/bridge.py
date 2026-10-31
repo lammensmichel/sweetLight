@@ -37,8 +37,11 @@ generate_page.py doit valoir le meme nombre de pages).
 
 Deux modes, au choix dans l'interface web (cle "mode" de pages.json, le programme se relance seul) :
 - "v1" = TheLightingController v1 / Sweetlight : le pont decrit ci-dessus.
-- "v2" = TheLightingController II : TLC II plante avec les 11 entrees MIDI du pont et ecoute donc
-  l'APC40 EN DIRECT ; aucun port de page, seulement les LED. Port virtuel "SweetLight2-LED" = sortie MIDI
+- "v2" = TheLightingController II : TLC II declenche aussi TOUS les boutons qui ont la meme note, sur
+  toutes les pages, et plante avec les 11 entrees MIDI du v1. Donc 1 seule entree : port virtuel
+  "SweetLight2-IN" (param.ini MIDIINDEVICE_0), ou le pont recopie l'APC40 en mettant les pads (notes
+  0-39) sur CANAL = n° de la page active ; faders et boutons de page passent tels quels.
+  Port virtuel "SweetLight2-LED" = sortie MIDI
   de TLC II (param.ini MIDIOUTDEVICE_0), LED de chaque bouton recue sur CANAL = n° de page
   (tools/convert_tlc2_show.py). Pages et couleurs de repos lues dans le projet Boards du show actif.
   TLC II n'envoie une LED qu'au changement d'etat : le programme retient l'etat des pads de chaque
@@ -95,6 +98,7 @@ CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pages.js
 OLD_CONFIG_PATH = os.path.expanduser("~/.apc40_bridge_state.json")
 TLC2_DIR = os.path.expanduser("~/TheLightingController_II")
 TLC2_LED_PORT = "SweetLight2-LED"
+TLC2_IN_PORT = "SweetLight2-IN"
 
 try:
     import rtmidi
@@ -156,6 +160,8 @@ class State:
         self.mode = "v1"           # "v1" = pont Sweetlight, "v2" = LED TheLightingController II
         self.led_in = None         # v2 : port virtuel recevant les LED de TLC II
         self.v2_boards = None      # v2 : projet Boards lu
+        self.v2_out = None         # v2 : port virtuel vers lequel TLC II ecoute l'APC40
+        self.v2_held = {}          # v2 : note -> page de son note on (le note off doit y retourner)
         self.pages = []            # [{"name":..., "device":int, "note":int, "channel":int,
                                     #   "to_sw":MidiOut, "from_sw":MidiIn}]
         self.current_page = 0      # index dans self.pages
@@ -308,6 +314,25 @@ def setup_v2():
     ST.led_in.open_virtual_port(TLC2_LED_PORT)
     ST.led_in.set_callback(on_tlc2)
     log.info('Port virtuel "%s" ouvert (= sortie MIDI de TLC II)', TLC2_LED_PORT)
+    ST.v2_out = rtmidi.MidiOut()
+    ST.v2_out.open_virtual_port(TLC2_IN_PORT)
+    log.info('Port virtuel "%s" ouvert (= entree MIDI de TLC II)', TLC2_IN_PORT)
+
+
+def v2_forward(msg):
+    """Recopie un message de l'APC40 vers TLC II ; pads : canal = page active, et le note off suit son
+    note on meme si la page a change entre-temps. Appeler avec `lock` tenu."""
+    if ST.v2_out is None:
+        return
+    status = msg[0] & 0xF0
+    if status in (0x90, 0x80) and len(msg) > 2 and GRID_NOTE_MIN <= msg[1] <= GRID_NOTE_MAX:
+        note = msg[1]
+        if status == 0x90 and msg[2] > 0:
+            page = ST.v2_held[note] = ST.current_page
+        else:
+            page = ST.v2_held.pop(note, ST.current_page)
+        msg = [status | (page & 0x0F)] + list(msg[1:])
+    ST.v2_out.send_message(list(msg))
 
 
 def on_tlc2(event, _data=None):
@@ -505,15 +530,21 @@ def _on_physical(event):
             log.info("Page active : %s", ST.pages[matched_switch]["name"])
             send_switch_leds()
             refresh_grid()
+            if ST.mode == "v2":
+                v2_forward(msg)
         elif status in (0x90, 0x80) and note is not None and GRID_NOTE_MIN <= note <= GRID_NOTE_MAX:
             name = ST.pages[ST.current_page]["name"] if ST.pages else "?"
             ST.log("apc40->page", name, msg)
-            if ST.pages and "to_sw" in ST.pages[ST.current_page]:  # v2 : TLC II ecoute l'APC40 en direct
+            if ST.mode == "v2":
+                v2_forward(msg)
+            elif ST.pages:
                 ST.pages[ST.current_page]["to_sw"].send_message(msg)
         else:
             # Faders (CC) et tout le reste : deja recus directement par Sweetlight depuis l'APC40
-            # reel, rien a faire.
+            # reel, rien a faire (v2 : TLC II n'ecoute que le port virtuel, on recopie).
             ST.log("apc40->observe", "Global (reel)", msg)
+            if ST.mode == "v2":
+                v2_forward(msg)
 
 
 def apc_watcher(needle, poll_interval=4):

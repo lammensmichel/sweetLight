@@ -2,7 +2,7 @@
 """Verifie la configuration TheLightingController II (show converti + MIDI + LED APC40).
 
 Controles hors ligne (pas besoin de l'APC40 ni de l'appli) :
-  - param.ini : entree APC40, sortie SweetLight2-LED, show actif
+  - param.ini : entree SweetLight2-IN, sortie SweetLight2-LED, show actif
   - patch : modeles presents, adresses DMX sans chevauchement, ids uniques
   - Generator : XML valide, machines du patch, canaux existant dans le modele de chaque machine
   - Boards : scene de chaque bouton presente, ids uniques, notes MIDI uniques par page et dans la
@@ -38,8 +38,8 @@ def check_param():
     ini = open(f'{ROOT}/param.ini', encoding='utf-8').read()
     d = dict(l.split('=', 1) for l in ini.splitlines() if '=' in l)
     print(f"param.ini : entree={d.get('MIDIINDEVICE_0')} sortie={d.get('MIDIOUTDEVICE_0')} show={d.get('PROJECT')}")
-    if d.get('MIDIINDEVICE_0') != 'APC40 mkII':
-        err('param.ini : MIDIINDEVICE_0 doit etre "APC40 mkII"')
+    if d.get('MIDIINDEVICE_0') != 'SweetLight2-IN':
+        err('param.ini : MIDIINDEVICE_0 doit etre "SweetLight2-IN" (pads par page via bridge.py, mode v2)')
     if d.get('MIDIOUTDEVICE_0') != 'SweetLight2-LED':
         err('param.ini : MIDIOUTDEVICE_0 doit etre "SweetLight2-LED" (LED par page via bridge.py, mode v2)')
     n_in = sum(1 for k in d if k.startswith('MIDIINDEVICE_'))
@@ -145,6 +145,8 @@ def check_boards(fixtures, projects):
                 for mt in it.findall('MidiTrigger'):
                     if mt.get('command') == '9':
                         notes[(mt.get('channel'), mt.get('data1'))] += 1
+                        if int(mt.get('data1')) < 40 and mt.get('channel') != str(idx):
+                            err(f'{pname} {it.get("name")} : pad sur canal {mt.get("channel")} (page = {idx})')
                         if mt.get('control') != '0':
                             warn(f'{pname} {it.get("name")} : control={mt.get("control")} (0 attendu)')
                 for mo in it.findall('MidiOut'):
