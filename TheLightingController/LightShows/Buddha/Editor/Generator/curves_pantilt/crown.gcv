@@ -1,0 +1,16 @@
+[Curve]
+Transition=1
+Duration=100
+Shift=0
+Point_0=0,32768
+Point_1=5958,40153
+Point_2=11915,46940
+Point_3=17873,52579
+Point_4=23831,56613
+Point_5=29789,58715
+Point_6=35746,58715
+Point_7=41704,56613
+Point_8=47662,52579
+Point_9=53620,46940
+Point_10=59577,40153
+Point_11=65535,32768

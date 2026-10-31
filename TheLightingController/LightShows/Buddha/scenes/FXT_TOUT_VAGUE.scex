@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1793000001" name="minibeamstpotled" model="minibeamstpotled"/>
+    <Fixture id="1793000002" name="minibeamstpotled #2" model="minibeamstpotled"/>
+    <Fixture id="1793000003" name="minibeamstpotled #3" model="minibeamstpotled"/>
+    <Fixture id="1793000004" name="minibeamstpotled #4" model="minibeamstpotled"/>
+    <Fixture id="1793000005" name="minibeamstpotled #5" model="minibeamstpotled"/>
+    <Fixture id="1793000006" name="minibeamstpotled #6" model="minibeamstpotled"/>
+    <Fixture id="1793000007" name="minibeamstpotled #7" model="minibeamstpotled"/>
+    <Fixture id="1793000008" name="minibeamstpotled #8" model="minibeamstpotled"/>
+    <Fixture id="1793000009" name="minibeamstpotled #9" model="minibeamstpotled"/>
+    <Fixture id="1793000010" name="minibeamstpotled #10" model="minibeamstpotled"/>
+  </Fixtures>
+  <Steps>
+    <Step length="120">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="128" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="202" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="249" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="249" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="202" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="128" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="53" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="6" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="6" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="53" fade="1"/>
+      </Fixture>
+    </Step>
+    <Step length="120">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="191" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="244" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="252" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="213" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="141" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="64" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="11" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="3" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="42" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="114" fade="1"/>
+      </Fixture>
+    </Step>
+    <Step length="120">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="238" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="254" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="222" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="154" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="76" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="17" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="1" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="33" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="101" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="179" fade="1"/>
+      </Fixture>
+    </Step>
+    <Step length="120">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="255" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="231" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="167" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="88" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="24" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="0" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="24" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="88" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="167" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="231" fade="1"/>
+      </Fixture>
+    </Step>
+    <Step length="120">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="238" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="179" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="101" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="33" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="1" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="17" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="76" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="154" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="222" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="254" fade="1"/>
+      </Fixture>
+    </Step>
+    <Step length="120">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="191" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="114" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="42" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="3" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="11" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="64" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="141" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="213" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="252" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="244" fade="1"/>
+      </Fixture>
+    </Step>
+    <Step length="120">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="128" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="53" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="6" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="6" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="53" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="127" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="202" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="249" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="249" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="202" fade="1"/>
+      </Fixture>
+    </Step>
+    <Step length="120">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="64" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="11" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="3" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="42" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="114" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="191" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="244" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="252" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="213" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="141" fade="1"/>
+      </Fixture>
+    </Step>
+    <Step length="120">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="17" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="1" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="33" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="101" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="179" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="238" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="254" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="222" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="154" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="76" fade="1"/>
+      </Fixture>
+    </Step>
+    <Step length="120">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="0" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="24" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="88" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="167" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="231" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="255" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="231" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="167" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="88" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="24" fade="1"/>
+      </Fixture>
+    </Step>
+    <Step length="120">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="17" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="76" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="154" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="222" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="254" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="238" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="179" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="101" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="33" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="1" fade="1"/>
+      </Fixture>
+    </Step>
+    <Step length="120">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="64" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="141" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="213" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="252" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="244" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="191" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="114" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="42" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="3" fade="1"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="11" fade="1"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>

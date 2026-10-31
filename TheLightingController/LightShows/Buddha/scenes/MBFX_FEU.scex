@@ -1,0 +1,642 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1793000001" name="minibeamstpotled" model="minibeamstpotled"/>
+    <Fixture id="1793000002" name="minibeamstpotled #2" model="minibeamstpotled"/>
+    <Fixture id="1793000003" name="minibeamstpotled #3" model="minibeamstpotled"/>
+    <Fixture id="1793000004" name="minibeamstpotled #4" model="minibeamstpotled"/>
+    <Fixture id="1793000005" name="minibeamstpotled #5" model="minibeamstpotled"/>
+    <Fixture id="1793000006" name="minibeamstpotled #6" model="minibeamstpotled"/>
+    <Fixture id="1793000007" name="minibeamstpotled #7" model="minibeamstpotled"/>
+    <Fixture id="1793000008" name="minibeamstpotled #8" model="minibeamstpotled"/>
+    <Fixture id="1793000009" name="minibeamstpotled #9" model="minibeamstpotled"/>
+    <Fixture id="1793000010" name="minibeamstpotled #10" model="minibeamstpotled"/>
+  </Fixtures>
+  <Steps>
+    <Step length="110">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="131" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="250" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="216" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="136" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="164" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="235" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="232" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="133" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="167" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="168" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="222" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="186" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="216" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="181" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="246" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="216" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="130" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="254" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="166" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="152" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="231" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="140" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="146" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="132" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="165" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="181" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="208" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="145" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="147" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="236" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="205" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="181" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="212" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="221" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="150" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="235" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="121" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="251" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="237" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="222" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="158" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="154" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="249" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="227" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="210" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="254" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="178" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="131" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="220" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="194" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="154" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="190" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="242" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="222" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="154" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="162" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="120" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="242" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="202" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="209" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="189" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="180" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="154" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="171" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="236" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="177" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="234" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="135" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="206" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="151" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="215" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="165" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="158" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="144" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="255" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="143" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="145" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="232" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="143" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="239" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="198" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="190" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="255" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="191" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="145" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="205" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="214" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="208" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="229" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="236" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="202" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="185" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="238" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="237" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="137" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="127" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="200" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="123" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="167" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="221" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="197" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="210" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="142" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="159" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="246" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="157" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="185" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="131" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="233" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="169" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="110">
+      <Fixture id="1793000001">
+        <Channel index="5" name="dimmer" value="145" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000002">
+        <Channel index="5" name="dimmer" value="150" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000003">
+        <Channel index="5" name="dimmer" value="150" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000004">
+        <Channel index="5" name="dimmer" value="219" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000005">
+        <Channel index="5" name="dimmer" value="181" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000006">
+        <Channel index="5" name="dimmer" value="128" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000007">
+        <Channel index="5" name="dimmer" value="222" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000008">
+        <Channel index="5" name="dimmer" value="168" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000009">
+        <Channel index="5" name="dimmer" value="157" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+      <Fixture id="1793000010">
+        <Channel index="5" name="dimmer" value="139" fade="1"/>
+        <Channel index="7" name="rainbow_color" value="28"/>
+        <Channel index="8" name="gobo" value="0"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>
