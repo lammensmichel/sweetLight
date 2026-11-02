@@ -1,0 +1,12 @@
+[Curve]
+Transition=1
+Duration=100
+Shift=0
+Point_0=0,13107
+Point_1=16384,52428
+Point_2=32768,13107
+Point_3=49151,52428
+Point_4=65535,13107
+Point_5=49151,52428
+Point_6=32768,13107
+Point_7=16384,52428
