@@ -101,6 +101,10 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   TLC II (`TheLightingController_II/LightShows/Buddha`). **Changer le rig = bloc CONFIG en haut du script** (nombre, adresses,
   fiche, rôles de canaux, valeurs DMX) puis relancer : tout est recalculé, ⚠️ retouches faites dans l'appli écrasées (v1 : gardées
   dans l'historique git du show). Ne change jamais le show actif ; refuse si le logiciel est ouvert sur Buddha.
+- **Show BadBoy** (`tools/new_badboy.py`) : PRG Bad Boy seules sur l'univers 1 (`NB_BADBOY` = 7 par défaut, adresses 1…253 ;
+  12 max, 42 canaux chacune), sans Art-Net forcé. Copie la page BAD BOY de Generaliste et ses scènes/mouvements `BB_*` (machines
+  en trop retirées), écrite en v1 (`LightShows/BadBoy`) puis convertie en TLC II (3 pages : BAD BOY, BB COULEURS, BB EFFETS).
+  Relancer pour reprendre les modifs de Generaliste ; ⚠️ retouches faites dans l'appli écrasées. Ne change jamais le show actif.
 - **Migration vers TheLightingController II** (`/Applications/TheLightingController_II`, shows dans
   `~/TheLightingController_II/LightShows/`, format XML different, aucun import de l'ancien format) :
   `tools/convert_tlc2.py [show_v1] [show_v2]` convertit le **patch + fiches machines** (`fixtures.ini` +
