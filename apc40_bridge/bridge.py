@@ -152,6 +152,9 @@ APC_PALETTE = [
 ]
 
 lock = threading.Lock()
+# Les ports virtuels sont recrees a chaque demarrage : un logiciel deja ouvert reste branche sur les
+# anciens (constate avec grandMA3 le 2026-11-10) -> heure affichee dans l'interface.
+STARTED = time.strftime("%d/%m a %H:%M:%S")
 
 
 class State:
@@ -768,6 +771,7 @@ body.v2 #pages tbody{pointer-events:none}
 #vextra .bar .btn{min-width:58px}
 </style></head><body>
 <h1>APC40 Bridge - SweetLight <span id="apcstatus">...</span></h1>
+<div id="started" style="font-size:12px;color:#fb3;margin:-6px 0 12px"></div>
 <div id="modebox"><b>Logiciel :</b>
 <label><input type="radio" name="mode" value="v1" onchange="setMode('v1')"> TheLightingController v1 / Sweetlight</label>
 <label><input type="radio" name="mode" value="v2" onchange="setMode('v2')"> TheLightingController II</label>
@@ -864,6 +868,8 @@ async function refresh(){
   if(!s.watcher_ok){ st.textContent = 'Surveillance de l\\'APC40 bloquee - relance start.command'; st.className='ko'; }
   else if(s.apc_connected){ st.textContent = 'APC40 connecte (' + s.apc_port_name + ')'; st.className='ok'; }
   else { st.textContent = 'APC40 non detecte - branche-le et attends quelques secondes (l\\'APC40 virtuel ci-dessous marche sans)'; st.className='ko'; }
+  $('started').textContent = 'Pont demarre le ' + s.started + ' : si le logiciel de lumiere (TLC II, grandMA3...) tournait deja avant, ' +
+    'il ecoute encore les anciens ports SweetLight2-IN / -LED -> re-selectionne-les dans ses reglages MIDI (ou relance-le).';
   renderVirtual(s);
   // Ne reconstruit le tableau que s'il a change, et jamais pendant qu'on tape dans une case
   // (sinon la saisie est effacee toutes les 500 ms).
@@ -1138,6 +1144,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({
                     "grid": grid, "labels": labels, "faders": ST.faders,
                     "watcher_ok": time.time() - ST.watcher_beat < 30,
+                    "started": STARTED,
                     "mode": ST.mode,
                     "current_page": ST.current_page,
                     "pages": [{"name": p["name"], "device": p["device"], "note": p["note"],
