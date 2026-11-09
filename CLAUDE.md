@@ -83,6 +83,9 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   LED et noms des boutons de la page active, faders du projet Boards (v2) ; un clic = `POST /virtual/press`
   (`/virtual/cc`) traité exactement comme un message de l'APC40 physique. En v1, boutons de page et faders
   virtuels ne changent que le routage du pont (Sweetlight les lit sur l'APC40 réel).
+  **Bus IAC** : si des bus IAC nommés `SweetLight2-IN` / `SweetLight2-LED` existent (Configuration audio et MIDI > IAC Driver),
+  le mode v2 les utilise à la place de ses ports virtuels → TLC II / grandMA3 restent branchés quand le pont redémarre
+  (sinon : re-sélectionner les ports dans le logiciel après chaque relance du pont ou changement de mode).
   ⚠️ `HTML` est une chaîne Python non brute : une apostrophe JS s'écrit `\\'` (un `\'` casse tout le script de la page).
 - **Show Generaliste — scripts additifs** (`tools/add_*.py`) : `add_badboy.py` (page BAD BOY + patch des 14
   Bad Boy en Art-Net, univers 2-3) et `add_shehds.py` (6 lyres SHEHDS en **miroir** des lyres Ali Express,

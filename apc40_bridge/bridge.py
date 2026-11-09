@@ -179,6 +179,7 @@ class State:
         self.learn = None              # {"target": idx|"new", "since": time.time()}
         self.learn_result = None       # {"target":..., "note":..., "channel":..., "id": n}
         self.watcher_beat = 0.0        # dernier tour du thread de surveillance de l'APC40
+        self.iac = False               # v2 : ports = bus IAC (survivent aux relances du pont)
         self.faders = []               # v2 : [{"name", "channel" (1-16), "cc"}] du projet Boards (APC40 virtuel)
 
     def log(self, direction, dev_name, msg):
@@ -328,13 +329,28 @@ def setup_v2():
                  ", ".join(p["name"] for p in ST.pages))
     except Exception:
         log.exception("Projet Boards de TLC II illisible : aucune page, pads pilotes par les seuls retours de TLC II")
-    ST.led_in = rtmidi.MidiIn()
-    ST.led_in.open_virtual_port(TLC2_LED_PORT)
+    ST.led_in = open_v2_port(rtmidi.MidiIn(), TLC2_LED_PORT, "sortie MIDI de TLC II / grandMA3")
+    ST.led_in.ignore_types(sysex=False, timing=False, active_sense=False)
     ST.led_in.set_callback(on_tlc2)
-    log.info('Port virtuel "%s" ouvert (= sortie MIDI de TLC II)', TLC2_LED_PORT)
-    ST.v2_out = rtmidi.MidiOut()
-    ST.v2_out.open_virtual_port(TLC2_IN_PORT)
-    log.info('Port virtuel "%s" ouvert (= entree MIDI de TLC II)', TLC2_IN_PORT)
+    ST.v2_out = open_v2_port(rtmidi.MidiOut(), TLC2_IN_PORT, "entree MIDI de TLC II / grandMA3")
+
+
+def open_v2_port(handle, name, role):
+    """Bus IAC de macOS nomme `name` s'il existe (Configuration audio et MIDI > IAC Driver) : il
+    appartient au systeme et survit aux relances du pont, donc TLC II / grandMA3 restent branches.
+    Sinon port virtuel du pont : recree a chaque relance, et un logiciel deja ouvert reste sur
+    l'ancien (grandMA3 ne declenchait plus apres une relance, 2026-11-10)."""
+    ports = list_ports(type(handle))
+    for i, p in enumerate(ports):
+        if "IAC" in p and name.lower() in p.lower():
+            handle.open_port(i)
+            log.info('Bus IAC "%s" ouvert (= %s) : survit aux relances du pont', p, role)
+            ST.iac = True
+            return handle
+    handle.open_virtual_port(name)
+    log.warning('Port virtuel "%s" ouvert (= %s). Pas de bus IAC "%s" : apres chaque relance du pont, '
+                're-selectionner ce port dans le logiciel de lumiere.', name, role, name)
+    return handle
 
 
 def v2_forward(msg):
@@ -868,7 +884,7 @@ async function refresh(){
   if(!s.watcher_ok){ st.textContent = 'Surveillance de l\\'APC40 bloquee - relance start.command'; st.className='ko'; }
   else if(s.apc_connected){ st.textContent = 'APC40 connecte (' + s.apc_port_name + ')'; st.className='ok'; }
   else { st.textContent = 'APC40 non detecte - branche-le et attends quelques secondes (l\\'APC40 virtuel ci-dessous marche sans)'; st.className='ko'; }
-  $('started').textContent = 'Pont demarre le ' + s.started + ' : si le logiciel de lumiere (TLC II, grandMA3...) tournait deja avant, ' +
+  $('started').textContent = s.iac ? '' : 'Pont demarre le ' + s.started + ' : si le logiciel de lumiere (TLC II, grandMA3...) tournait deja avant, ' +
     'il ecoute encore les anciens ports SweetLight2-IN / -LED -> re-selectionne-les dans ses reglages MIDI (ou relance-le).';
   renderVirtual(s);
   // Ne reconstruit le tableau que s'il a change, et jamais pendant qu'on tape dans une case
@@ -1144,7 +1160,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({
                     "grid": grid, "labels": labels, "faders": ST.faders,
                     "watcher_ok": time.time() - ST.watcher_beat < 30,
-                    "started": STARTED,
+                    "started": STARTED, "iac": ST.iac,
                     "mode": ST.mode,
                     "current_page": ST.current_page,
                     "pages": [{"name": p["name"], "device": p["device"], "note": p["note"],
