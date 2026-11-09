@@ -175,6 +175,8 @@ class State:
         # (index de page, ou "new" = ligne d'ajout) ; learn_result = dernier appui appris.
         self.learn = None              # {"target": idx|"new", "since": time.time()}
         self.learn_result = None       # {"target":..., "note":..., "channel":..., "id": n}
+        self.watcher_beat = 0.0        # dernier tour du thread de surveillance de l'APC40
+        self.faders = []               # v2 : [{"name", "channel" (1-16), "cc"}] du projet Boards (APC40 virtuel)
 
     def log(self, direction, dev_name, msg):
         note = msg[1] if len(msg) > 1 else None
@@ -300,11 +302,24 @@ def setup_v2():
                     "device": 0, "note": note, "channel": ch,
                     "data_on": ref.get("data_on", 1 if note == 52 else 21),
                     "data_off": ref.get("data_off", 0), "led_cache": {}}
+            page["labels"] = {}
             if k <= len(page_nodes):
                 for mo in page_nodes[k - 1].iter("MidiOut"):
                     n, off = int(mo.get("data1")), int(mo.get("data2Off"))
                     if GRID_NOTE_MIN <= n <= GRID_NOTE_MAX and off >= 0:
                         page["led_cache"][n] = [0x90, n, off]
+                # noms des boutons, pour les pads de l'APC40 virtuel
+                for item in page_nodes[k - 1].iter("Item"):
+                    for t in item.findall("MidiTrigger"):
+                        if t.get("command") == "9" and GRID_NOTE_MIN <= int(t.get("data1", -1)) <= GRID_NOTE_MAX:
+                            page["labels"][int(t.get("data1"))] = item.get("name", "")
+                # faders (CC) : un curseur par (canal, CC) dans l'APC40 virtuel
+                for item in page_nodes[k - 1].iter("Item"):
+                    for t in item.findall("MidiTrigger"):
+                        if t.get("command") == "11":
+                            ch, cc = int(t.get("channel", 0)) + 1, int(t.get("data1", 0))
+                            if not any(f["channel"] == ch and f["cc"] == cc for f in ST.faders):
+                                ST.faders.append({"name": item.get("name", ""), "channel": ch, "cc": cc})
             ST.pages.append(page)
         log.info("Mode v2 : %d pages lues dans %s : %s", len(ST.pages), ST.v2_boards,
                  ", ".join(p["name"] for p in ST.pages))
@@ -409,6 +424,7 @@ def remove_page(idx):
 # couleur d'une LED que quand le bouton change d'etat ; sans ca, une page jamais touchee depuis le
 # demarrage du pont restait noire sur l'APC40 (constate sur la page COULEUR+).
 LED_DEFAULTS = {}          # device MIDI Sweetlight -> {note: [status, note, data_off]}
+PAD_LABELS = {}            # device MIDI Sweetlight -> {note: titre du bouton} (APC40 virtuel)
 _LED_SRC = {"path": None, "mtime": None}
 
 
@@ -437,9 +453,17 @@ def load_led_defaults():
         return
     import re
     text = open(path, encoding="utf-8-sig", errors="replace").read()
-    defaults = {}
+    defaults, labels = {}, {}
     for body in re.findall(r"(?ms)^\[page\d+_button\d+\]\n(.*?)(?=^\[|\Z)", text):
         kv = dict(re.findall(r"(?m)^(\w+) = (.*)$", body))
+        try:   # nom du bouton, pour les pads de l'APC40 virtuel
+            if kv.get("trigger_midi_type", "0") == "0":
+                n = int(kv["trigger_midi_note"])
+                if GRID_NOTE_MIN <= n <= GRID_NOTE_MAX:
+                    labels.setdefault(int(kv["trigger_midi_device"]), {})[n] = (
+                        kv.get("title") or kv.get("name", "").rsplit(".", 1)[0])
+        except (KeyError, ValueError):
+            pass
         try:
             if kv.get("trigger_midiout_type", "0") != "0":
                 continue                       # LED pilotee en CC (fader...) : pas une case de la grille
@@ -451,6 +475,7 @@ def load_led_defaults():
             defaults.setdefault(dev, {})[note] = [0x90 | ((ch - 1) & 0x0F), note, off & 0x7F]
     with lock:
         LED_DEFAULTS.clear(); LED_DEFAULTS.update(defaults)
+        PAD_LABELS.clear(); PAD_LABELS.update(labels)
         _LED_SRC.update(path=path, mtime=mtime)
         refresh_grid()
     log.info("LED de repos lues dans %s : %s", path,
@@ -468,6 +493,27 @@ def refresh_grid():
     base = LED_DEFAULTS.get(p.get("sl_device", p["device"]), {})
     for n in range(GRID_NOTE_MIN, GRID_NOTE_MAX + 1):
         ST.real_out.send_message(p["led_cache"].get(n) or base.get(n) or [0x90, n, 0])
+
+
+def page_view(p):
+    """Couleur (velocity APC) et nom des 40 pads d'une page, comme sur l'APC40 physique (meme
+    logique que refresh_grid). Appeler avec `lock` tenu."""
+    dev = p.get("sl_device", p["device"])
+    base = LED_DEFAULTS.get(dev, {})
+    grid = []
+    for n in range(GRID_NOTE_MIN, GRID_NOTE_MAX + 1):
+        m = p["led_cache"].get(n) or base.get(n)
+        grid.append(0 if not m or len(m) < 3 or m[0] & 0xF0 == 0x80 else m[2])
+    labels = p.get("labels") or PAD_LABELS.get(dev, {})
+    return grid, {str(n): t for n, t in labels.items()}
+
+
+def virtual_press(msg):
+    """Appui simule depuis l'APC40 virtuel de l'interface web : traite exactement comme un message
+    venant de l'APC40 physique (routage vers la page active, changement de page, Apprendre...)."""
+    with lock:
+        ST.log("web->pont", "APC40 virtuel", msg)
+    _on_physical((msg, 0.0))
 
 
 def send_switch_leds():
@@ -547,62 +593,91 @@ def _on_physical(event):
                 v2_forward(msg)
 
 
+def list_ports(cls, tries=5):
+    """Liste des ports MIDI. Un port qui disparait PENDANT la lecture (TLC II / Sweetlight qui se
+    ferme, APC40 debranche) fait lever InvalidPortError a rtmidi : on relit quelques fois."""
+    for i in range(tries):
+        try:
+            return cls().get_ports()
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(0.3)
+
+
 def apc_watcher(needle, poll_interval=4):
     """Tourne en permanence dans un thread a part : cherche/ouvre l'APC40 physique, et redetecte
     une deconnexion/reconnexion (rtmidi ne notifie pas les branchements/debranchements - on
     reinterroge periodiquement la liste des ports). Ne fait jamais sys.exit() : le serveur web doit
-    rester joignable meme si l'APC40 n'est jamais trouve (LaunchAgent + interface de supervision)."""
+    rester joignable meme si l'APC40 n'est jamais trouve (LaunchAgent + interface de supervision).
+    Une erreur pendant un tour est journalisee puis on recommence au tour suivant : avant, une
+    InvalidPortError (port disparu pendant la lecture) tuait ce thread et l'APC40 n'etait plus
+    jamais reconnecte, alors que l'interface web restait en ligne (constate 3 fois en octobre-novembre)."""
     first = True
+    last_err = None
     while True:
-        probe_in, probe_out = rtmidi.MidiIn(), rtmidi.MidiOut()
-        in_ports, out_ports = probe_in.get_ports(), probe_out.get_ports()
-        ii, oi = find_port(in_ports, needle), find_port(out_ports, needle)
-        if first:
-            log.info("Ports MIDI vus au demarrage - entrees : %s | sorties : %s", in_ports or "aucune", out_ports or "aucune")
-            if ii is None or oi is None:
-                log.warning("APC40 introuvable (recherche de '%s' dans les noms ci-dessus) : branche-le, "
-                            "le pont le detecte tout seul (verification toutes les %d s).", needle, poll_interval)
-            first = False
-        with lock:
-            was_connected = ST.apc_connected
-        if ii is not None and oi is not None:
-            if not was_connected:
-                try:
-                    real_in = rtmidi.MidiIn()
-                    real_in.open_port(ii)
-                    real_in.ignore_types(sysex=False, timing=False, active_sense=False)
-                    real_in.set_callback(on_physical)
-                    real_out = rtmidi.MidiOut()
-                    real_out.open_port(oi)
-                    with lock:
-                        ST.real_in, ST.real_out = real_in, real_out
-                        ST.apc_connected = True
-                        ST.apc_port_name = in_ports[ii]
-                        send_switch_leds()
-                        refresh_grid()
-                    log.info("APC40 connecte : entree '%s', sortie '%s'", in_ports[ii], out_ports[oi])
-                except Exception:
-                    log.exception("Impossible d'ouvrir l'APC40 ('%s') - un autre logiciel l'utilise-t-il en "
-                                  "exclusivite ? Nouvel essai dans %d s.", in_ports[ii], poll_interval)
-        else:
-            if was_connected:
-                log.warning("APC40 deconnecte (debranche ?) - en attente de rebranchement.")
-                with lock:
-                    old_in, old_out = ST.real_in, ST.real_out
-                    ST.real_in = ST.real_out = None
-                    ST.apc_connected = False
-                    ST.apc_port_name = None
-                for h in (old_in, old_out):
-                    try:
-                        if h: h.close_port()
-                    except Exception:
-                        pass
+        ST.watcher_beat = time.time()
         try:
-            if ST.mode == "v1":
-                load_led_defaults()    # relit live.ini s'il a change (Sweetlight l'a enregistre)
-        except Exception:
-            log.exception("Lecture des LED de repos dans le show Sweetlight impossible :")
+            _watch_once(needle, poll_interval, first)
+            first = False
+            if last_err:
+                log.info("Surveillance de l'APC40 retablie.")
+            last_err = None
+        except Exception as e:
+            if repr(e) != last_err:   # pas la meme trace toutes les 4 s
+                log.exception("Erreur pendant la surveillance de l'APC40 (nouvel essai dans %d s) :", poll_interval)
+            last_err = repr(e)
         time.sleep(poll_interval)
+
+
+def _watch_once(needle, poll_interval, first):
+    in_ports, out_ports = list_ports(rtmidi.MidiIn), list_ports(rtmidi.MidiOut)
+    ii, oi = find_port(in_ports, needle), find_port(out_ports, needle)
+    if first:
+        log.info("Ports MIDI vus au demarrage - entrees : %s | sorties : %s", in_ports or "aucune", out_ports or "aucune")
+        if ii is None or oi is None:
+            log.warning("APC40 introuvable (recherche de '%s' dans les noms ci-dessus) : branche-le, "
+                        "le pont le detecte tout seul (verification toutes les %d s).", needle, poll_interval)
+        first = False
+    with lock:
+        was_connected = ST.apc_connected
+    if ii is not None and oi is not None:
+        if not was_connected:
+            try:
+                real_in = rtmidi.MidiIn()
+                real_in.open_port(ii)
+                real_in.ignore_types(sysex=False, timing=False, active_sense=False)
+                real_in.set_callback(on_physical)
+                real_out = rtmidi.MidiOut()
+                real_out.open_port(oi)
+                with lock:
+                    ST.real_in, ST.real_out = real_in, real_out
+                    ST.apc_connected = True
+                    ST.apc_port_name = in_ports[ii]
+                    send_switch_leds()
+                    refresh_grid()
+                log.info("APC40 connecte : entree '%s', sortie '%s'", in_ports[ii], out_ports[oi])
+            except Exception:
+                log.exception("Impossible d'ouvrir l'APC40 ('%s') - un autre logiciel l'utilise-t-il en "
+                              "exclusivite ? Nouvel essai dans %d s.", in_ports[ii], poll_interval)
+    else:
+        if was_connected:
+            log.warning("APC40 deconnecte (debranche ?) - en attente de rebranchement.")
+            with lock:
+                old_in, old_out = ST.real_in, ST.real_out
+                ST.real_in = ST.real_out = None
+                ST.apc_connected = False
+                ST.apc_port_name = None
+            for h in (old_in, old_out):
+                try:
+                    if h: h.close_port()
+                except Exception:
+                    pass
+    try:
+        if ST.mode == "v1":
+            load_led_defaults()    # relit live.ini s'il a change (Sweetlight l'a enregistre)
+    except Exception:
+        log.exception("Lecture des LED de repos dans le show Sweetlight impossible :")
 
 
 # ===================== Serveur web =====================
@@ -665,12 +740,28 @@ tfoot td.hint{font-size:12px;color:#888;padding-top:2px}
 #modeinfo{font-size:12px;color:#fb3}
 body.v2 #pages tfoot,body.v2 #pages td.acts,body.v2 #pages th:last-child,body.v2 #pages td.dev,body.v2 #pages th:nth-child(3){display:none}
 body.v2 #pages tbody{pointer-events:none}
+#vbox{margin:0 0 16px}
+#vbox h2 span{font-weight:400;color:#7f7;margin-left:6px}
+#vapc{display:grid;grid-template-columns:repeat(8,minmax(0,1fr)) minmax(0,.8fr);gap:6px;max-width:760px;user-select:none;-webkit-user-select:none}
+.pad{aspect-ratio:1.35;border-radius:6px;background:#000;border:1px solid #333;display:flex;align-items:center;justify-content:center;
+  text-align:center;font-size:10px;line-height:1.15;padding:3px;box-sizing:border-box;overflow:hidden;word-break:break-word;cursor:pointer;touch-action:none;transition:transform .05s}
+.pad.down{transform:scale(.92);outline:2px solid #fff}
+.pad.side{border-radius:50%;aspect-ratio:1;max-width:46px;justify-self:center;align-self:center;width:100%;font-size:0}
+.pad.stop{aspect-ratio:2.2;margin-top:8px;font-size:10px}
+.pad.pg{border-color:#888}
+.pad.blink{animation:pulse .6s infinite}
+#vfaders{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;max-width:760px}
+#vfaders label{display:flex;flex-direction:column;font-size:12px;color:#bbb;gap:4px;min-width:140px;flex:1}
+#vfaders input{padding:0;accent-color:#2a6}
+#vhint{font-size:12px;color:#888;margin-top:10px;max-width:760px}
 </style></head><body>
 <h1>APC40 Bridge - SweetLight <span id="apcstatus">...</span></h1>
 <div id="modebox"><b>Logiciel :</b>
 <label><input type="radio" name="mode" value="v1" onchange="setMode('v1')"> TheLightingController v1 / Sweetlight</label>
 <label><input type="radio" name="mode" value="v2" onchange="setMode('v2')"> TheLightingController II</label>
 <span id="modeinfo"></span></div>
+<div class="box" id="vbox"><h2>APC40 virtuel — page <span id="vpage"></span></h2>
+<div id="vapc"></div><div id="vfaders"></div><div id="vhint"></div></div>
 <div class="row">
 <div class="box">
 <h2>Pages</h2>
@@ -754,12 +845,14 @@ function esc(s){ const d = document.createElement('div'); d.textContent = s; ret
 async function refresh(){
   const r = await fetch('/state'); const s = await r.json();
   if(!modePending){ document.querySelectorAll('input[name=mode]').forEach(i => i.checked = i.value === s.mode); }
-  else if(s.mode === modePending){ modePending = null; $('modeinfo').textContent = 'Mode change : relance le logiciel de lumiere pour qu\'il retrouve ses ports MIDI.'; }
+  else if(s.mode === modePending){ modePending = null; $('modeinfo').textContent = 'Mode change : relance le logiciel de lumiere pour qu\\'il retrouve ses ports MIDI.'; }
   document.body.classList.toggle('v2', s.mode === 'v2');
   const st = $('apcstatus');
   apcConnected = s.apc_connected;
-  if(s.apc_connected){ st.textContent = 'APC40 connecte (' + s.apc_port_name + ')'; st.className='ok'; }
-  else { st.textContent = 'APC40 non detecte - branche-le et attends quelques secondes'; st.className='ko'; }
+  if(!s.watcher_ok){ st.textContent = 'Surveillance de l\\'APC40 bloquee - relance start.command'; st.className='ko'; }
+  else if(s.apc_connected){ st.textContent = 'APC40 connecte (' + s.apc_port_name + ')'; st.className='ok'; }
+  else { st.textContent = 'APC40 non detecte - branche-le et attends quelques secondes (l\\'APC40 virtuel ci-dessous marche sans)'; st.className='ko'; }
+  renderVirtual(s);
   // Ne reconstruit le tableau que s'il a change, et jamais pendant qu'on tape dans une case
   // (sinon la saisie est effacee toutes les 500 ms).
   const tb = document.querySelector('#pages tbody');
@@ -809,6 +902,83 @@ async function refresh(){
     d.textContent = `${e.t} [${e.device}] ${e.dir} ${e.kind} ch${e.channel} note=${e.note} val=${e.value}`;
     log.appendChild(d);
   });
+}
+// ---------- APC40 virtuel : meme disposition que l'APC40 mkII ----------
+// Grille : rangee du haut = notes 32-39 ... rangee du bas = 0-7 ; a droite Scene Launch 82-86 ;
+// dessous les 8 Clip Stop (note 52, canaux 1-8) et Stop All Clips (81).
+const vpads = [];
+function buildVirtual(){
+  const box = $('vapc');
+  const mk = (note, ch, cls) => {
+    const d = document.createElement('div');
+    d.className = 'pad ' + cls; d.dataset.note = note; d.dataset.ch = ch;
+    d.addEventListener('pointerdown', e => { e.preventDefault(); d.setPointerCapture(e.pointerId); d.classList.add('down'); vpress(note, ch, true); });
+    const up = () => { if(!d.classList.contains('down')) return; d.classList.remove('down'); vpress(note, ch, false); };
+    d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
+    d.addEventListener('contextmenu', e => e.preventDefault());
+    box.appendChild(d); vpads.push(d);
+  };
+  for(let r = 0; r < 5; r++){
+    for(let c = 0; c < 8; c++) mk((4 - r) * 8 + c, 1, 'grid');
+    mk(82 + r, 1, 'side');
+  }
+  for(let c = 0; c < 8; c++) mk(52, c + 1, 'stop');
+  mk(81, 1, 'stop');
+}
+function vpress(note, channel, on){
+  fetch('/virtual/press', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({note, channel, on})})
+    .then(() => setTimeout(() => refresh().catch(() => {}), 120)).catch(() => {});
+}
+const lum = hex => { const v = parseInt(hex, 16); return 0.3 * (v >> 16) + 0.59 * ((v >> 8) & 255) + 0.11 * (v & 255); };
+let fadersSig = '';
+function renderVirtual(s){
+  if(!vpads.length) buildVirtual();
+  const cur = s.pages[s.current_page];
+  $('vpage').textContent = cur ? cur.name : '-';
+  vpads.forEach(d => {
+    const note = +d.dataset.note, ch = +d.dataset.ch;
+    let vel = 0, label = '';
+    d.classList.remove('pg', 'blink');
+    if(note <= 39){ vel = s.grid[note] || 0; label = (s.labels[note] || '').replace(/_/g, ' '); }
+    else {
+      const i = s.pages.findIndex(p => p.note === note && p.channel === ch);
+      if(i >= 0){ const p = s.pages[i]; vel = i === s.current_page ? p.data_on : p.data_off; label = p.name; d.classList.add('pg'); }
+    }
+    let bg = '#000';
+    if(isRGB(note)) bg = '#' + (PAL[vel] || PAL[0])[0];
+    else if(vel > 0){ bg = '#e8a000'; if(vel === 2) d.classList.add('blink'); }
+    d.style.background = bg;
+    d.style.color = lum(bg.slice(1)) > 140 ? '#111' : '#ddd';
+    d.title = (label ? label + ' — ' : '') + 'note ' + note + ', canal ' + ch;
+    if(d.textContent !== label) d.textContent = label;
+  });
+  // Faders : ceux du projet Boards (v2) ; en v1 Sweetlight lit les faders directement sur l'APC40.
+  const sig = JSON.stringify(s.faders);
+  if(sig !== fadersSig){
+    fadersSig = sig;
+    $('vfaders').innerHTML = s.faders.map((f, i) =>
+      `<label>${esc(f.name)} <small>(canal ${f.channel}, CC${f.cc})</small><input type="range" min="0" max="127" value="0" data-i="${i}"></label>`).join('');
+    $('vfaders').querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => vcc(s.faders[+inp.dataset.i], +inp.value)));
+  }
+  $('vhint').textContent = s.mode === 'v2'
+    ? 'Clique (ou maintiens, pour les boutons flash) : c\\'est exactement comme appuyer sur l\\'APC40. Clip Stop / Scene Launch changent de page.'
+    : 'Clique (ou maintiens, pour les boutons flash) : les pads partent vers la page active comme depuis l\\'APC40. ' +
+      'Mode v1 : Sweetlight lit les boutons de page et les faders directement sur l\\'APC40 physique - un clic sur un bouton de page ' +
+      'change la page routee par le pont, mais pas l\\'onglet affiche par Sweetlight.';
+}
+// Faders : un seul envoi en vol, on envoie toujours la derniere valeur.
+const ccState = {};
+function vcc(f, value){
+  const k = f.channel + ':' + f.cc, st = ccState[k] || (ccState[k] = {busy: false, next: null});
+  st.next = value;
+  if(st.busy) return;
+  const send = () => {
+    if(st.next === null){ st.busy = false; return; }
+    const v = st.next; st.next = null; st.busy = true;
+    fetch('/virtual/cc', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({channel: f.channel, cc: f.cc, value: v})})
+      .catch(() => {}).finally(send);
+  };
+  send();
 }
 let modePending = null;
 async function setMode(mode){
@@ -888,7 +1058,10 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(body)
         elif self.path == '/state':
             with lock:
+                grid, labels = page_view(ST.pages[ST.current_page]) if ST.pages else ([0] * 40, {})
                 self._json({
+                    "grid": grid, "labels": labels, "faders": ST.faders,
+                    "watcher_ok": time.time() - ST.watcher_beat < 30,
                     "mode": ST.mode,
                     "current_page": ST.current_page,
                     "pages": [{"name": p["name"], "device": p["device"], "note": p["note"],
@@ -930,6 +1103,24 @@ class Handler(BaseHTTPRequestHandler):
                 return
             self._json({"ok": True, "changed": True})
             threading.Timer(0.3, restart_self).start()
+        elif self.path in ('/virtual/press', '/virtual/cc'):
+            # APC40 virtuel : {"note", "channel" (1-16), "on": bool} ou {"cc", "channel", "value"}
+            try:
+                ch = int(data.get("channel", 1))
+                if not 1 <= ch <= 16:
+                    raise ValueError
+                if self.path == '/virtual/press':
+                    note = int(data["note"])
+                    msg = [0x90 | (ch - 1), note, 127] if data.get("on") else [0x80 | (ch - 1), note, 0]
+                else:
+                    msg = [0xB0 | (ch - 1), int(data["cc"]), max(0, min(127, int(data["value"])))]
+                if not 0 <= msg[1] <= 127:
+                    raise ValueError
+            except (KeyError, TypeError, ValueError):
+                self.send_response(400); self.end_headers()
+                return
+            virtual_press(msg)
+            self.send_response(204); self.end_headers()   # pas de _json : pas de ligne de journal par appui
         elif self.path.startswith('/pages/') and ST.mode != "v1":
             self._json({"ok": False, "error": "pages du projet Boards en mode v2 : non modifiables ici"}, 409)
         elif self.path == '/pages/add':
@@ -1104,13 +1295,18 @@ def main():
 
     # Recherche/(re)connexion de l'APC40 en tache de fond, en boucle - jamais de sys.exit() ici :
     # le pont doit rester joignable (et pret a se brancher tout seul) meme sans l'APC40.
-    threading.Thread(target=apc_watcher, args=(args.needle,), daemon=True, name="apc40").start()
+    watcher = threading.Thread(target=apc_watcher, args=(args.needle,), daemon=True, name="apc40")
+    watcher.start()
 
     log.info("Pont actif (page active : %s).", ST.pages[0]["name"] if ST.pages else "aucune")
     pump = main_runloop_pump()
     try:
         while True:
             pump()
+            if not watcher.is_alive():
+                # filet de securite : sans ce thread, l'APC40 ne serait plus jamais (re)connecte
+                log.critical("Thread de surveillance de l'APC40 arrete : relance du pont.")
+                restart_self()
     except KeyboardInterrupt:
         log.info("Arret demande (Ctrl+C).")
 

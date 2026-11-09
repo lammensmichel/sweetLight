@@ -79,6 +79,11 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   (pages, réécrit par l'interface web http://localhost:8090), **`start.command`** = le seul fichier à lancer
   (installe/relance le service macOS `com.sweetlight.apc40bridge`), journal `apc40_bridge/logs/bridge.log`
   (hors git). Après toute modif de `bridge.py` : relancer `apc40_bridge/start.command --no-open`.
+  **APC40 virtuel** en haut de l'interface web : grille 5×8 + Scene Launch + Clip Stop cliquables (maintenir = flash),
+  LED et noms des boutons de la page active, faders du projet Boards (v2) ; un clic = `POST /virtual/press`
+  (`/virtual/cc`) traité exactement comme un message de l'APC40 physique. En v1, boutons de page et faders
+  virtuels ne changent que le routage du pont (Sweetlight les lit sur l'APC40 réel).
+  ⚠️ `HTML` est une chaîne Python non brute : une apostrophe JS s'écrit `\\'` (un `\'` casse tout le script de la page).
 - **Show Generaliste — scripts additifs** (`tools/add_*.py`) : `add_badboy.py` (page BAD BOY + patch des 14
   Bad Boy en Art-Net, univers 2-3) et `add_shehds.py` (6 lyres SHEHDS en **miroir** des lyres Ali Express,
   couleurs sur les boutons Krypton). ⚠️ `add_shehds.py` est à **relancer après** tout script qui régénère
