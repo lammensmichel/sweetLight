@@ -754,6 +754,18 @@ body.v2 #pages tbody{pointer-events:none}
 #vfaders label{display:flex;flex-direction:column;font-size:12px;color:#bbb;gap:4px;min-width:140px;flex:1}
 #vfaders input{padding:0;accent-color:#2a6}
 #vhint{font-size:12px;color:#888;margin-top:10px;max-width:760px}
+#vextra{max-width:760px;margin-top:8px}
+#vextra .trk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr)) minmax(0,.8fr);gap:6px;margin-top:6px}
+#vextra .btn{border-radius:5px;background:#222;border:1px solid #444;color:#ccc;font-size:10px;text-align:center;padding:4px 2px;cursor:pointer;user-select:none;touch-action:none}
+#vextra .btn.down{background:#e8a000;color:#111;border-color:#fff}
+#vextra .lbl{font-size:10px;color:#888;align-self:center}
+#vextra .fd{display:flex;flex-direction:column;align-items:center;font-size:10px;color:#bbb;gap:3px;min-width:0}
+#vextra .fd input{writing-mode:vertical-lr;direction:rtl;height:110px;width:24px;accent-color:#2a6;padding:0}
+#vextra .kn{display:flex;flex-direction:column;font-size:10px;color:#bbb;gap:2px;min-width:0;overflow:hidden}
+#vextra .kn input{width:100%;padding:0;accent-color:#68f}
+#vextra h3{font-size:12px;color:#999;margin:12px 0 2px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+#vextra .bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#vextra .bar .btn{min-width:58px}
 </style></head><body>
 <h1>APC40 Bridge - SweetLight <span id="apcstatus">...</span></h1>
 <div id="modebox"><b>Logiciel :</b>
@@ -761,7 +773,7 @@ body.v2 #pages tbody{pointer-events:none}
 <label><input type="radio" name="mode" value="v2" onchange="setMode('v2')"> TheLightingController II</label>
 <span id="modeinfo"></span></div>
 <div class="box" id="vbox"><h2>APC40 virtuel — page <span id="vpage"></span></h2>
-<div id="vapc"></div><div id="vfaders"></div><div id="vhint"></div></div>
+<div id="vapc"></div><div id="vextra"></div><div id="vfaders"></div><div id="vhint"></div></div>
 <div class="row">
 <div class="box">
 <h2>Pages</h2>
@@ -925,6 +937,67 @@ function buildVirtual(){
   for(let c = 0; c < 8; c++) mk(52, c + 1, 'stop');
   mk(81, 1, 'stop');
 }
+// ---------- Le reste de l'APC40 mkII (carte MIDI Akai) : boutons de piste, molettes, faders, transport ----------
+// Tout part par /virtual/press (notes) et /virtual/cc (CC) : le pont les traite comme l'APC40 physique.
+let vextraBuilt = false;
+function vbtn(parent, label, note, ch, title){
+  const d = document.createElement('div');
+  d.className = 'btn'; d.textContent = label; d.title = (title || label) + ' — note ' + note + ', canal ' + ch;
+  d.addEventListener('pointerdown', e => { e.preventDefault(); d.setPointerCapture(e.pointerId); d.classList.add('down'); vpress(note, ch, true); });
+  const up = () => { if(!d.classList.contains('down')) return; d.classList.remove('down'); vpress(note, ch, false); };
+  d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
+  parent.appendChild(d);
+}
+function vrange(parent, cls, label, ch, cc){
+  const l = document.createElement('label');
+  l.className = cls; l.dataset.key = ch + ':' + cc;
+  l.innerHTML = `<span>${esc(label)}</span><input type="range" min="0" max="127" value="0">`;
+  l.title = 'canal ' + ch + ', CC' + cc;
+  l.querySelector('input').addEventListener('input', e => vcc({channel: ch, cc}, +e.target.value));
+  parent.appendChild(l);
+}
+function buildExtra(){
+  const box = $('vextra'); box.innerHTML = '';
+  const sec = (t) => { const h = document.createElement('h3'); h.textContent = t; box.appendChild(h); };
+  const grid = () => { const g = document.createElement('div'); g.className = 'trk'; box.appendChild(g); return g; };
+  sec('Boutons de piste (canal = piste 1-8)');
+  [['Select', 51], ['Activator', 50], ['Solo', 49], ['Rec arm', 48], ['A | B', 66]].forEach(([n, note]) => {
+    const g = grid();
+    for(let c = 1; c <= 8; c++) vbtn(g, n + ' ' + c, note, c);
+    if(note === 51) vbtn(g, 'Master', 80, 1, 'Master track select'); else { const x = document.createElement('div'); g.appendChild(x); }
+  });
+  sec('Faders (CC7 canaux 1-8, Master CC14)');
+  let g = grid();
+  for(let c = 1; c <= 8; c++) vrange(g, 'fd', 'Fader ' + c, c, 7);
+  vrange(g, 'fd', 'Master', 1, 14);
+  sec('Molettes de piste (CC48-55) et device (CC16-23), canal 1');
+  g = grid(); for(let i = 0; i < 8; i++) vrange(g, 'kn', 'Piste ' + (i + 1), 1, 48 + i);
+  g = grid(); for(let i = 0; i < 8; i++) vrange(g, 'kn', 'Device ' + (i + 1), 1, 16 + i);
+  sec('Crossfader (CC15) / Tempo (CC13) / Cue level (CC47)');
+  g = document.createElement('div'); g.className = 'bar'; box.appendChild(g);
+  vrange(g, 'kn', 'Crossfader', 1, 15);
+  const rel = (lab, cc, v) => { const d = document.createElement('div'); d.className = 'btn'; d.textContent = lab;
+    d.title = 'encodeur relatif : CC' + cc + ' = ' + v; d.addEventListener('click', () => vcc({channel: 1, cc}, v)); g.appendChild(d); };
+  rel('Tempo −', 13, 127); rel('Tempo +', 13, 1); rel('Cue −', 47, 127); rel('Cue +', 47, 1);
+  sec('Device / navigation / transport (canal 1)');
+  g = document.createElement('div'); g.className = 'bar'; box.appendChild(g);
+  [['Shift', 98], ['Bank', 103], ['Bank ↑', 94], ['Bank ↓', 95], ['Bank ←', 97], ['Bank →', 96],
+   ['Pan', 87], ['Sends', 88], ['User', 89], ['Device ←', 58], ['Device →', 59], ['Dev. bank ←', 60],
+   ['Dev. bank →', 61], ['Device on/off', 62], ['Device lock', 63], ['Clip/Dev view', 64], ['Detail view', 65],
+   ['Play', 91], ['Record', 93], ['Session', 102], ['Metronome', 90], ['Tap tempo', 99], ['Nudge −', 100],
+   ['Nudge +', 101]].forEach(([n, note]) => vbtn(g, n, note, 1));
+  vextraBuilt = true;
+}
+// noms des faders/molettes utilises par le show (projet Boards en v2)
+function labelExtra(faders){
+  $('vextra').querySelectorAll('label[data-key]').forEach(l => {
+    const f = faders.find(f => (f.channel + ':' + f.cc) === l.dataset.key);
+    const sp = l.querySelector('span');
+    if(!sp.dataset.base) sp.dataset.base = sp.textContent;
+    sp.textContent = f ? f.name.replace(/_/g, ' ') : sp.dataset.base;
+    l.style.color = f ? '#7f7' : '';
+  });
+}
 function vpress(note, channel, on){
   fetch('/virtual/press', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({note, channel, on})})
     .then(() => setTimeout(() => refresh().catch(() => {}), 120)).catch(() => {});
@@ -953,10 +1026,13 @@ function renderVirtual(s){
     if(d.textContent !== label) d.textContent = label;
   });
   // Faders : ceux du projet Boards (v2) ; en v1 Sweetlight lit les faders directement sur l'APC40.
+  if(!vextraBuilt) buildExtra();
   const sig = JSON.stringify(s.faders);
   if(sig !== fadersSig){
     fadersSig = sig;
-    $('vfaders').innerHTML = s.faders.map((f, i) =>
+    labelExtra(s.faders);
+    const std = k => /^([1-8]):7$|^1:(14|15|1[6-9]|2[0-3]|4[89]|5[0-5])$/.test(k);
+    $('vfaders').innerHTML = s.faders.map((f, i) => std(f.channel + ':' + f.cc) ? '' :
       `<label>${esc(f.name)} <small>(canal ${f.channel}, CC${f.cc})</small><input type="range" min="0" max="127" value="0" data-i="${i}"></label>`).join('');
     $('vfaders').querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => vcc(s.faders[+inp.dataset.i], +inp.value)));
   }
