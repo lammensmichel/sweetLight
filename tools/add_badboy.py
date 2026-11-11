@@ -133,7 +133,7 @@ MOVES_MORE = [
     ("ballyhoo", "GRAND_BALLYHOO", 2), ("wave", "GRANDE_VAGUE", 2),
 ]
 PAN_SCALE, TILT_SCALE = 0.15, 0.35        # = add_krypton.py (pan 540, tilt 270 comme le Krypton)
-BB_PAN_OFFSET, BB_TILT_OFFSET = 0, 0      # orientation reelle des Bad Boy : a caler en direct
+BB_PAN_OFFSET, BB_TILT_OFFSET = 0, -20000 # au sol : 0 = vers le plafond ; -20000 ~ 82 deg = vers le public (tools/set_badboy_tilt.py)
 
 APC = {"blanc": (3, 1), "rouge": (5, 6), "orange": (8, 61), "jaune": (11, 18), "vert": (21, 23),
        "bleu": (3, 1), "violet": (49, 50), "rose": (53, 54), "magenta": (53, 54), "cyan": (37, 39),
