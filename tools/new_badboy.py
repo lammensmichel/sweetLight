@@ -26,6 +26,7 @@ ARTNET_IP = ''          # '' = pas d'Art-Net force : sortie DMX normale de l'uni
 # ---------------------------------------------------------------- fin CONFIG
 
 SHOW, PAGE, MODEL = 'BadBoy', 'BAD BOY', 'prg'
+PAGES = [PAGE, 'MOUVEMENT']   # pages de Generaliste recopiees (MOUVEMENT = les 40 MV_TOUT_*, Bad Boy seules)
 HOME = os.path.expanduser('~')
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 V1 = f'{HOME}/TheLightingController/LightShows'
@@ -112,36 +113,37 @@ def filter_gpj(fname, ids):
 
 
 def write_content(fx):
-    """Copie la page BAD BOY + ses scenes et mouvements ; live.ini = cette seule page."""
+    """Copie les pages PAGES (BAD BOY, MOUVEMENT) + leurs scenes et mouvements ; live.ini = ces pages."""
     ids = {fid for fid, _ in fx}
     text = read(f'{SRC}/Live/live.ini')
     secs = sections(text)
-    pn = next(s for s, b in secs if re.fullmatch(r'page\d+', s) and kv(b).get('name') == PAGE)
-    tab = pn[len('page'):]
-    boutons = [(s, b) for s, b in secs if re.fullmatch(rf'{pn}_button\d+', s)]
-    fichiers = {kv(b)['name'] for _, b in boutons}
-
     for sub in ('scenes', 'Editor/Generator/projects'):
         shutil.rmtree(f'{DST}/{sub}', ignore_errors=True)
         os.makedirs(f'{DST}/{sub}')
+    blocs, tabs, fichiers = [], {}, set()
+    for k, nom in enumerate(PAGES, 1):
+        pn = next(s for s, b in secs if re.fullmatch(r'page\d+', s) and kv(b).get('name') == nom)
+        tabs[pn[len('page'):]] = k
+        boutons = [(s, b) for s, b in secs if re.fullmatch(rf'{pn}_button\d+', s)]
+        fichiers |= {kv(b)['name'] for _, b in boutons}
+        blocs.append(f'[page{k}]\nname = {nom}\nnb_buttons = {len(boutons)}\n' + ''.join(
+            f'[page{k}_button{j}]\n{b}' for j, (_, b) in enumerate(boutons, 1)))
+        print(f'page    {nom} : {len(boutons)} boutons')
     for f in sorted(fichiers):
         if f.endswith('.gpj'):
             write_bom(f'{DST}/Editor/Generator/projects/{f}', filter_gpj(f, ids))
         else:
             with open(f'{DST}/scenes/{f}', 'w', encoding='utf-8') as out:
                 out.write(filter_scene(f, ids))
-
-    page = f'[page1]\nname = {PAGE}\nnb_buttons = {len(boutons)}\n' + ''.join(
-        f'[page1_button{k}]\n{b}' for k, (_, b) in enumerate(boutons, 1))
-    # [live] : on enleve les boutons d'onglet des autres pages ; celui de BAD BOY devient l'onglet 1
+    # [live] : seuls les boutons d'onglet des pages copiees, renumerotes 1, 2...
     live = next(b for s, b in secs if s == 'live')
     lignes = []
     for ln in live.splitlines():
         m = re.match(r'buttonstab(\d+)_', ln)
         if not m:
             lignes.append(ln)
-        elif m[1] == tab:
-            lignes.append(ln.replace(f'buttonstab{tab}_', 'buttonstab1_', 1))
+        elif m[1] in tabs:
+            lignes.append(ln.replace(f'buttonstab{m[1]}_', f'buttonstab{tabs[m[1]]}_', 1))
     mf = kv(next(b for s, b in secs if s == 'master_faders'))
     out_mf = ['[master_faders]']
     for k in range(9):
@@ -152,11 +154,14 @@ def write_content(fx):
                    f'caption_fader{k} = {cap if garde else f"Libre {k + 1}"}',
                    f'v8_master_fader{k} = ' + ''.join(f'{e}|' for e in cibles)]
     params = re.sub(r'(?m)^ActiveTab = .*$', 'ActiveTab = 0', next(b for s, b in secs if s == 'Params'))
-    txt = f'\n[page]\nnumber = 1\n\n{page}[live]\n' + '\n'.join(lignes) + f'\n[Params]\n{params}' + '\n'.join(out_mf) \
-        + f'\n[board]\nnumber = 1\n[board1]\nscreen = 0\npage = 1\n[screen0]\ntitle = {PAGE}\nwindow = no\n'
+    board = f'[board]\nnumber = {len(PAGES)}\n' + ''.join(
+        f'[board{k}]\nscreen = {k - 1}\npage = {k}\n' for k in range(1, len(PAGES) + 1)) + ''.join(
+        f'[screen{k - 1}]\ntitle = {nom}\nwindow = no\n' for k, nom in enumerate(PAGES, 1))
+    txt = f'\n[page]\nnumber = {len(PAGES)}\n\n' + ''.join(blocs) + '[live]\n' + '\n'.join(lignes) \
+        + f'\n[Params]\n{params}' + '\n'.join(out_mf) + '\n' + board
     write_bom(f'{DST}/Live/live.ini', txt)
     nb_gpj = sum(f.endswith('.gpj') for f in fichiers)
-    print(f'page    {PAGE} : {len(boutons)} boutons ; scenes {len(fichiers) - nb_gpj} ; mouvements {nb_gpj}')
+    print(f'scenes {len(fichiers) - nb_gpj} ; mouvements {nb_gpj}')
 
 
 def skeleton():
