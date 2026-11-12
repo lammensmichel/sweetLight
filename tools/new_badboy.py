@@ -9,7 +9,8 @@ Changer le rig : modifier le bloc CONFIG, puis relancer.
 modif de la page BAD BOY de Generaliste, relancer ce script.
 
 Pages : BAD BOY + MOUVEMENT de Generaliste (Bad Boy seules) + REGLAGES (page pro : lampe, shutter, dimmer,
-iris, strobe, fondus, zoom/nettete/frost ; onglet CLIP STOP 3) ; faders libres 2 et 4 = Dimmer BB / Iris BB.
+iris, strobe, fondus, zoom/nettete/frost ; onglet CLIP STOP 3) + BB PRO (positions, temps de transition,
+effets de roues, shutter complet, maintenance lampe/resets ; onglet CLIP STOP 4) ; faders libres 2 et 4 = Dimmer BB / Iris BB.
 Lit dans Generaliste (jamais modifie) : pages, scenes et mouvements BB_*, courbes, fiche prg,
 faders. Ne change jamais le show actif, ni param.ini, ni apc40_bridge/pages.json.
 Usage : python3 tools/new_badboy.py     (refuse si le logiciel tourne deja SUR BadBoy)
@@ -33,6 +34,8 @@ _spec = _iu.spec_from_file_location('add_badboy', os.path.join(os.path.dirname(o
 AB = _iu.module_from_spec(_spec); _argv, sys.argv = sys.argv, [sys.argv[0]]; _spec.loader.exec_module(AB); sys.argv = _argv
 REGLAGES = 'REGLAGES'          # page pro ajoutee (onglet = CLIP STOP 3, port du pont "P3")
 REGLAGES_DEVICE, REGLAGES_TAB_CH = 2, 3
+PRO = 'BB PRO'                 # 2e page pro (onglet = CLIP STOP 4, port du pont "P4")
+PRO_DEVICE, PRO_TAB_CH = 3, 4
 PAGES = [PAGE, 'MOUVEMENT']   # pages de Generaliste recopiees (MOUVEMENT = les 40 MV_TOUT_*, Bad Boy seules)
 HOME = os.path.expanduser('~')
 TOOLS = os.path.dirname(os.path.abspath(__file__))
@@ -119,8 +122,10 @@ def filter_gpj(fname, ids):
     return '\n' + ''.join(out)
 
 
-def reglages_page(fx, k):
-    """Page pro 5 x 8 sur les pads de l'APC40 : lampe/shutter, dimmer, iris, strobe/fondus, faisceau."""
+def reglages_page(fx, k, nom_page=None, device=None, tab_ch=None):
+    """Page pro 5 x 8 sur les pads de l'APC40. REGLAGES : lampe/shutter, dimmer, iris, strobe/fondus, faisceau.
+    BB PRO : positions, temps de transition, effets de roues, shutter complet, maintenance (doc PRG)."""
+    nom_page, device, tab_ch = nom_page or REGLAGES, REGLAGES_DEVICE if device is None else device, tab_ch or REGLAGES_TAB_CH
     ids = [(0, fid, nom) for fid, nom in fx]
 
     def scene(fname, steps):
@@ -153,9 +158,9 @@ def reglages_page(fx, k):
         L = [f'line = {line}', f'column = {col}', f'name = {fname}', f'title = {title}']
         if rgb is not None:
             L.append(f'color = {rgb}')
-        L += [f'masterspeedfader = {int(speed)}', f'trigger_midi_device = {REGLAGES_DEVICE}', 'trigger_midi_channel = 1',
+        L += [f'masterspeedfader = {int(speed)}', f'trigger_midi_device = {device}', 'trigger_midi_channel = 1',
               'trigger_midi_type = 0', f'trigger_midi_note = {note}', 'trigger_midi_control = 0',
-              f'trigger_midiout_device = {REGLAGES_DEVICE}', 'trigger_midiout_channel = 1', 'trigger_midiout_type = 0',
+              f'trigger_midiout_device = {device}', 'trigger_midiout_channel = 1', 'trigger_midiout_type = 0',
               f'trigger_midiout_note = {note}', f'trigger_midiout_data = {on}', f'trigger_midiout_data_off = {off}']
         if speed:
             L += ['speed_slider = yes', 'preset_step = 5']
@@ -163,6 +168,9 @@ def reglages_page(fx, k):
             L.append('flash = yes')
         B.append('\n'.join(L) + '\n')
 
+    if nom_page == PRO:
+        bb_pro(scene, one, d16, OUVRE, btn, len(ids))
+        return finish(B, k, nom_page, tab_ch)
     # L1 lampe et ouverture
     lamp = [(AB.LAMP_STEP_MS, (lambda j: lambda i: [('control', 30 if i == j else 0)])(j), False) for j in range(len(ids))]
     btn(1, 1, scene('RG_LAMPE_ON.scex', lamp + [(1800000, [('control', 0)], False)]), 'LAMPE ON', 0x00C000)
@@ -204,10 +212,58 @@ def reglages_page(fx, k):
         btn(5, c, one(f'RG_NET_{nom}.scex', d16('focus', 'ufocus', v)), f'NETTETE {nom}%', 0x8060E0)
     btn(5, 7, one('RG_FROST_DOUX.scex', [('frost', 128)]), 'FROST DOUX', 0xC0C0FF)
     btn(5, 8, one('RG_FROST_OFF.scex', [('frost', 0)]), 'FROST OFF', 0x404060)
-    block = f'[page{k}]\nname = {REGLAGES}\nnb_buttons = {len(B)}\n' + ''.join(
+    return finish(B, k, nom_page, tab_ch)
+
+
+def finish(B, k, nom_page, tab_ch):
+    block = f'[page{k}]\nname = {nom_page}\nnb_buttons = {len(B)}\n' + ''.join(
         f'[page{k}_button{j}]\n{b}' for j, b in enumerate(B, 1))
-    print(f'page    {REGLAGES} : {len(B)} boutons (onglet CLIP STOP {REGLAGES_TAB_CH})')
+    print(f'page    {nom_page} : {len(B)} boutons (onglet CLIP STOP {tab_ch})')
     return block
+
+
+def bb_pro(scene, one, d16, OUVRE, btn, n):
+    """Ce que la doc PRG (Bad Boy Spot DMX Mapping) offre et que les autres pages n'utilisaient pas."""
+    full = d16('dimmer', 'udimmer', 65535) + OUVRE
+    # L1 positions fixes, visee public = meme reglage que les mouvements (add_badboy.BB_TILT_OFFSET)
+    face = 32768 + AB.BB_TILT_OFFSET
+    deg = lambda d: round(65536 * d / 540)                   # pan 540 deg
+    tdeg = lambda d: round(65536 * d / 270)                  # tilt 270 deg
+    pos = lambda f: lambda i: d16('pan', 'upan', max(0, min(65535, f(i)[0]))) + d16('tilt', 'utilt', max(0, min(65535, f(i)[1])))
+    POS = [('FACE', lambda i: (32768, face)), ('GAUCHE', lambda i: (32768 - deg(40), face)),
+           ('DROITE', lambda i: (32768 + deg(40), face)), ('SOL', lambda i: (32768, face - tdeg(25))),
+           ('PLAFOND', lambda i: (32768, 32768)), ('PUBLIC HAUT', lambda i: (32768, face + tdeg(15))),
+           ('EVENTAIL', lambda i: (32768 + deg(-35 + 70 * i / max(1, n - 1)), face)),
+           ('CROISE', lambda i: (32768 + (deg(30) if i < n / 2 else -deg(30)), face))]
+    for c, (nom, f) in enumerate(POS, start=1):
+        btn(1, c, scene(f'PRO_POS_{nom.replace(" ", "_")}.scex', [(500, pos(f), False)]), f'POS {nom}', 0x3060FF)
+    # L2 temps de transition (focus_time = position/zoom/nettete, color_time, beam_time ; 0 = instantane,
+    # 1-254 = 0,2 s a 310 s, 255 = suit la console). Valeurs DMX approchees : a affiner a l'oeil.
+    T = [('MOUV VIF', 'focus_time', 0), ('MOUV DOUX', 'focus_time', 25), ('MOUV LENT', 'focus_time', 70),
+         ('MOUV TRES LENT', 'focus_time', 130), ('COULEUR SEC', 'color_time', 0), ('COULEUR FONDU', 'color_time', 30),
+         ('FAISCEAU SEC', 'beam_time', 0), ('FAISCEAU FONDU', 'beam_time', 30)]
+    for c, (nom, ch, v) in enumerate(T, start=1):
+        btn(2, c, one(f'PRO_T_{nom.replace(" ", "_")}.scex', [(ch, v)]), nom, 0x40A040)
+    # L3 effets de roues (canaux Control) : flash du gobo vers le blanc, CMY qui defile, arret
+    E3 = [('R1 FLASH LENT', [('Gobo1 Control', 60)]), ('R1 FLASH RAPIDE', [('Gobo1 Control', 220)]),
+          ('R1 FLASH ALEA', [('Gobo1 Control', 45)]), ('R2 FLASH LENT', [('Gobo2 Control', 60)]),
+          ('R2 FLASH RAPIDE', [('Gobo2 Control', 220)]), ('R2 FLASH ALEA', [('Gobo2 Control', 45)]),
+          ('CMY DEFILE', [('Cyan Control', 30), ('Magenta Control', 26), ('Yellow Control', 34)]),
+          ('STOP EFFETS ROUES', [(c, 0) for c in ('Cyan Control', 'Magenta Control', 'Yellow Control', 'Designer Control',
+                                                   'Gobo1 Control', 'Gobo2 Control')])]
+    for c, (nom, ch) in enumerate(E3, start=1):
+        btn(3, c, one(f'PRO_{nom.replace(" ", "_")}.scex', full + ch), nom, 0xC060C0)
+    # L4 shutter complet
+    SH = [('PULSE LENT', 25), ('PULSE RAPIDE', 55), ('VENTILO LENT', 62), ('VENTILO RAPIDE', 97),
+          ('ALEA LENT', 101), ('ALEA MOYEN', 104), ('ALEA RAPIDE', 108), ('STROBE MAX', 255)]
+    for c, (nom, v) in enumerate(SH, start=1):
+        btn(4, c, one(f'PRO_SH_{nom.replace(" ", "_")}.scex', d16('dimmer', 'udimmer', 65535) + [('iris', 255), ('uiris', 255), ('shutter', v)]),
+            nom, 0xC00000)
+    # L5 maintenance : canal control, a TENIR 3 s (boutons flash), retombe a 0 au relache
+    M = [('LAMPE 1400W', 40), ('LAMPE 1200W', 45), ('LAMPE 900W ECO', 50), ('RESET COULEURS', 14),
+         ('RESET GOBOS', 16), ('RESET DIM IRIS', 18), ('RESET PAN TILT', 19), ('PERTE DMX GARDE', 114)]
+    for c, (nom, v) in enumerate(M, start=1):
+        btn(5, c, one(f'PRO_CTL_{nom.replace(" ", "_")}.scex', [('control', v)]), nom + ' 3s', 0x806000, flash=True)
 
 
 def write_content(fx):
@@ -233,8 +289,9 @@ def write_content(fx):
         else:
             with open(f'{DST}/scenes/{f}', 'w', encoding='utf-8') as out:
                 out.write(filter_scene(f, ids))
-    noms = PAGES + [REGLAGES]
-    blocs.append(reglages_page(fx, len(noms)))
+    noms = PAGES + [REGLAGES, PRO]
+    blocs.append(reglages_page(fx, len(PAGES) + 1))
+    blocs.append(reglages_page(fx, len(PAGES) + 2, PRO, PRO_DEVICE, PRO_TAB_CH))
     # [live] : seuls les boutons d'onglet des pages copiees, renumerotes 1, 2...
     live = next(b for s, b in secs if s == 'live')
     lignes = []
@@ -244,11 +301,11 @@ def write_content(fx):
             lignes.append(ln)
         elif m[1] in tabs:
             lignes.append(ln.replace(f'buttonstab{m[1]}_', f'buttonstab{tabs[m[1]]}_', 1))
-    n = len(noms)                                         # onglet REGLAGES = CLIP STOP 3 (note 52, canal 3)
-    lignes += [f'buttonstab{n}_{c} = {v}' for c, v in [
-        ('midi_device', AB.APC_DEVICE), ('midi_channel', REGLAGES_TAB_CH), ('midi_type', 0), ('midi_note', 52),
-        ('midi_control', 0), ('midiout_device', AB.APC_DEVICE), ('midiout_channel', REGLAGES_TAB_CH),
-        ('midiout_type', 0), ('midiout_note', 52), ('midiout_data', 1), ('midiout_data_off', 0)]]
+    for n, tch in ((len(PAGES) + 1, REGLAGES_TAB_CH), (len(PAGES) + 2, PRO_TAB_CH)):   # onglets = CLIP STOP 3 et 4
+        lignes += [f'buttonstab{n}_{c} = {v}' for c, v in [
+            ('midi_device', AB.APC_DEVICE), ('midi_channel', tch), ('midi_type', 0), ('midi_note', 52),
+            ('midi_control', 0), ('midiout_device', AB.APC_DEVICE), ('midiout_channel', tch),
+            ('midiout_type', 0), ('midiout_note', 52), ('midiout_data', 1), ('midiout_data_off', 0)]]
     mf = kv(next(b for s, b in secs if s == 'master_faders'))
     out_mf = ['[master_faders]']
     for k in range(9):
