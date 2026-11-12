@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1792434840" name="PRG Bad Boy #7" model="prg"/>
+    <Fixture id="1792432048" name="PRG Bad Boy" model="prg"/>
+  </Fixtures>
+  <Steps>
+    <Step length="500">
+      <Fixture id="1792434840">
+        <Channel index="41" name="control" value="0"/>
+      </Fixture>
+      <Fixture id="1792432048">
+        <Channel index="0" name="dimmer" value="0" fade="1"/>
+        <Channel index="1" name="udimmer" value="0"/>
+        <Channel index="2" name="pan" value="44" fade="1"/>
+        <Channel index="3" name="upan" value="0" fade="1"/>
+        <Channel index="4" name="tilt" value="52" fade="1"/>
+        <Channel index="5" name="utilt" value="0" fade="1"/>
+        <Channel index="6" name="cyan" value="0" fade="1"/>
+        <Channel index="7" name="ucyan" value="0"/>
+        <Channel index="24" name="gobo2" value="0"/>
+        <Channel index="34" name="iris" value="255"/>
+        <Channel index="35" name="uiris" value="0"/>
+        <Channel index="36" name="shutter" value="0"/>
+        <Channel index="37" name="frost" value="0"/>
+        <Channel index="38" name="focus_time" value="0"/>
+        <Channel index="39" name="color_time" value="0"/>
+        <Channel index="40" name="beam_time" value="0"/>
+        <Channel index="41" name="control" value="0"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>
