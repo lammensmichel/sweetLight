@@ -83,6 +83,10 @@ static uint64_t g_last_rx_ms = 0;          /* date du dernier ArtDmx accepte    
 static uint64_t g_pkts = 0;                /* compteur paquets DMX acceptes     */
 static unsigned g_pps = 0;                 /* paquets/seconde (maj 1x/s)        */
 static char     g_src[16] = "-";           /* IP source du dernier ArtDmx pris  */
+/* Console écoutée (choisie sur la page web, persistée) : 0 = toutes,
+ * 1 = dot2 / grandMA (adressage Art-Net 2.x), 2 = Sweetlight (toute autre adresse).
+ * Évite le mélange quand deux consoles envoient le même univers. */
+static int      g_srcmode = 0;
 static int      g_dev_ok = 0;              /* 1 = interface DMX ouverte et OK   */
 
 /* config */
@@ -132,7 +136,7 @@ static void save_state(void)
 {
     if (!o_state) return;
     FILE *f = fopen(o_state, "w");
-    if (f) { fprintf(f, "u=%d\nd=%s\n", o_universe, o_dev); fclose(f); }
+    if (f) { fprintf(f, "u=%d\nd=%s\nm=%d\n", o_universe, o_dev, g_srcmode); fclose(f); }
 }
 
 static void load_state(void)
@@ -145,6 +149,9 @@ static void load_state(void)
         if (!strncmp(line, "u=", 2)) {
             int v = atoi(line + 2);
             if (v >= 0 && v <= 32767) o_universe = v;
+        } else if (!strncmp(line, "m=", 2)) {
+            int v = atoi(line + 2);
+            if (v >= 0 && v <= 2) g_srcmode = v;
         } else if (!strncmp(line, "d=", 2)) {
             char *nl = strchr(line, '\n'); if (nl) *nl = 0;
             if (!strncmp(line + 2, "/dev/", 5))
@@ -587,6 +594,9 @@ static const char HTML_PAGE[] =
 "select{background:#000;color:#fff;border:1px solid #444;border-radius:4px;padding:3px 5px;font:inherit}"
 "</style></head><body>"
 "<header><span><b>artnet2dmx</b></span>"
+"<span class=k>console</span><select id=msel style='font-weight:bold'>"
+"<option value=0>Toutes</option><option value=1>dot2 / grandMA</option>"
+"<option value=2>Sweetlight</option></select>"
 "<span class=k>univers</span><input id=uni type=number min=0 max=32767>"
 "<button id=setu>OK</button>"
 "<span class=k>sortie</span><select id=dsel></select><button id=setd>OK</button>"
@@ -612,6 +622,8 @@ static const char HTML_PAGE[] =
 "l.forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p;D.appendChild(o);});"
 "if(keep&&l.includes(keep))D.value=keep;devsLoaded=true;}catch(e){}}"
 "loadDevs();setInterval(loadDevs,8000);"
+"const M=document.getElementById('msel');let mEdit=0;"
+"M.onchange=async()=>{mEdit=Date.now();const r=await(await fetch('setsrc?m='+M.value)).json();M.value=r.m;};"
 "const g=document.getElementById('grid');let cells=[];"
 "for(let i=0;i<512;i++){const d=document.createElement('div');d.className='c';"
 "d.innerHTML='<span class=n>'+(i+1)+'</span><span class=v>0</span>';"
@@ -621,6 +633,7 @@ static const char HTML_PAGE[] =
 "if(Date.now()-uEdit>3000)U.value=j.u;"               /* laisse 3s apres une modif */
 "if(devsLoaded&&Date.now()-dEdit>3000&&j.dev!==D.value"
 "&&[...D.options].some(o=>o.value===j.dev))D.value=j.dev;"
+"if(Date.now()-mEdit>3000)M.value=j.m;"
 "document.getElementById('src').textContent=j.src;"
 "document.getElementById('pps').textContent=j.pps;"
 "const dv=document.getElementById('dev');"
@@ -702,6 +715,20 @@ static void *http_thread(void *arg)
             int bl = snprintf(b, sizeof b, "{\"u\":%d}",
                               o_base1 ? o_universe + 1 : o_universe);
             http_send(c, "200 OK", "application/json", b, bl);
+        } else if (strncmp(req, "GET /setsrc?m=", 14) == 0) {
+            int v = atoi(req + 14);
+            if (v >= 0 && v <= 2 && v != g_srcmode) {
+                pthread_mutex_lock(&g_lock);
+                g_srcmode = v;
+                snprintf(g_src, sizeof g_src, "-");
+                pthread_mutex_unlock(&g_lock);
+                save_state();
+                fprintf(stderr, "artnet2dmx: console ecoutee -> %s (via web)\n",
+                        v == 1 ? "dot2/grandMA" : v == 2 ? "Sweetlight" : "toutes");
+            }
+            char r[32];
+            int rl = snprintf(r, sizeof r, "{\"m\":%d}", g_srcmode);
+            http_send(c, "200 OK", "application/json", r, rl);
         } else if (strncmp(req, "GET /setdev?d=", 14) == 0) {
             char raw[80] = {0}, p[64] = {0};
             sscanf(req + 14, "%79[^ &]", raw);
@@ -747,9 +774,9 @@ static void *http_thread(void *arg)
 
             char j[5200];
             int jl = snprintf(j, sizeof j,
-                "{\"u\":%d,\"src\":\"%s\",\"pps\":%u,\"age\":%llu,\"total\":%llu,"
+                "{\"u\":%d,\"m\":%d,\"src\":\"%s\",\"pps\":%u,\"age\":%llu,\"total\":%llu,"
                 "\"dev\":\"%s\",\"devok\":%d,\"d512s\":%d,\"d512sok\":%d,\"dmx\":[",
-                o_base1 ? o_universe + 1 : o_universe,
+                o_base1 ? o_universe + 1 : o_universe, g_srcmode,
                 src, pps, (unsigned long long)age,
                 (unsigned long long)total,
                 o_libftdi ? "libftdi 0403:6001" : o_dev, g_dev_ok,
@@ -842,6 +869,10 @@ static int artnet_loop(int serial_fd)
                             inet_ntoa(from.sin_addr), port_addr,
                             (port_addr == o_universe || port_addr == o_d512s_univ)
                                 ? " (PRIS EN COMPTE)" : " (ignore, pas mon univers)");
+                }
+                {   /* console choisie sur la page web : on ignore l'autre */
+                    int is_ma = (ntohl(from.sin_addr.s_addr) >> 24) == 2;
+                    if ((g_srcmode == 1 && !is_ma) || (g_srcmode == 2 && is_ma)) continue;
                 }
                 if (o_d512s_univ >= 0 && port_addr == o_d512s_univ) {   /* sortie D512S */
                     int len = (buf[16] << 8) | buf[17];
