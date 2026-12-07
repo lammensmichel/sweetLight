@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1792432048" name="PRG Bad Boy" model="prg"/>
+    <Fixture id="1792434835" name="PRG Bad Boy #2" model="prg"/>
+    <Fixture id="1792434836" name="PRG Bad Boy #3" model="prg"/>
+    <Fixture id="1792434837" name="PRG Bad Boy #4" model="prg"/>
+    <Fixture id="1792434838" name="PRG Bad Boy #5" model="prg"/>
+    <Fixture id="1792434839" name="PRG Bad Boy #6" model="prg"/>
+    <Fixture id="1792434840" name="PRG Bad Boy #7" model="prg"/>
+  </Fixtures>
+  <Steps>
+    <Step length="500">
+      <Fixture id="1792432048">
+        <Channel index="2" name="pan" value="128"/>
+        <Channel index="3" name="upan" value="0"/>
+        <Channel index="4" name="tilt" value="49"/>
+        <Channel index="5" name="utilt" value="224"/>
+      </Fixture>
+      <Fixture id="1792434835">
+        <Channel index="2" name="pan" value="128"/>
+        <Channel index="3" name="upan" value="0"/>
+        <Channel index="4" name="tilt" value="49"/>
+        <Channel index="5" name="utilt" value="224"/>
+      </Fixture>
+      <Fixture id="1792434836">
+        <Channel index="2" name="pan" value="128"/>
+        <Channel index="3" name="upan" value="0"/>
+        <Channel index="4" name="tilt" value="49"/>
+        <Channel index="5" name="utilt" value="224"/>
+      </Fixture>
+      <Fixture id="1792434837">
+        <Channel index="2" name="pan" value="128"/>
+        <Channel index="3" name="upan" value="0"/>
+        <Channel index="4" name="tilt" value="49"/>
+        <Channel index="5" name="utilt" value="224"/>
+      </Fixture>
+      <Fixture id="1792434838">
+        <Channel index="2" name="pan" value="128"/>
+        <Channel index="3" name="upan" value="0"/>
+        <Channel index="4" name="tilt" value="49"/>
+        <Channel index="5" name="utilt" value="224"/>
+      </Fixture>
+      <Fixture id="1792434839">
+        <Channel index="2" name="pan" value="128"/>
+        <Channel index="3" name="upan" value="0"/>
+        <Channel index="4" name="tilt" value="49"/>
+        <Channel index="5" name="utilt" value="224"/>
+      </Fixture>
+      <Fixture id="1792434840">
+        <Channel index="2" name="pan" value="128"/>
+        <Channel index="3" name="upan" value="0"/>
+        <Channel index="4" name="tilt" value="49"/>
+        <Channel index="5" name="utilt" value="224"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>
