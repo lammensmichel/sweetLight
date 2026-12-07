@@ -1,0 +1,536 @@
+#!/usr/bin/env python3
+"""Cree / regenere le show « Show laser » (v1 ET TheLightingController II) : 4 lasers RGB d'animation
+en mode DMX 22 canaux (« Pro »), 5 pages APC40 (LASER LIVE, COULEUR, MOTIFS, MOUVEMENT, EFFETS).
+
+Fiche d'apres la notice papier du laser (table « 22-channel model », photos du 2026-12-08).
+Reglage SUR chaque laser (menu, code de deverrouillage HAUT-BAS-HAUT-BAS) :
+  Mode Setting = 0 (DMX) ; Channel Settings = 22CH ; Address Code = 1 / 23 / 45 / 67.
+
+Changer le rig = bloc CONFIG (nombre, adresses) puis relancer. Valeurs DMX = centre des plages de la
+notice ; celles marquees « a verifier » sont des estimations (plage non detaillee dans la notice).
+⚠️ Regenere tout le show : une retouche faite dans l'appli est ecrasee (elle reste dans l'historique
+git du show v1, commite avant chaque regeneration). Ne change jamais le show actif.
+Usage : python3 tools/new_laser.py     (refuse si le logiciel est ouvert sur ce show)
+"""
+import os
+import random
+import re
+import shutil
+import subprocess
+import sys
+
+# ---------------------------------------------------------------- CONFIG (rig)
+NB_LASERS = 4
+ADRESSE_DEPART = 1
+PAS_ADRESSE = 22
+SHOW = 'Show laser'
+FICHE = 'laser rgb 22ch'
+NOM = 'laser'
+ID_DEPART = 1794000001
+
+# fiche : (nom du canal, role, niveaux [(nom, debut, fin)])
+CANAUX = [
+    ('dimmer', 'dim', []),
+    ('red', 'r', []),
+    ('green', 'g', []),
+    ('blue', 'b', []),
+    ('strobe_speed', 'strobe', [('no strobe', 0, 9), ('strobe slow to fast', 10, 255)]),
+    ('color', 'couleur', [('fixed colors white-red-blue-purple-cyan-yellow-green', 0, 34),
+                          ('overall color change', 35, 39), ('pattern initial color', 40, 44),
+                          ('seven rainbow colors', 45, 46), ('2 segments', 47, 66), ('3 segments', 67, 96),
+                          ('4 segments', 97, 126), ('8 segments', 127, 150), ('16 segments', 151, 174),
+                          ('32 segments', 175, 214), ('analog color mixing', 215, 247), ('color gradient', 248, 255)]),
+    ('color flow speed', 'flux', [('color does not run', 0, 9), ('color flow forward slow to fast', 10, 127),
+                                  ('color flow reverse slow to fast', 128, 255)]),
+    ('pattern selection', 'motif', []),
+    ('pattern group selection', 'groupe', [('static group 1 geometric', 0, 24), ('static group 2 geometric', 25, 49),
+                                           ('static group 3 edge highlight', 50, 74), ('static group 4 punched', 75, 99),
+                                           ('reserved', 100, 124), ('ILDA animation 1', 125, 149),
+                                           ('ILDA animation 2', 150, 174), ('ILDA animation 3 reserved', 175, 199),
+                                           ('ILDA animation 4 reserved', 200, 224), ('ILDA animation 5 reserved', 225, 255)]),
+    ('pattern size', 'taille', []),
+    ('pattern zoom', 'zoom', [('pattern size selection', 0, 15), ('zoom small to large speed', 16, 55),
+                              ('zoom large to small speed', 56, 95), ('size zoom speed', 96, 135),
+                              ('two-point irregular loop', 136, 175), ('three-quarter irregular loop', 176, 215),
+                              ('quadratic irregular loop', 216, 255)]),
+    ('pattern rotation around the center', 'rot', [('rotation angle', 0, 127), ('forward rotation speed', 128, 191),
+                                                   ('reverse rotation speed', 192, 255)]),
+    ('pattern rotation around the X-axis', 'flipx', [('horizontal flip position', 0, 127),
+                                                     ('horizontal flip speed', 128, 255)]),
+    ('pattern rotation around the Y-axis', 'flipy', [('vertical flip position', 0, 127),
+                                                     ('vertical flip speed', 128, 255)]),
+    ('pan', 'pan', []),
+    ('tilt', 'tilt', []),
+    ('x macro', 'macrox', [('no function', 0, 15), ('x macro 1 slow to fast', 16, 95),
+                           ('x macro 2 slow to fast', 96, 175), ('x macro 3 slow to fast', 176, 255)]),
+    ('y macro', 'macroy', [('no function', 0, 15), ('y macro 1 slow to fast', 16, 95),
+                           ('y macro 2 slow to fast', 96, 175), ('y macro 3 slow to fast', 176, 255)]),
+    ('x direction wave', 'vague', [('no wave', 0, 1), ('wave amplitude and speed 8 steps', 2, 255)]),
+    ('pattern drawing', 'trace', [('no drawing', 0, 1), ('manual drawing 1', 2, 63), ('manual drawing 2', 64, 127),
+                                  ('auto drawing increase', 128, 153), ('auto drawing decrease', 154, 179),
+                                  ('auto drawing in and out reverse', 180, 205), ('auto drawing in and out', 206, 255)]),
+    ('built in dynamic effect', 'fx', [('no function', 0, 1), ('built-in effects selection', 2, 202),
+                                       ('line effects', 203, 214), ('animation effects', 215, 224),
+                                       ('outdoor landmark effects', 225, 234), ('random all effects', 235, 255)]),
+    ('built-in dynamic effect speed', 'fxv', [('default speed', 0, 1), ('effect speed slow to fast', 2, 255)]),
+]
+assert len(CANAUX) == 22
+
+RGB = {'BLANC': (255, 255, 255), 'ROUGE': (255, 0, 0), 'ORANGE': (255, 80, 0), 'JAUNE': (255, 200, 0),
+       'VERT': (0, 255, 0), 'CYAN': (0, 255, 255), 'BLEU': (0, 0, 255), 'VIOLET': (130, 0, 255),
+       'ROSE': (255, 0, 110), 'MAGENTA': (255, 0, 255), 'AMBRE': (255, 130, 0), 'BLEU_CIEL': (60, 160, 255),
+       'VERT_POMME': (120, 255, 0), 'LAVANDE': (170, 110, 255)}
+COULEUR_BLANCHE = 2     # canal color : blanc fixe -> la couleur vient des canaux red/green/blue (a verifier)
+MODES = {'CHANGEMENT': 37, 'ORIGINE': 42, 'ARC7': 45, 'SEG2': 56, 'SEG3': 81, 'SEG4': 111, 'SEG8': 138,
+         'SEG16': 162, 'SEG32': 194, 'ANALOGIQUE': 231, 'DEGRADE': 251}
+FLUX = {'STOP': 0, 'AVANT_LENT': 40, 'AVANT_RAPIDE': 120, 'ARRIERE_LENT': 150, 'ARRIERE_RAPIDE': 250}
+GROUPES = {1: 12, 2: 37, 3: 62, 4: 87, 'ILDA1': 137, 'ILDA2': 162}
+MOTIF = [16 + 32 * k for k in range(8)]     # 8 motifs repartis sur 0-255 dans chaque groupe
+TAILLE = {'PETITE': 50, 'NORMALE': 140, 'GRANDE': 230}   # sens de la plage a verifier
+STROBE = {'LENT': 40, 'MOYEN': 130, 'RAPIDE': 240}
+CENTRE = 128            # pan/tilt : centre suppose de la plage 0-255 (a verifier)
+FX = {'INTERNE_1': 20, 'INTERNE_2': 70, 'INTERNE_3': 120, 'INTERNE_4': 170, 'LIGNES': 208, 'ANIMATIONS': 219,
+      'PAYSAGES': 229, 'ALEATOIRE': 245}
+# ---------------------------------------------------------------- fin CONFIG
+
+HOME = os.path.expanduser('~')
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+V1 = f'{HOME}/TheLightingController/LightShows'
+V2 = f'{HOME}/TheLightingController_II/LightShows'
+SRC, MODELE, DST, DST2 = f'{V1}/Generaliste', f'{V1}/Buddha', f'{V1}/{SHOW}', f'{V2}/{SHOW}'
+sys.path.insert(0, TOOLS)
+sys.argv = sys.argv[:1]
+from convert_tlc2_show import apc_palette, nearest_led  # noqa: E402
+
+N = NB_LASERS
+IDS = [ID_DEPART + i for i in range(N)]
+NOMS = [NOM if i == 0 else f'{NOM} #{i + 1}' for i in range(N)]
+CHANNELS = [c for c, _, _ in CANAUX]
+INDEX = {role: k for k, (_, role, _) in enumerate(CANAUX)}
+SCENES = {}   # nom -> [(duree_ms, [etat de chaque laser])], etat = {role: valeur ou (valeur, True) = fondu}
+FLASH = set()
+
+
+def scene(name, steps):
+    SCENES[name] = [(ms, [dict(e(i)) if callable(e) else dict(e) for i in range(N)]) for ms, e in steps]
+
+
+def fixe(name, etat):
+    scene(name, [(500, etat)])
+
+
+def col(c, d=255):
+    r, g, b = RGB[c]
+    return {'dim': d, 'strobe': 0, 'couleur': COULEUR_BLANCHE, 'r': r, 'g': g, 'b': b}
+
+
+def mode(m, flux=None):
+    e = {'dim': 255, 'strobe': 0, 'couleur': MODES[m], 'r': 255, 'g': 255, 'b': 255}
+    if flux is not None:
+        e['flux'] = flux
+    return e
+
+
+GEO = {'zoom': 0, 'rot': 0, 'flipx': 0, 'flipy': 0, 'pan': CENTRE, 'tilt': CENTRE, 'macrox': 0, 'macroy': 0,
+       'vague': 0, 'trace': 0, 'fx': 0}
+
+
+def look(groupe, motif):
+    """Motif complet : groupe + motif + taille normale + geometrie remise a zero (recentre)."""
+    return {'groupe': GROUPES[groupe], 'motif': MOTIF[motif], 'taille': TAILLE['NORMALE'], **GEO}
+
+
+def dims(allumes, extra=None):
+    s = set(allumes)
+    return lambda i: {'dim': 255 if i in s else 0, **(extra or {})}
+
+
+def chase(name, ensembles, ms=140, extra=None):
+    scene(name, [(ms, dims(s, extra)) for s in ensembles])
+
+
+def spread(a, b, i):
+    return round(a + (b - a) * i / (N - 1)) if N > 1 else round((a + b) / 2)
+
+
+def build_scenes():
+    paires = [i for i in range(N) if i % 2 == 0]
+    impaires = [i for i in range(N) if i % 2]
+    seul = [[i] for i in range(N)]
+    retour = seul + seul[-2:0:-1]
+    moitie = (N + 1) // 2
+    centre_ext = [[moitie - 1 - k, N - moitie + k] for k in range(moitie)]
+    arc = ['ROUGE', 'ORANGE', 'JAUNE', 'VERT', 'CYAN', 'BLEU', 'VIOLET', 'ROSE']
+
+    # --- couleurs (RGB) et modes multicolores du laser
+    for c in RGB:
+        fixe(f'LZ_COL_{c}', col(c))
+    for m in MODES:
+        fixe(f'LZ_MODE_{m}', mode(m))
+    for f, v in FLUX.items():
+        fixe(f'LZ_FLUX_{f}', {'flux': v})
+    for a, b in (('ROUGE', 'BLEU'), ('VERT', 'VIOLET'), ('CYAN', 'MAGENTA'), ('JAUNE', 'BLEU')):
+        scene(f'LZ_BI_{a}_{b}', [(500, lambda i, a=a, b=b: col(a if i % 2 == 0 else b))])
+    fixe('LZ_MULTI', lambda i: col(arc[(i * 2) % len(arc)]))
+    for k in range(N):
+        scene(f'LZ_SEUL_{k + 1}', [(500, dims([k]))])
+    scene('LZ_PAIRES', [(500, dims(paires))])
+    scene('LZ_IMPAIRES', [(500, dims(impaires))])
+    scene('LZ_GAUCHE', [(500, dims(range(N // 2)))])
+    scene('LZ_DROITE', [(500, dims(range(N // 2, N)))])
+
+    # --- motifs
+    for g in (1, 2, 3, 4):
+        for k in range(8):
+            fixe(f'LZ_G{g}_M{k + 1}', look(g, k))
+    for g in ('ILDA1', 'ILDA2'):
+        for k in range(4):
+            fixe(f'LZ_{g}_A{k + 1}', look(g, k * 2))
+    for n, (g, k) in enumerate([(1, 0), (1, 3), (2, 1), (2, 5), (3, 2), (3, 6), (4, 1), ('ILDA1', 0)], 1):
+        fixe(f'LZ_LOOK_{n}', look(g, k))
+
+    # --- mouvement (fonctions du laser)
+    for n, v in (('ANGLE_0', 0), ('ANGLE_45', 16), ('ANGLE_90', 32), ('ROT_LENT', 140), ('ROT_RAPIDE', 185),
+                 ('ROT_INV_LENT', 200), ('ROT_INV_RAPIDE', 250)):
+        fixe(f'LZ_{n}', {'rot': v})
+    for ax in ('X', 'Y'):
+        r = 'flipx' if ax == 'X' else 'flipy'
+        fixe(f'LZ_FLIP{ax}_LENT', {r: 150})
+        fixe(f'LZ_FLIP{ax}_RAPIDE', {r: 240})
+        fixe(f'LZ_FLIP{ax}_90', {r: 64})
+    fixe('LZ_FLIP_STOP', {'flipx': 0, 'flipy': 0, 'rot': 0})
+    for n, p, t in (('CENTRE', CENTRE, CENTRE), ('GAUCHE', 70, CENTRE), ('DROITE', 186, CENTRE),
+                    ('HAUT', CENTRE, 186), ('BAS', CENTRE, 70)):
+        fixe(f'LZ_POS_{n}', {'pan': p, 'tilt': t, 'macrox': 0, 'macroy': 0})
+    scene('LZ_POS_EVENTAIL', [(500, lambda i: {'pan': spread(70, 186, i), 'tilt': CENTRE, 'macrox': 0, 'macroy': 0})])
+    scene('LZ_POS_CROISE', [(500, lambda i: {'pan': spread(186, 70, i), 'tilt': CENTRE, 'macrox': 0, 'macroy': 0})])
+    fixe('LZ_RESET', {'taille': TAILLE['NORMALE'], **GEO})
+    for ax in ('X', 'Y'):
+        r = 'macrox' if ax == 'X' else 'macroy'
+        for k, v in ((1, 55), (2, 135), (3, 215)):
+            fixe(f'LZ_MACRO_{ax}{k}', {r: v})
+    fixe('LZ_VAGUE_LENTE', {'vague': 20})
+    fixe('LZ_VAGUE_MOYENNE', {'vague': 115})
+    fixe('LZ_VAGUE_RAPIDE', {'vague': 240})
+    fixe('LZ_MACRO_STOP', {'macrox': 0, 'macroy': 0, 'vague': 0})
+
+    # --- effets internes, trace, zoom, taille
+    for n, v in FX.items():
+        fixe(f'LZ_FX_{n}', {'dim': 255, 'fx': v})
+    fixe('LZ_FX_STOP', {'fx': 0})
+    fixe('LZ_FX_LENT', {'fxv': 40})
+    fixe('LZ_FX_RAPIDE', {'fxv': 220})
+    for n, v in (('TRACE_1', 32), ('TRACE_2', 96), ('TRACE_AUTO', 140), ('TRACE_ALLER_RETOUR', 230)):
+        fixe(f'LZ_{n}', {'trace': v})
+    for n, v in (('ZOOM_PETIT_GRAND', 35), ('ZOOM_VA_VIENT', 115), ('ZOOM_IRREGULIER', 195)):
+        fixe(f'LZ_{n}', {'zoom': v})
+    fixe('LZ_ZOOM_STOP', {'zoom': 0, 'trace': 0})
+    for n, v in TAILLE.items():
+        fixe(f'LZ_TAILLE_{n}', {'taille': v, 'zoom': 0})
+
+    # --- strobes, chenillards, effets de couleur entre lasers
+    for n, v in STROBE.items():
+        fixe(f'LZ_STROBE_{n}', {'dim': 255, 'strobe': v})
+    fixe('LZ_STROBE_STOP', {'strobe': 0})
+    scene('LZ_STROBE_PAIRES', [(500, lambda i: {'dim': 255 if i % 2 == 0 else 0, 'strobe': STROBE['MOYEN']})])
+    scene('LZ_STROBE_IMPAIRES', [(500, lambda i: {'dim': 255 if i % 2 else 0, 'strobe': STROBE['MOYEN']})])
+    scene('LZ_FLASH', [(90, {'dim': 255}), (240, {'dim': 0})])
+    r = random.Random('LZ_FLASH_ALEATOIRE')
+    scene('LZ_FLASH_ALEATOIRE', [(80, dims(r.sample(range(N), 1))) for _ in range(24)])
+    chase('LZ_CHENILLARD', seul, 160)
+    chase('LZ_ALLER_RETOUR', retour, 140)
+    chase('LZ_PAIR_IMPAIR', [paires, impaires], 250)
+    chase('LZ_REMPLISSAGE', [list(range(k + 1)) for k in range(N)] + [list(range(k + 1, N)) for k in range(N)], 120)
+    chase('LZ_CENTRE_EXT', centre_ext, 200)
+    r = random.Random('LZ_ALEATOIRE')
+    chase('LZ_ALEATOIRE', [r.sample(range(N), 2) for _ in range(16)], 150)
+    scene('LZ_VAGUE', [(150, lambda i, k=k: {'dim': (255 if (i + k) % N == 0 else 60, True)}) for k in range(N)])
+    scene('LZ_RESPIRATION', [(1500, {'dim': (255, True)}), (1500, {'dim': (30, True)})])
+    scene('LZ_PULSE', [(260, {'dim': 255}), (260, {'dim': 40})])
+    police = lambda a, b: (lambda i: col(a if i % 2 == 0 else b))
+    scene('LZ_POLICE', [(200, police('ROUGE', 'BLEU')), (200, police('BLEU', 'ROUGE'))])
+    scene('LZ_ARC_EN_CIEL', [(400, col(c)) for c in arc])
+    scene('LZ_ARC_DECALE', [(350, lambda i, k=k: col(arc[(i * 2 + k) % len(arc)])) for k in range(len(arc))])
+    r = random.Random('LZ_DISCO')
+    scene('LZ_DISCO', [(250, lambda i, cs=[r.choice(arc) for _ in range(N)]: col(cs[i])) for _ in range(12)])
+
+    # --- impacts et utilitaires
+    fixe('LZ_HIT_BLANC', col('BLANC'))
+    fixe('LZ_HIT_ROUGE', col('ROUGE'))
+    fixe('LZ_HIT_STROBE', {'dim': 255, 'strobe': STROBE['RAPIDE']})
+    FLASH.update({'LZ_HIT_BLANC', 'LZ_HIT_ROUGE', 'LZ_HIT_STROBE'})
+    fixe('LZ_LASERS_ON', {**col('VERT'), **look(1, 0)})
+    # un laser a la fois, 2 s chacun, motif simple au centre : verifier adresses et ordre
+    scene('LZ_TEST_PATCH', [(2000, lambda i, k=k: {**col('BLANC', 255 if i == k else 0), **look(1, 0)})
+                            for k in range(N)] + [(2000, {'dim': 0})])
+    noir = {'dim': 0, 'strobe': 0, 'fx': 0}
+    fixe('LZ_BLACKOUT', noir)
+    fixe('LZ_NOIR_TOTAL', noir)
+
+
+# ---------------------------------------------------------------- pages (5 x 8 pads)
+def row(prefix, names):
+    return [f'{prefix}{n}' for n in names]
+
+
+MOUVEMENTS = ['CERCLE', 'HUIT', 'VAGUE', 'BALAYAGE', 'ETOILE', 'CARRE1', 'TRIANGLE', 'LISSAJOUS']
+PAGES = [
+    ('LASER LIVE', [
+        row('LZ_COL_', ['BLANC', 'ROUGE', 'VERT', 'BLEU', 'JAUNE', 'CYAN', 'MAGENTA']) + ['LZ_MODE_ARC7'],
+        row('LZ_LOOK_', range(1, 9)),
+        row('LZ_', ['CHENILLARD', 'ALLER_RETOUR', 'PAIR_IMPAIR', 'POLICE', 'ARC_EN_CIEL', 'PULSE', 'VAGUE', 'DISCO']),
+        row('LZ_', ['ROT_LENT', 'ROT_RAPIDE', 'FLIPX_LENT', 'FLIPY_LENT', 'VAGUE_MOYENNE']) + ['LZ_MV_CERCLE.gpj',
+                                                                                              'LZ_MV_HUIT.gpj', 'LZ_ZOOM_VA_VIENT'],
+        row('LZ_', ['HIT_BLANC', 'HIT_ROUGE', 'HIT_STROBE', 'FX_ALEATOIRE', 'FX_ANIMATIONS', 'TRACE_AUTO', 'RESET',
+                    'BLACKOUT'])]),
+    ('COULEUR', [
+        row('LZ_COL_', ['BLANC', 'ROUGE', 'ORANGE', 'JAUNE', 'VERT', 'CYAN', 'BLEU', 'VIOLET']),
+        row('LZ_COL_', ['ROSE', 'MAGENTA', 'AMBRE', 'BLEU_CIEL', 'VERT_POMME', 'LAVANDE']) + row('LZ_MODE_', ['CHANGEMENT', 'ORIGINE']),
+        row('LZ_MODE_', ['ARC7', 'SEG2', 'SEG3', 'SEG4', 'SEG8', 'SEG16', 'SEG32', 'DEGRADE']),
+        row('LZ_FLUX_', FLUX) + ['LZ_MODE_ANALOGIQUE', 'LZ_MULTI', 'LZ_BI_ROUGE_BLEU'],
+        row('LZ_SEUL_', range(1, N + 1))[:4] + row('LZ_', ['PAIRES', 'IMPAIRES', 'GAUCHE', 'DROITE'])]),
+    ('MOTIFS', [row(f'LZ_G{g}_M', range(1, 9)) for g in (1, 2, 3, 4)]
+     + [row('LZ_ILDA1_A', range(1, 5)) + row('LZ_ILDA2_A', range(1, 5))]),
+    ('MOUVEMENT', [
+        row('LZ_', ['ANGLE_0', 'ANGLE_45', 'ANGLE_90', 'ROT_LENT', 'ROT_RAPIDE', 'ROT_INV_LENT', 'ROT_INV_RAPIDE',
+                    'FLIP_STOP']),
+        row('LZ_', ['FLIPX_LENT', 'FLIPX_RAPIDE', 'FLIPX_90', 'FLIPY_LENT', 'FLIPY_RAPIDE', 'FLIPY_90',
+                    'VAGUE_LENTE', 'VAGUE_RAPIDE']),
+        row('LZ_POS_', ['CENTRE', 'GAUCHE', 'DROITE', 'HAUT', 'BAS', 'EVENTAIL', 'CROISE']) + ['LZ_RESET'],
+        [f'LZ_MV_{m}.gpj' for m in MOUVEMENTS],
+        row('LZ_MACRO_', ['X1', 'X2', 'X3', 'Y1', 'Y2', 'Y3', 'STOP']) + ['LZ_VAGUE_MOYENNE']]),
+    ('EFFETS', [
+        row('LZ_FX_', ['INTERNE_1', 'INTERNE_2', 'INTERNE_3', 'LIGNES', 'ANIMATIONS', 'PAYSAGES', 'ALEATOIRE', 'STOP']),
+        row('LZ_', ['TRACE_1', 'TRACE_2', 'TRACE_AUTO', 'TRACE_ALLER_RETOUR', 'ZOOM_PETIT_GRAND', 'ZOOM_VA_VIENT',
+                    'ZOOM_IRREGULIER', 'ZOOM_STOP']),
+        row('LZ_STROBE_', ['LENT', 'MOYEN', 'RAPIDE', 'STOP', 'PAIRES', 'IMPAIRES']) + ['LZ_FLASH', 'LZ_FLASH_ALEATOIRE'],
+        row('LZ_', ['CHENILLARD', 'ALLER_RETOUR', 'REMPLISSAGE', 'CENTRE_EXT', 'ALEATOIRE', 'RESPIRATION', 'ARC_DECALE',
+                    'BI_VERT_VIOLET']),
+        row('LZ_', ['FX_LENT', 'FX_RAPIDE', 'TAILLE_PETITE', 'TAILLE_NORMALE', 'TAILLE_GRANDE', 'TEST_PATCH',
+                    'LASERS_ON', 'NOIR_TOTAL'])]),
+]
+
+COULEUR_BTN = {**{k: (r << 16) | (g << 8) | b for k, (r, g, b) in RGB.items()},
+               'NOIR': 0x303030, 'BLACKOUT': 0x303030, 'POLICE': 0x4040FF, 'STROBE': 0xFFFFFF, 'FLASH': 0xFFFFFF}
+FAMILLE = [('LZ_G', 0x00C0FF), ('LZ_ILDA', 0x00FFC0), ('LZ_LOOK', 0x00C0FF), ('LZ_MV_', 0xFFB000),
+           ('LZ_POS', 0xFFB000), ('LZ_ROT', 0xFFB000), ('LZ_ANGLE', 0xFFB000), ('LZ_FLIP', 0xFFB000),
+           ('LZ_MACRO', 0xFFB000), ('LZ_VAGUE_', 0xFFB000), ('LZ_FX', 0xFF00FF), ('LZ_TRACE', 0xFF00FF),
+           ('LZ_ZOOM', 0xFF00FF), ('LZ_TAILLE', 0x8080FF), ('LZ_MODE', 0xFF8000), ('LZ_FLUX', 0xFF8000)]
+
+
+def couleur_de(name):
+    base = name.replace('.gpj', '')
+    for m in base.split('_'):
+        if m in COULEUR_BTN:
+            return COULEUR_BTN[m]
+    if base.startswith('LZ_COL_') and base[7:] in RGB:
+        return COULEUR_BTN[base[7:]]
+    return next((c for p, c in FAMILLE if base.startswith(p)), 0x00FF40)
+
+
+# ---------------------------------------------------------------- ecriture
+def write_utf8_bom(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8-sig') as f:
+        f.write(text)
+
+
+def sections(text):
+    return [(m[1], m[2]) for m in re.finditer(r'(?ms)^\[([^\]\n]+)\]\n(.*?)(?=^\[|\Z)', text)]
+
+
+def kv(body):
+    return dict(re.findall(r'(?m)^(\w[\w ]*?) = ?(.*)$', body))
+
+
+def write_fiche():
+    t = ['ViewType = VIEW_TYPE_NOTHING', 'ViewPower = VIEW_POWER_LED30W', 'ViewAnglePan = 120', 'ViewAngleTilt = 90',
+         'ViewAngleBeam = 16', 'ViewReversePan = FALSE', 'ViewReverseTilt = FALSE', 'ViewReverseDimmer = FALSE',
+         'ViewReverseIris = FALSE', 'ViewColor = 65280', '3DViewShape = ', '2DViewImage = ', '']
+    for name, _, levels in CANAUX:
+        t.append(f'Channel = {name}')
+        if levels:
+            t.append(' ' + ' '.join(f'{n},{a},{b}' for n, a, b in levels) + ' ')
+        t.append('')
+    d = f'{DST}/fixtures'
+    shutil.rmtree(d, ignore_errors=True)
+    write_utf8_bom(f'{d}/{FICHE}.txt', '\n'.join(t) + '\n')
+
+
+def write_fixtures():
+    groupes = [('a', 'TOUT', lambda i: True), ('b', 'LASERS_PAIRS', lambda i: i % 2 == 0),
+               ('c', 'LASERS_IMPAIRS', lambda i: i % 2 == 1), ('d', 'GAUCHE', lambda i: i < N / 2),
+               ('e', 'DROITE', lambda i: i >= N / 2)]
+    t = ['']
+    for i in range(N):
+        g = ''.join(k for k, _, f in groupes if f(i))
+        t += [f'[Fixture{i + 1}]', f'address = {ADRESSE_DEPART + i * PAS_ADRESSE}', f'name = {NOMS[i]}', f'model = {FICHE}',
+              'quantity = 1', f'group = {g}', f'id = {IDS[i]}', 'offset_pan = 0', 'offset_tilt = 0', 'zoom_pan = 0', 'zoom_tilt = 0']
+    write_utf8_bom(f'{DST}/fixtures.ini', '\n'.join(t) + '\n')
+    write_utf8_bom(f'{DST}/Editor/groups.ini', '\n[Groups]\n' + ''.join(f'{k} = {n}\n' for k, n, _ in groupes)
+                   + '[NotUsedInLC]\n' + ''.join(f'{k} = 0\n' for k, _, _ in groupes))
+
+
+def write_scenes():
+    d = f'{DST}/scenes'
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+    for name, steps in SCENES.items():
+        out = ['<?xml version="1.0" encoding="UTF-8"?>', '', '<Scene>', '  <Fixtures>']
+        out += [f'    <Fixture id="{IDS[i]}" name="{NOMS[i]}" model="{FICHE}"/>' for i in range(N)]
+        out += ['  </Fixtures>', '  <Steps>']
+        for ms, etats in steps:
+            out.append(f'    <Step length="{ms}">')
+            for i, e in enumerate(etats):
+                out.append(f'      <Fixture id="{IDS[i]}">')
+                for role, v in sorted(e.items(), key=lambda kv_: INDEX[kv_[0]]):
+                    val, fade = v if isinstance(v, tuple) else (v, False)
+                    k = INDEX[role]
+                    out.append(f'        <Channel index="{k}" name="{CHANNELS[k]}" value="{val}"' + (' fade="1"' if fade else '') + '/>')
+                out.append('      </Fixture>')
+            out.append('    </Step>')
+        out += ['  </Steps>', '</Scene>', '']
+        with open(f'{d}/{name}.scex', 'w', encoding='utf-8') as f:
+            f.write('\n'.join(out))
+    print(f'scenes  {len(SCENES)}')
+
+
+def gpj(src_name):
+    """Mouvement de Generaliste (MV_TOUT_<forme>) -> meme courbe pan/tilt sur les lasers, centree (decalage 0)."""
+    text = open(f'{SRC}/Editor/Generator/projects/MV_TOUT_{src_name}.gpj', encoding='utf-8-sig').read()
+    out = []
+    for s, b in sections(text):
+        if s == 'Params':
+            out.append(f'[Params]\n{b}')
+            for i in range(N):
+                out.append(f'[Fixture_{i}]\nID = {IDS[i]}\nName = {NOMS[i]}\nDMX = {ADRESSE_DEPART + i * PAS_ADRESSE - 1}\n'
+                           f'Channels = {",".join(CHANNELS)}\nReversePan = 0\nReverseTilt = 0\nOffsetPan = 0\n'
+                           f'OffsetTilt = 0\nZoomPan = 0\nZoomTilt = 0\nExplodeIndex = 0\n')
+        elif s.startswith('Pan/Tilt') or s in CHANNELS:
+            out.append(f'[{s}]\n{b}')
+    return '\n' + ''.join(out)
+
+
+def write_live():
+    gen = sections(open(f'{SRC}/Live/live.ini', encoding='utf-8-sig').read())
+    devs = {}   # n° de page Generaliste -> peripherique MIDI (port du pont pour cette page)
+    for s, b in gen:
+        m = re.fullmatch(r'page(\d+)_button\d+', s)
+        if m:
+            d = kv(b)
+            if d.get('trigger_midi_device') and d.get('trigger_midi_type', '0') == '0':
+                devs.setdefault(int(m[1]), d['trigger_midi_device'])
+    modele = sections(open(f'{MODELE}/Live/live.ini', encoding='utf-8-sig').read())
+    palette = apc_palette()
+    pages_out, gpjs = [], set()
+    for p, (pname, lignes) in enumerate(PAGES, 1):
+        dev = devs.get(p, '0')
+        blocs = []
+        for l, ligne in enumerate(lignes, 1):
+            assert len(ligne) <= 8, (pname, l, len(ligne))
+            for c, name in enumerate(ligne, 1):
+                fichier = name if name.endswith('.gpj') else f'{name}.scex'
+                if fichier.endswith('.gpj'):
+                    gpjs.add(name[len('LZ_MV_'):-4])
+                elif name not in SCENES:
+                    sys.exit(f'{pname} : scene inconnue {name}')
+                note = (5 - l) * 8 + c - 1
+                anime = fichier.endswith('.gpj') or len(SCENES[name]) > 1
+                title = name.replace('.gpj', '').replace('LZ_', '').replace('MV_', '').replace('COL_', '').replace('MODE_', '')
+                rgb = couleur_de(name)
+                t = (rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255)
+                on, off = nearest_led(t, palette), nearest_led(tuple(v // 5 for v in t), palette)
+                x = [f'[page{p}_button{len(blocs) + 1}]', f'line = {l}', f'column = {c}', f'name = {fichier}',
+                     f'title = {title}', f'color = {rgb}', f'masterspeedfader = {1 if anime else 0}',
+                     f'trigger_midi_device = {dev}', 'trigger_midi_channel = 1', 'trigger_midi_type = 0',
+                     f'trigger_midi_note = {note}', 'trigger_midi_control = 0', f'trigger_midiout_device = {dev}',
+                     'trigger_midiout_channel = 1', 'trigger_midiout_type = 0', f'trigger_midiout_note = {note}',
+                     f'trigger_midiout_data = {on}', f'trigger_midiout_data_off = {off}']
+                if anime:
+                    x.append('speed_slider = yes')
+                if name in FLASH:
+                    x.append('flash = yes')
+                blocs.append('\n'.join(x))
+        pages_out.append(f'[page{p}]\nname = {pname}\nnb_buttons = {len(blocs)}\n' + '\n'.join(blocs) + '\n')
+
+    nb = len(PAGES)
+    live = next(b for s, b in modele if s == 'live')
+    live = '\n'.join(ln for ln in live.splitlines() if not ((m := re.match(r'buttonstab(\d+)_', ln)) and int(m[1]) > nb)) + '\n'
+    params = re.sub(r'(?m)^ActiveTab = .*$', 'ActiveTab = 0', next(b for s, b in modele if s == 'Params'))
+    faders = {0: (0, 'Intensite lasers', 'dimmer'), 2: (1, 'Vitesse', None), 3: (0, 'Taille motif', 'pattern size'),
+              4: (0, 'Vitesse effets laser', 'built-in dynamic effect speed'), 8: (0, 'Allumage general', 'dimmer')}
+    out_mf = ['[master_faders]']
+    for k in range(9):
+        typ, cap, ch = faders.get(k, (0, f'Libre {k + 1}', None))
+        out_mf += [f'type_fader{k} = {typ}', f'caption_fader{k} = {cap}',
+                   f'v8_master_fader{k} = ' + (''.join(f'{i},{ch}|' for i in IDS) if ch else '')]
+    board = [f'[board]\nnumber = {nb}'] + [f'[board{k}]\nscreen = {k - 1}\npage = {k}' for k in range(1, nb + 1)]
+    board += [f'[screen{k}]\ntitle = {PAGES[k][0]}\nwindow = no' for k in range(nb)]
+    txt = f'\n[page]\nnumber = {nb}\n\n' + ''.join(pages_out) + '[live]\n' + live + '[Params]\n' + params \
+        + '\n'.join(out_mf) + '\n' + '\n'.join(board) + '\n'
+    write_utf8_bom(f'{DST}/Live/live.ini', txt)
+
+    d = f'{DST}/Editor/Generator/projects'
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+    for m in sorted(gpjs):
+        write_utf8_bom(f'{d}/LZ_MV_{m}.gpj', gpj(m))
+    print(f'pages   {nb}, {sum(p.count("_button") for p in pages_out)} boutons ; mouvements {len(gpjs)}')
+
+
+def skeleton():
+    """1re creation : squelette vide du show `default` + courbes de Generaliste."""
+    if os.path.isdir(DST):
+        return
+    shutil.copytree(f'{V1}/default', DST, ignore=shutil.ignore_patterns(
+        '.git', 'scenes', 'projects', 'live.ini*', '*.log', 'fixtures_backup.ini', 'fixtures_midi_inputs.ini', '*.bak*',
+        '.DS_Store', 'fixtures'))
+    for sub in ('curves', 'curves_pantilt', 'curves_rgbcmy'):
+        shutil.copytree(f'{SRC}/Editor/Generator/{sub}', f'{DST}/Editor/Generator/{sub}', dirs_exist_ok=True)
+    subprocess.run(['git', 'init', '-q'], cwd=DST, check=True)
+
+
+def actif(root):
+    with open(f'{root}/param.ini', encoding='utf-8-sig', errors='replace') as f:
+        m = re.search(r'(?m)^PROJECT\s*=\s*(.+?)\s*$', f.read())
+    return m and m[1]
+
+
+def git_commit(msg):
+    subprocess.run(['git', 'add', '-A'], cwd=DST, check=True)
+    subprocess.run(['git', 'commit', '-qm', msg], cwd=DST)
+
+
+def convert_v2():
+    shutil.rmtree(f'{DST2}/generator/projects', ignore_errors=True)
+    env = dict(os.environ, TLC2_BOARDS=SHOW)
+    subprocess.run([sys.executable, f'{TOOLS}/convert_tlc2.py', DST, DST2], check=True)
+    subprocess.run([sys.executable, f'{TOOLS}/convert_tlc2_show.py', DST, DST2, DST2], check=True, env=env)
+
+
+def main():
+    if ADRESSE_DEPART + N * PAS_ADRESSE - 1 > 512:
+        sys.exit('CONFIG : adresses hors de l\'univers 1')
+    running = subprocess.run(['pgrep', '-fl', 'MacOS/TheLightingController'], capture_output=True, text=True).stdout
+    v2_up = 'TheLightingController_II' in running
+    v1_up = any('TheLightingController' in l and 'TheLightingController_II' not in l for l in running.splitlines())
+    if (v1_up and actif(f'{HOME}/TheLightingController') == SHOW) or (v2_up and actif(f'{HOME}/TheLightingController_II') == SHOW):
+        sys.exit(f'Le logiciel est ouvert sur {SHOW} : le fermer d\'abord (il reecrirait ses fichiers en quittant).')
+    if subprocess.run([f'{TOOLS}/save_show.sh', 'Sauvegarde avant new_laser.py']).returncode:
+        sys.exit('Sauvegarde echouee : abandon.')
+    existait = os.path.isdir(DST)
+    skeleton()
+    if existait:
+        git_commit('Avant regeneration (tools/new_laser.py)')
+    build_scenes()
+    write_fiche()
+    write_fixtures()
+    write_scenes()
+    write_live()
+    git_commit(f'{SHOW} genere : {N} lasers {FICHE} (tools/new_laser.py)')
+    convert_v2()
+    print(f'OK : {DST}\n     {DST2}')
+
+
+if __name__ == '__main__':
+    main()

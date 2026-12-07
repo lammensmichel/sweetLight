@@ -113,6 +113,12 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   12 max, 42 canaux chacune), sans Art-Net forcé. Copie la page BAD BOY de Generaliste et ses scènes/mouvements `BB_*` (machines
   en trop retirées), écrite en v1 (`LightShows/BadBoy`) puis convertie en TLC II (3 pages : BAD BOY, BB COULEURS, BB EFFETS).
   Relancer pour reprendre les modifs de Generaliste ; ⚠️ retouches faites dans l'appli écrasées. Ne change jamais le show actif.
+- **Show laser** (`tools/new_laser.py`, dossier `LightShows/Show laser`) : 4 lasers RGB d'animation en mode **22 canaux
+  « Pro »** (fiche `laser rgb 22ch` d'après la notice papier ; adresses 1/23/45/67 ; menu du laser : Mode = 0 DMX, Channel = 22CH).
+  CH15/16 nommés `pan`/`tilt` (= position du motif) → les courbes `MV_TOUT_*` de Generaliste servent de mouvements (`LZ_MV_*.gpj`,
+  décalage 0 = centre). Couleurs = canaux red/green/blue avec `color` = 2 (blanc fixe) ; un motif (`LZ_G*_M*`, `LZ_LOOK_*`) remet la
+  géométrie à zéro (recentre, coupe rotations/macros/effets). 5 pages : LASER LIVE, COULEUR, MOTIFS, MOUVEMENT, EFFETS. Écrit en v1
+  puis converti en TLC II comme Buddha. Valeurs « à vérifier » dans le CONFIG (centre pan/tilt 128, sens de la taille, blanc fixe = 2).
 - **Migration vers TheLightingController II** (`/Applications/TheLightingController_II`, shows dans
   `~/TheLightingController_II/LightShows/`, format XML different, aucun import de l'ancien format) :
   `tools/convert_tlc2.py [show_v1] [show_v2]` convertit le **patch + fiches machines** (`fixtures.ini` +
