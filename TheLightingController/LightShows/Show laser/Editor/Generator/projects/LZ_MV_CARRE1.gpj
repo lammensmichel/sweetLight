@@ -1,0 +1,113 @@
+﻿
+[Params]
+PanTiltShift = 0.0
+ExplodePanTilt = 0
+GroupRGB = 0
+FanPanOffset = 0
+FanTiltOffset = 0
+[Fixture_0]
+ID = 1794000001
+Name = laser
+DMX = 0
+Channels = dimmer,red,green,blue,strobe_speed,color,color flow speed,pattern selection,pattern group selection,pattern size,pattern zoom,pattern rotation around the center,pattern rotation around the X-axis,pattern rotation around the Y-axis,pan,tilt,x macro,y macro,x direction wave,pattern drawing,built in dynamic effect,built-in dynamic effect speed
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_1]
+ID = 1794000002
+Name = laser #2
+DMX = 22
+Channels = dimmer,red,green,blue,strobe_speed,color,color flow speed,pattern selection,pattern group selection,pattern size,pattern zoom,pattern rotation around the center,pattern rotation around the X-axis,pattern rotation around the Y-axis,pan,tilt,x macro,y macro,x direction wave,pattern drawing,built in dynamic effect,built-in dynamic effect speed
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_2]
+ID = 1794000003
+Name = laser #3
+DMX = 44
+Channels = dimmer,red,green,blue,strobe_speed,color,color flow speed,pattern selection,pattern group selection,pattern size,pattern zoom,pattern rotation around the center,pattern rotation around the X-axis,pattern rotation around the Y-axis,pan,tilt,x macro,y macro,x direction wave,pattern drawing,built in dynamic effect,built-in dynamic effect speed
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Fixture_3]
+ID = 1794000004
+Name = laser #4
+DMX = 66
+Channels = dimmer,red,green,blue,strobe_speed,color,color flow speed,pattern selection,pattern group selection,pattern size,pattern zoom,pattern rotation around the center,pattern rotation around the X-axis,pattern rotation around the Y-axis,pan,tilt,x macro,y macro,x direction wave,pattern drawing,built in dynamic effect,built-in dynamic effect speed
+ReversePan = 0
+ReverseTilt = 0
+OffsetPan = 0
+OffsetTilt = 0
+ZoomPan = 0
+ZoomTilt = 0
+ExplodeIndex = 0
+[Pan/Tilt/uPan/uTilt]
+Selected = 1
+CurveName = square1_cw
+Transition = 1
+Duration = 100
+Shift = 0.0
+Point_0 = 27853,32768
+Point_1 = 32768,44236
+Point_2 = 37683,32641
+Point_3 = 32768,21299
+[red]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[green]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[blue]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[strobe_speed]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[color]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535
+[dimmer]
+Selected = 0
+CurveName = Default Curve
+Transition = 0
+Duration = 50
+Shift = 0.0
+Point_0 = 0,65535
+Point_1 = 65535,65535

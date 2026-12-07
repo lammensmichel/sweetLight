@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1794000001" name="laser" model="laser rgb 22ch"/>
+    <Fixture id="1794000002" name="laser #2" model="laser rgb 22ch"/>
+    <Fixture id="1794000003" name="laser #3" model="laser rgb 22ch"/>
+    <Fixture id="1794000004" name="laser #4" model="laser rgb 22ch"/>
+  </Fixtures>
+  <Steps>
+    <Step length="2000">
+      <Fixture id="1794000001">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="red" value="255"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="strobe_speed" value="0"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="7" name="pattern selection" value="16"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="9" name="pattern size" value="140"/>
+        <Channel index="10" name="pattern zoom" value="0"/>
+        <Channel index="11" name="pattern rotation around the center" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="14" name="pan" value="128"/>
+        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="16" name="x macro" value="0"/>
+        <Channel index="17" name="y macro" value="0"/>
+        <Channel index="18" name="x direction wave" value="0"/>
+        <Channel index="19" name="pattern drawing" value="0"/>
+        <Channel index="20" name="built in dynamic effect" value="0"/>
+      </Fixture>
+      <Fixture id="1794000002">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="red" value="255"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="strobe_speed" value="0"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="7" name="pattern selection" value="16"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="9" name="pattern size" value="140"/>
+        <Channel index="10" name="pattern zoom" value="0"/>
+        <Channel index="11" name="pattern rotation around the center" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="14" name="pan" value="128"/>
+        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="16" name="x macro" value="0"/>
+        <Channel index="17" name="y macro" value="0"/>
+        <Channel index="18" name="x direction wave" value="0"/>
+        <Channel index="19" name="pattern drawing" value="0"/>
+        <Channel index="20" name="built in dynamic effect" value="0"/>
+      </Fixture>
+      <Fixture id="1794000003">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="red" value="255"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="strobe_speed" value="0"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="7" name="pattern selection" value="16"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="9" name="pattern size" value="140"/>
+        <Channel index="10" name="pattern zoom" value="0"/>
+        <Channel index="11" name="pattern rotation around the center" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="14" name="pan" value="128"/>
+        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="16" name="x macro" value="0"/>
+        <Channel index="17" name="y macro" value="0"/>
+        <Channel index="18" name="x direction wave" value="0"/>
+        <Channel index="19" name="pattern drawing" value="0"/>
+        <Channel index="20" name="built in dynamic effect" value="0"/>
+      </Fixture>
+      <Fixture id="1794000004">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="red" value="255"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="strobe_speed" value="0"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="7" name="pattern selection" value="16"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="9" name="pattern size" value="140"/>
+        <Channel index="10" name="pattern zoom" value="0"/>
+        <Channel index="11" name="pattern rotation around the center" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="14" name="pan" value="128"/>
+        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="16" name="x macro" value="0"/>
+        <Channel index="17" name="y macro" value="0"/>
+        <Channel index="18" name="x direction wave" value="0"/>
+        <Channel index="19" name="pattern drawing" value="0"/>
+        <Channel index="20" name="built in dynamic effect" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="2000">
+      <Fixture id="1794000001">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="red" value="255"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="strobe_speed" value="0"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="7" name="pattern selection" value="16"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="9" name="pattern size" value="140"/>
+        <Channel index="10" name="pattern zoom" value="0"/>
+        <Channel index="11" name="pattern rotation around the center" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="14" name="pan" value="128"/>
+        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="16" name="x macro" value="0"/>
+        <Channel index="17" name="y macro" value="0"/>
+        <Channel index="18" name="x direction wave" value="0"/>
+        <Channel index="19" name="pattern drawing" value="0"/>
+        <Channel index="20" name="built in dynamic effect" value="0"/>
+      </Fixture>
+      <Fixture id="1794000002">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="red" value="255"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="strobe_speed" value="0"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="7" name="pattern selection" value="16"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="9" name="pattern size" value="140"/>
+        <Channel index="10" name="pattern zoom" value="0"/>
+        <Channel index="11" name="pattern rotation around the center" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="14" name="pan" value="128"/>
+        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="16" name="x macro" value="0"/>
+        <Channel index="17" name="y macro" value="0"/>
+        <Channel index="18" name="x direction wave" value="0"/>
+        <Channel index="19" name="pattern drawing" value="0"/>
+        <Channel index="20" name="built in dynamic effect" value="0"/>
+      </Fixture>
+      <Fixture id="1794000003">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="red" value="255"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="strobe_speed" value="0"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="7" name="pattern selection" value="16"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="9" name="pattern size" value="140"/>
+        <Channel index="10" name="pattern zoom" value="0"/>
+        <Channel index="11" name="pattern rotation around the center" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="14" name="pan" value="128"/>
+        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="16" name="x macro" value="0"/>
+        <Channel index="17" name="y macro" value="0"/>
+        <Channel index="18" name="x direction wave" value="0"/>
+        <Channel index="19" name="pattern drawing" value="0"/>
+        <Channel index="20" name="built in dynamic effect" value="0"/>
+      </Fixture>
+      <Fixture id="1794000004">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="red" value="255"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="strobe_speed" value="0"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="7" name="pattern selection" value="16"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="9" name="pattern size" value="140"/>
+        <Channel index="10" name="pattern zoom" value="0"/>
+        <Channel index="11" name="pattern rotation around the center" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="14" name="pan" value="128"/>
+        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="16" name="x macro" value="0"/>
+        <Channel index="17" name="y macro" value="0"/>
+        <Channel index="18" name="x direction wave" value="0"/>
+        <Channel index="19" name="pattern drawing" value="0"/>
+        <Channel index="20" name="built in dynamic effect" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="2000">
+      <Fixture id="1794000001">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="red" value="255"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="strobe_speed" value="0"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="7" name="pattern selection" value="16"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="9" name="pattern size" value="140"/>
+        <Channel index="10" name="pattern zoom" value="0"/>
+        <Channel index="11" name="pattern rotation around the center" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="14" name="pan" value="128"/>
+        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="16" name="x macro" value="0"/>
+        <Channel index="17" name="y macro" value="0"/>
+        <Channel index="18" name="x direction wave" value="0"/>
+        <Channel index="19" name="pattern drawing" value="0"/>
+        <Channel index="20" name="built in dynamic effect" value="0"/>
+      </Fixture>
+      <Fixture id="1794000002">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="red" value="255"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="strobe_speed" value="0"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="7" name="pattern selection" value="16"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="9" name="pattern size" value="140"/>
+        <Channel index="10" name="pattern zoom" value="0"/>
+        <Channel index="11" name="pattern rotation around the center" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="14" name="pan" value="128"/>
+        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="16" name="x macro" value="0"/>
+        <Channel index="17" name="y macro" value="0"/>
+        <Channel index="18" name="x direction wave" value="0"/>
+        <Channel index="19" name="pattern drawing" value="0"/>
+        <Channel index="20" name="built in dynamic effect" value="0"/>
+      </Fixture>
+      <Fixture id="1794000003">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="red" value="255"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="strobe_speed" value="0"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="7" name="pattern selection" value="16"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="9" name="pattern size" value="140"/>
+        <Channel index="10" name="pattern zoom" value="0"/>
+        <Channel index="11" name="pattern rotation around the center" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="14" name="pan" value="128"/>
+        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="16" name="x macro" value="0"/>
+        <Channel index="17" name="y macro" value="0"/>
+        <Channel index="18" name="x direction wave" value="0"/>
+        <Channel index="19" name="pattern drawing" value="0"/>
+        <Channel index="20" name="built in dynamic effect" value="0"/>
+      </Fixture>
+      <Fixture id="1794000004">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="red" value="255"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="strobe_speed" value="0"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="7" name="pattern selection" value="16"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="9" name="pattern size" value="140"/>
+        <Channel index="10" name="pattern zoom" value="0"/>
+        <Channel index="11" name="pattern rotation around the center" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="14" name="pan" value="128"/>
+        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="16" name="x macro" value="0"/>
+        <Channel index="17" name="y macro" value="0"/>
+        <Channel index="18" name="x direction wave" value="0"/>
+        <Channel index="19" name="pattern drawing" value="0"/>
+        <Channel index="20" name="built in dynamic effect" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="2000">
+      <Fixture id="1794000001">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="red" value="255"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="strobe_speed" value="0"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="7" name="pattern selection" value="16"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="9" name="pattern size" value="140"/>
+        <Channel index="10" name="pattern zoom" value="0"/>
+        <Channel index="11" name="pattern rotation around the center" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="14" name="pan" value="128"/>
+        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="16" name="x macro" value="0"/>
+        <Channel index="17" name="y macro" value="0"/>
+        <Channel index="18" name="x direction wave" value="0"/>
+        <Channel index="19" name="pattern drawing" value="0"/>
+        <Channel index="20" name="built in dynamic effect" value="0"/>
+      </Fixture>
+      <Fixture id="1794000002">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="red" value="255"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="strobe_speed" value="0"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="7" name="pattern selection" value="16"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="9" name="pattern size" value="140"/>
+        <Channel index="10" name="pattern zoom" value="0"/>
+        <Channel index="11" name="pattern rotation around the center" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="14" name="pan" value="128"/>
+        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="16" name="x macro" value="0"/>
+        <Channel index="17" name="y macro" value="0"/>
+        <Channel index="18" name="x direction wave" value="0"/>
+        <Channel index="19" name="pattern drawing" value="0"/>
+        <Channel index="20" name="built in dynamic effect" value="0"/>
+      </Fixture>
+      <Fixture id="1794000003">
+        <Channel index="0" name="dimmer" value="0"/>
+        <Channel index="1" name="red" value="255"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="strobe_speed" value="0"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="7" name="pattern selection" value="16"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="9" name="pattern size" value="140"/>
+        <Channel index="10" name="pattern zoom" value="0"/>
+        <Channel index="11" name="pattern rotation around the center" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="14" name="pan" value="128"/>
+        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="16" name="x macro" value="0"/>
+        <Channel index="17" name="y macro" value="0"/>
+        <Channel index="18" name="x direction wave" value="0"/>
+        <Channel index="19" name="pattern drawing" value="0"/>
+        <Channel index="20" name="built in dynamic effect" value="0"/>
+      </Fixture>
+      <Fixture id="1794000004">
+        <Channel index="0" name="dimmer" value="255"/>
+        <Channel index="1" name="red" value="255"/>
+        <Channel index="2" name="green" value="255"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="4" name="strobe_speed" value="0"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="7" name="pattern selection" value="16"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="9" name="pattern size" value="140"/>
+        <Channel index="10" name="pattern zoom" value="0"/>
+        <Channel index="11" name="pattern rotation around the center" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="14" name="pan" value="128"/>
+        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="16" name="x macro" value="0"/>
+        <Channel index="17" name="y macro" value="0"/>
+        <Channel index="18" name="x direction wave" value="0"/>
+        <Channel index="19" name="pattern drawing" value="0"/>
+        <Channel index="20" name="built in dynamic effect" value="0"/>
+      </Fixture>
+    </Step>
+    <Step length="2000">
+      <Fixture id="1794000001">
+        <Channel index="0" name="dimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1794000002">
+        <Channel index="0" name="dimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1794000003">
+        <Channel index="0" name="dimmer" value="0"/>
+      </Fixture>
+      <Fixture id="1794000004">
+        <Channel index="0" name="dimmer" value="0"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>

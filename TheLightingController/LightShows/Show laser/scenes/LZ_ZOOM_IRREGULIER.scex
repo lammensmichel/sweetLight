@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1794000001" name="laser" model="laser rgb 22ch"/>
+    <Fixture id="1794000002" name="laser #2" model="laser rgb 22ch"/>
+    <Fixture id="1794000003" name="laser #3" model="laser rgb 22ch"/>
+    <Fixture id="1794000004" name="laser #4" model="laser rgb 22ch"/>
+  </Fixtures>
+  <Steps>
+    <Step length="500">
+      <Fixture id="1794000001">
+        <Channel index="10" name="pattern zoom" value="195"/>
+      </Fixture>
+      <Fixture id="1794000002">
+        <Channel index="10" name="pattern zoom" value="195"/>
+      </Fixture>
+      <Fixture id="1794000003">
+        <Channel index="10" name="pattern zoom" value="195"/>
+      </Fixture>
+      <Fixture id="1794000004">
+        <Channel index="10" name="pattern zoom" value="195"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>
