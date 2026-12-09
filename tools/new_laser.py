@@ -2,9 +2,14 @@
 """Cree / regenere le show « Show laser » (v1 ET TheLightingController II) : 4 lasers RGB d'animation
 en mode DMX 22 canaux (« Pro »), 5 pages APC40 (LASER LIVE, COULEUR, MOTIFS, MOUVEMENT, EFFETS).
 
-Fiche d'apres la notice papier du laser (table « 22-channel model », photos du 2026-12-08).
-Reglage SUR chaque laser (menu, code de deverrouillage HAUT-BAS-HAUT-BAS) :
-  Mode Setting = 0 (DMX) ; Channel Settings = 22CH ; Address Code = 1 / 23 / 45 / 67.
+Deux modeles de laser (bloc CONFIG, MODELES) :
+  - lasers 1-2 : fiche « 22-channel model » (notice photographiee le 2026-12-08) ;
+    reglage SUR le laser (code HAUT-BAS-HAUT-BAS) : Mode Setting = 0 (DMX), Channel Settings = 22CH ;
+  - lasers 3-4 : autre modele, mode « Professional 21-channel » (notice photographiee le 2026-12-09) :
+    mettre le laser en DMX 21 canaux. Pas de macros X/Y : remplacees par la trajectoire circulaire (CH17) ;
+    pan/tilt : 51-204 = position, en dehors = deplacement auto (les valeurs sont bornees a 51-204).
+  Adresses : 1 / 23 / 45 / 67 (le 21CH laisse un canal libre, 66 et 88).
+Les scenes sont ecrites avec les valeurs du 22CH puis traduites pour le 21CH (convertir()).
 
 Changer le rig = bloc CONFIG (nombre, adresses) puis relancer. Valeurs DMX = centre des plages de la
 notice ; celles marquees « a verifier » sont des estimations (plage non detaillee dans la notice).
@@ -25,6 +30,8 @@ ADRESSE_DEPART = 1
 PAS_ADRESSE = 22
 SHOW = 'Show laser'
 FICHE = 'laser rgb 22ch'
+FICHE_21 = 'laser rgb 21ch'
+MODELES = [FICHE, FICHE, FICHE_21, FICHE_21]   # modele de chaque laser, dans l'ordre des adresses
 NOM = 'laser'
 ID_DEPART = 1794000001
 
@@ -76,6 +83,56 @@ CANAUX = [
 ]
 assert len(CANAUX) == 22
 
+# 2e modele, mode « Professional 21-channel » : memes noms de canaux que le 22CH quand la fonction existe
+# (les faders maitres et les mouvements visent les canaux par leur nom)
+CANAUX_21 = [
+    ('dimmer', 'dim', []),
+    ('red', 'r', []),
+    ('green', 'g', []),
+    ('blue', 'b', []),
+    ('strobe_speed', 'strobe', [('no strobe', 0, 9), ('strobe slow to fast', 10, 255)]),
+    ('color', 'couleur', [('fixed colors white-red-blue-pink-cyan-yellow-green', 0, 35),
+                          ('overall color change', 36, 39), ('default color', 40, 44), ('colorful colors', 45, 48),
+                          ('2 segments', 49, 64), ('3 segments', 65, 84), ('4 segments', 85, 100),
+                          ('8 segments', 101, 116), ('16 segments', 117, 164), ('32 segments', 165, 212),
+                          ('color dynamic flow 1', 213, 219), ('color dynamic flow 2', 220, 226),
+                          ('color dynamic flow 3', 227, 233), ('color dynamic flow 4', 234, 240),
+                          ('color dynamic flow 5', 241, 247), ('color dynamic flow 6', 248, 255)]),
+    ('color flow speed', 'flux', [('no color flowing', 0, 9), ('color flow forward slow to fast', 10, 127),
+                                  ('color flow reverse slow to fast', 128, 255)]),
+    ('pattern selection', 'motif', []),
+    ('pattern group selection', 'groupe', [('built-in group 1', 0, 24), ('built-in group 2', 25, 49),
+                                           ('built-in group 3', 50, 74), ('built-in group 4', 75, 99),
+                                           ('built-in group 5', 100, 124), ('ILDA animation 1', 125, 149),
+                                           ('ILDA animation 2', 150, 174), ('ILDA animation 3', 175, 199),
+                                           ('ILDA animation 4', 200, 224), ('ILDA animation 5', 225, 255)]),
+    ('pattern size', 'taille', []),
+    ('pattern zoom', 'zoom', [('pattern size selection', 0, 15), ('zoom small to large speed', 16, 55),
+                              ('zoom large to small speed', 56, 95), ('zoom speed', 96, 135),
+                              ('2-segment irregular cyclic zoom', 136, 175), ('3-segment irregular cyclic zoom', 176, 215),
+                              ('4-segment irregular cyclic zoom', 216, 255)]),
+    ('pattern rotation around the center', 'rot', [('rotation angle', 0, 127), ('forward rotation speed', 128, 191),
+                                                   ('reverse rotation speed', 192, 255)]),
+    ('pattern rotation around the X-axis', 'flipx', [('pan rotation position', 0, 127),
+                                                     ('pan rotation speed', 128, 255)]),
+    ('pattern rotation around the Y-axis', 'flipy', [('tilt rotation position', 0, 127),
+                                                     ('tilt rotation speed', 128, 255)]),
+    ('pan', 'pan', [('no function', 0, 1), ('pan move forward fast to slow', 2, 50), ('pan position', 51, 204),
+                    ('pan move back slow to fast', 205, 255)]),
+    ('tilt', 'tilt', [('no function', 0, 1), ('tilt move forward fast to slow', 2, 50), ('tilt position', 51, 204),
+                      ('tilt move back slow to fast', 205, 255)]),
+    ('circular trajectory', 'cercle', [('no function', 0, 1), ('circle forward speed increasing', 2, 127),
+                                       ('circle reverse speed increasing', 128, 255)]),
+    ('x direction wave', 'vague', [('no wave', 0, 9), ('wave range and speed', 10, 255)]),
+    ('pattern drawing', 'trace', [('no drawing', 0, 1), ('manual drawing 1', 2, 63), ('manual drawing 2', 64, 127),
+                                  ('auto drawing increase', 128, 153), ('auto drawing decrease', 154, 179),
+                                  ('auto drawing in and out reverse', 180, 205), ('auto drawing in and out', 206, 255)]),
+    ('built in dynamic effect', 'fx', [('no function', 0, 1), ('built-in effects selection', 2, 253),
+                                       ('random all effects', 254, 255)]),
+    ('built-in dynamic effect speed', 'fxv', [('default speed', 0, 1), ('effect speed slow to fast', 2, 255)]),
+]
+assert len(CANAUX_21) == 21
+
 RGB = {'BLANC': (255, 255, 255), 'ROUGE': (255, 0, 0), 'ORANGE': (255, 80, 0), 'JAUNE': (255, 200, 0),
        'VERT': (0, 255, 0), 'CYAN': (0, 255, 255), 'BLEU': (0, 0, 255), 'VIOLET': (130, 0, 255),
        'ROSE': (255, 0, 110), 'MAGENTA': (255, 0, 255), 'AMBRE': (255, 130, 0), 'BLEU_CIEL': (60, 160, 255),
@@ -91,6 +148,13 @@ STROBE = {'LENT': 40, 'MOYEN': 130, 'RAPIDE': 240}
 CENTRE = 128            # pan/tilt : centre suppose de la plage 0-255 (a verifier)
 FX = {'INTERNE_1': 20, 'INTERNE_2': 70, 'INTERNE_3': 120, 'INTERNE_4': 170, 'LIGNES': 208, 'ANIMATIONS': 219,
       'PAYSAGES': 229, 'ALEATOIRE': 245}
+# traduction 22CH -> 21CH (centre des plages de la notice 21CH)
+MODES_21 = {'CHANGEMENT': 37, 'ORIGINE': 42, 'ARC7': 46, 'SEG2': 56, 'SEG3': 75, 'SEG4': 92, 'SEG8': 108,
+            'SEG16': 140, 'SEG32': 188, 'ANALOGIQUE': 230, 'DEGRADE': 251}   # ANALOGIQUE -> flux 3, DEGRADE -> flux 6
+FX_21 = {'INTERNE_1': 20, 'INTERNE_2': 70, 'INTERNE_3': 120, 'INTERNE_4': 170, 'LIGNES': 200, 'ANIMATIONS': 225,
+         'PAYSAGES': 245, 'ALEATOIRE': 255}   # pas de familles en 21CH : LIGNES/ANIMATIONS/PAYSAGES = effets internes
+MACRO_21 = {55: 40, 135: 80, 215: 120}   # macro 1/2/3 -> cercle avant (macro X) ou arriere (+128, macro Y)
+POS_21 = (51, 204)                       # pan/tilt : plage « position » du 21CH
 # ---------------------------------------------------------------- fin CONFIG
 
 HOME = os.path.expanduser('~')
@@ -103,10 +167,41 @@ sys.argv = sys.argv[:1]
 from convert_tlc2_show import apc_palette, nearest_led  # noqa: E402
 
 N = NB_LASERS
+assert len(MODELES) == N
 IDS = [ID_DEPART + i for i in range(N)]
 NOMS = [NOM if i == 0 else f'{NOM} #{i + 1}' for i in range(N)]
-CHANNELS = [c for c, _, _ in CANAUX]
-INDEX = {role: k for k, (_, role, _) in enumerate(CANAUX)}
+FICHES = {FICHE: CANAUX, FICHE_21: CANAUX_21}
+CHANNELS = {m: [c for c, _, _ in FICHES[m]] for m in FICHES}
+INDEX = {m: {role: k for k, (_, role, _) in enumerate(FICHES[m])} for m in FICHES}
+ADRESSES = []
+for _m in MODELES:
+    ADRESSES.append(ADRESSE_DEPART if not ADRESSES else ADRESSES[-1] + PAS_ADRESSE)
+INV = lambda d: {v: k for k, v in d.items()}   # noqa: E731
+
+
+def convertir(modele, etat):
+    """Etat ecrit en valeurs 22CH -> valeurs du modele du laser ({role: valeur ou (valeur, fondu)})."""
+    if modele == FICHE:
+        return etat
+    out = {}
+    for role, v in etat.items():
+        val, fade = v if isinstance(v, tuple) else (v, False)
+        if role == 'couleur' and val in INV(MODES):
+            val = MODES_21[INV(MODES)[val]]
+        elif role == 'fx' and val in INV(FX):
+            val = FX_21[INV(FX)[val]]
+        elif role == 'vague' and val:
+            val = max(val, 10)
+        elif role in ('pan', 'tilt'):
+            val = min(max(val, POS_21[0]), POS_21[1])
+        elif role in ('macrox', 'macroy'):
+            autre = etat.get('macroy' if role == 'macrox' else 'macrox', 0)
+            if not val and autre:
+                continue          # l'autre macro pilote le cercle
+            role, val = 'cercle', (MACRO_21.get(val, 80) + (128 if role == 'macroy' else 0) if val else 0)
+        if role in INDEX[modele]:
+            out[role] = (val, True) if fade else val
+    return out
 SCENES = {}   # nom -> [(duree_ms, [etat de chaque laser])], etat = {role: valeur ou (valeur, True) = fondu}
 FLASH = set()
 
@@ -343,18 +438,22 @@ def kv(body):
     return dict(re.findall(r'(?m)^(\w[\w ]*?) = ?(.*)$', body))
 
 
-def write_fiche():
+def write_fiche(nom, canaux):
     t = ['ViewType = VIEW_TYPE_NOTHING', 'ViewPower = VIEW_POWER_LED30W', 'ViewAnglePan = 120', 'ViewAngleTilt = 90',
          'ViewAngleBeam = 16', 'ViewReversePan = FALSE', 'ViewReverseTilt = FALSE', 'ViewReverseDimmer = FALSE',
          'ViewReverseIris = FALSE', 'ViewColor = 65280', '3DViewShape = ', '2DViewImage = ', '']
-    for name, _, levels in CANAUX:
+    for name, _, levels in canaux:
         t.append(f'Channel = {name}')
         if levels:
             t.append(' ' + ' '.join(f'{n},{a},{b}' for n, a, b in levels) + ' ')
         t.append('')
-    d = f'{DST}/fixtures'
-    shutil.rmtree(d, ignore_errors=True)
-    write_utf8_bom(f'{d}/{FICHE}.txt', '\n'.join(t) + '\n')
+    write_utf8_bom(f'{DST}/fixtures/{nom}.txt', '\n'.join(t) + '\n')
+
+
+def write_fiches():
+    shutil.rmtree(f'{DST}/fixtures', ignore_errors=True)
+    for m in sorted(set(MODELES)):
+        write_fiche(m, FICHES[m])
 
 
 def write_fixtures():
@@ -364,7 +463,7 @@ def write_fixtures():
     t = ['']
     for i in range(N):
         g = ''.join(k for k, _, f in groupes if f(i))
-        t += [f'[Fixture{i + 1}]', f'address = {ADRESSE_DEPART + i * PAS_ADRESSE}', f'name = {NOMS[i]}', f'model = {FICHE}',
+        t += [f'[Fixture{i + 1}]', f'address = {ADRESSES[i]}', f'name = {NOMS[i]}', f'model = {MODELES[i]}',
               'quantity = 1', f'group = {g}', f'id = {IDS[i]}', 'offset_pan = 0', 'offset_tilt = 0', 'zoom_pan = 0', 'zoom_tilt = 0']
     write_utf8_bom(f'{DST}/fixtures.ini', '\n'.join(t) + '\n')
     write_utf8_bom(f'{DST}/Editor/groups.ini', '\n[Groups]\n' + ''.join(f'{k} = {n}\n' for k, n, _ in groupes)
@@ -377,16 +476,17 @@ def write_scenes():
     os.makedirs(d)
     for name, steps in SCENES.items():
         out = ['<?xml version="1.0" encoding="UTF-8"?>', '', '<Scene>', '  <Fixtures>']
-        out += [f'    <Fixture id="{IDS[i]}" name="{NOMS[i]}" model="{FICHE}"/>' for i in range(N)]
+        out += [f'    <Fixture id="{IDS[i]}" name="{NOMS[i]}" model="{MODELES[i]}"/>' for i in range(N)]
         out += ['  </Fixtures>', '  <Steps>']
         for ms, etats in steps:
             out.append(f'    <Step length="{ms}">')
             for i, e in enumerate(etats):
+                m = MODELES[i]
                 out.append(f'      <Fixture id="{IDS[i]}">')
-                for role, v in sorted(e.items(), key=lambda kv_: INDEX[kv_[0]]):
+                for role, v in sorted(convertir(m, e).items(), key=lambda kv_: INDEX[m][kv_[0]]):
                     val, fade = v if isinstance(v, tuple) else (v, False)
-                    k = INDEX[role]
-                    out.append(f'        <Channel index="{k}" name="{CHANNELS[k]}" value="{val}"' + (' fade="1"' if fade else '') + '/>')
+                    k = INDEX[m][role]
+                    out.append(f'        <Channel index="{k}" name="{CHANNELS[m][k]}" value="{val}"' + (' fade="1"' if fade else '') + '/>')
                 out.append('      </Fixture>')
             out.append('    </Step>')
         out += ['  </Steps>', '</Scene>', '']
@@ -403,10 +503,10 @@ def gpj(src_name):
         if s == 'Params':
             out.append(f'[Params]\n{b}')
             for i in range(N):
-                out.append(f'[Fixture_{i}]\nID = {IDS[i]}\nName = {NOMS[i]}\nDMX = {ADRESSE_DEPART + i * PAS_ADRESSE - 1}\n'
-                           f'Channels = {",".join(CHANNELS)}\nReversePan = 0\nReverseTilt = 0\nOffsetPan = 0\n'
+                out.append(f'[Fixture_{i}]\nID = {IDS[i]}\nName = {NOMS[i]}\nDMX = {ADRESSES[i] - 1}\n'
+                           f'Channels = {",".join(CHANNELS[MODELES[i]])}\nReversePan = 0\nReverseTilt = 0\nOffsetPan = 0\n'
                            f'OffsetTilt = 0\nZoomPan = 0\nZoomTilt = 0\nExplodeIndex = 0\n')
-        elif s.startswith('Pan/Tilt') or s in CHANNELS:
+        elif s.startswith('Pan/Tilt') or any(s in c for c in CHANNELS.values()):
             out.append(f'[{s}]\n{b}')
     return '\n' + ''.join(out)
 
@@ -509,7 +609,7 @@ def convert_v2():
 
 
 def main():
-    if ADRESSE_DEPART + N * PAS_ADRESSE - 1 > 512:
+    if ADRESSES[-1] + len(FICHES[MODELES[-1]]) - 1 > 512:
         sys.exit('CONFIG : adresses hors de l\'univers 1')
     running = subprocess.run(['pgrep', '-fl', 'MacOS/TheLightingController'], capture_output=True, text=True).stdout
     v2_up = 'TheLightingController_II' in running
@@ -523,11 +623,12 @@ def main():
     if existait:
         git_commit('Avant regeneration (tools/new_laser.py)')
     build_scenes()
-    write_fiche()
+    write_fiches()
     write_fixtures()
     write_scenes()
     write_live()
-    git_commit(f'{SHOW} genere : {N} lasers {FICHE} (tools/new_laser.py)')
+    git_commit(f'{SHOW} genere : {N} lasers ' + ', '.join(f'{MODELES.count(m)} x {m}' for m in sorted(set(MODELES)))
+               + ' (tools/new_laser.py)')
     convert_v2()
     print(f'OK : {DST}\n     {DST2}')
 
