@@ -358,9 +358,74 @@ def build_scenes():
     # un laser a la fois, 2 s chacun, motif simple au centre : verifier adresses et ordre
     scene('LZ_TEST_PATCH', [(2000, lambda i, k=k: {**col('BLANC', 255 if i == k else 0), **look(1, 0)})
                             for k in range(N)] + [(2000, {'dim': 0})])
+    build_tableaux()
     noir = {'dim': 0, 'strobe': 0, 'fx': 0}
     fixe('LZ_BLACKOUT', noir)
     fixe('LZ_NOIR_TOTAL', noir)
+
+
+# ---------------------------------------------------------------- tableaux complets (page TABLEAUX)
+def tab(groupe, motif, couleur='ARC7', flux=None, taille='NORMALE', **anim):
+    """Etat COMPLET d'un laser : tous les canaux poses, donc un pad = un rendu fini, anime par le laser.
+    couleur = un mode de MODES (multicolore) ou une couleur de RGB ; anim = roles a animer (rot, vague, ...)."""
+    e = {'dim': 255, 'strobe': 0, 'groupe': GROUPES[groupe], 'motif': MOTIF[motif], 'taille': TAILLE[taille],
+         'flux': FLUX['AVANT_LENT'] if flux is None else FLUX[flux], 'fxv': 0, **GEO}
+    e.update(col(couleur) if couleur in RGB else mode(couleur))
+    e.update(anim)
+    return e
+
+
+TABLEAUX = []   # 5 lignes x 8, dans l'ordre de la page
+
+
+def tableau(nom, etat):
+    scene(f'LZ_T_{nom}', [(500, etat)])
+    TABLEAUX.append(f'LZ_T_{nom}')
+
+
+def build_tableaux():
+    TABLEAUX.clear()
+    gauche = lambda i: i < N / 2   # noqa: E731
+    # L1 : animations ILDA internes du laser (deja animees), couleurs qui coulent
+    for k, (g, m, c, f) in enumerate([('ILDA1', 0, 'SEG4', 'AVANT_LENT'), ('ILDA1', 2, 'ARC7', 'AVANT_RAPIDE'),
+                                      ('ILDA1', 4, 'SEG8', 'ARRIERE_LENT'), ('ILDA1', 6, 'DEGRADE', 'AVANT_LENT'),
+                                      ('ILDA2', 0, 'SEG3', 'AVANT_LENT'), ('ILDA2', 2, 'SEG16', 'AVANT_RAPIDE'),
+                                      ('ILDA2', 4, 'ARC7', 'ARRIERE_RAPIDE'), ('ILDA2', 6, 'ANALOGIQUE', 'AVANT_LENT')], 1):
+        tableau(f'ANIM_{k}', tab(g, m, c, f))
+    # L2 : vagues / ondes (vague X + rotation 3D + couleurs qui coulent)
+    tableau('VAGUE_DOUCE', tab(1, 0, 'SEG4', vague=60))
+    tableau('VAGUE_FORTE', tab(1, 1, 'ARC7', vague=200))
+    tableau('ONDE_3D', tab(1, 2, 'SEG8', vague=120, flipx=150))
+    tableau('HOULE', tab(2, 0, 'DEGRADE', vague=90, flipy=145))
+    tableau('SERPENT', tab(1, 3, 'SEG16', 'AVANT_RAPIDE', vague=170, trace=230))
+    tableau('NAPPE', tab(1, 0, 'CYAN', 'STOP', 'GRANDE', flipx=140, vague=40))
+    tableau('OCEAN', tab(2, 2, 'BLEU', 'STOP', vague=110, flipy=150, rot=140))
+    tableau('FEU', tab(3, 1, 'ROUGE', 'STOP', vague=210, zoom=195))
+    # L3 : tunnels, rotations, zooms, traces
+    tableau('TUNNEL', tab(1, 4, 'SEG8', zoom=35, rot=150))
+    tableau('TUNNEL_INV', tab(1, 4, 'SEG4', 'ARRIERE_LENT', zoom=75, rot=210))
+    tableau('SPIRALE', tab(2, 3, 'ARC7', rot=185, trace=140))
+    tableau('TOURBILLON', tab(2, 5, 'SEG16', 'AVANT_RAPIDE', rot=190, flipx=200, flipy=170))
+    tableau('PULSATION', tab(3, 0, 'SEG3', zoom=195))
+    tableau('DESSIN', tab(3, 4, 'DEGRADE', trace=230, rot=140))
+    tableau('GLOBE', tab(4, 0, 'SEG8', flipx=160, flipy=200))
+    tableau('KALEIDO', tab(4, 3, 'SEG32', 'AVANT_RAPIDE', 'GRANDE', rot=150, zoom=155))
+    # L4 : effets dynamiques internes (le laser enchaine tout seul ; vitesse = fader Vitesse effets)
+    for n, v in FX.items():
+        tableau(f'AUTO_{n}', {**tab(1, 0, 'ARC7'), 'fx': v})
+    # L5 : les 4 ensemble / en miroir (gauche = lasers 1..N/2)
+    tableau('MIROIR_ROT', lambda i: tab(1, 4, 'SEG8', rot=150 if gauche(i) else 210))
+    tableau('MIROIR_VAGUE', lambda i: tab(1, 1, 'ARC7', vague=150, flipx=150 if gauche(i) else 0,
+                                          pan=spread(90, 166, i)))
+    tableau('CROISE', lambda i: tab(1, 0, 'CYAN' if gauche(i) else 'MAGENTA', 'STOP', pan=spread(166, 90, i),
+                                    flipx=150))
+    tableau('EVENTAIL', lambda i: tab(1, 2, 'SEG4', pan=spread(80, 176, i), vague=80))
+    tableau('ALTERNE', lambda i: tab(2, 1, 'ROUGE' if i % 2 else 'BLEU', 'STOP', rot=150 if i % 2 else 210, zoom=195))
+    tableau('ARC_EN_CIEL', lambda i: tab(1, 4, ['ROUGE', 'JAUNE', 'VERT', 'BLEU', 'VIOLET', 'CYAN'][i % 6], 'STOP',
+                                         rot=150))
+    tableau('TUNNEL_X4', lambda i: tab(1, 4, 'SEG8', zoom=35 if gauche(i) else 75, rot=150 if i % 2 else 210))
+    tableau('CHAOS', lambda i: {**tab('ILDA1', i * 2 % 8, 'SEG16', 'AVANT_RAPIDE'), 'vague': 120 + 30 * i})
+    assert len(TABLEAUX) == 40, len(TABLEAUX)
 
 
 # ---------------------------------------------------------------- pages (5 x 8 pads)
@@ -370,6 +435,7 @@ def row(prefix, names):
 
 MOUVEMENTS = ['CERCLE', 'HUIT', 'VAGUE', 'BALAYAGE', 'ETOILE', 'CARRE1', 'TRIANGLE', 'LISSAJOUS']
 PAGES = [
+    ('TABLEAUX', None),     # rempli apres build_scenes() (5 lignes de TABLEAUX)
     ('LASER LIVE', [
         row('LZ_COL_', ['BLANC', 'ROUGE', 'VERT', 'BLEU', 'JAUNE', 'CYAN', 'MAGENTA']) + ['LZ_MODE_ARC7'],
         row('LZ_LOOK_', range(1, 9)),
@@ -407,7 +473,7 @@ PAGES = [
 
 COULEUR_BTN = {**{k: (r << 16) | (g << 8) | b for k, (r, g, b) in RGB.items()},
                'NOIR': 0x303030, 'BLACKOUT': 0x303030, 'POLICE': 0x4040FF, 'STROBE': 0xFFFFFF, 'FLASH': 0xFFFFFF}
-FAMILLE = [('LZ_G', 0x00C0FF), ('LZ_ILDA', 0x00FFC0), ('LZ_LOOK', 0x00C0FF), ('LZ_MV_', 0xFFB000),
+FAMILLE = [('LZ_T_ANIM', 0x00FFC0), ('LZ_T_AUTO', 0xFF00FF), ('LZ_T_', 0x00C0FF), ('LZ_G', 0x00C0FF), ('LZ_ILDA', 0x00FFC0), ('LZ_LOOK', 0x00C0FF), ('LZ_MV_', 0xFFB000),
            ('LZ_POS', 0xFFB000), ('LZ_ROT', 0xFFB000), ('LZ_ANGLE', 0xFFB000), ('LZ_FLIP', 0xFFB000),
            ('LZ_MACRO', 0xFFB000), ('LZ_VAGUE_', 0xFFB000), ('LZ_FX', 0xFF00FF), ('LZ_TRACE', 0xFF00FF),
            ('LZ_ZOOM', 0xFF00FF), ('LZ_TAILLE', 0x8080FF), ('LZ_MODE', 0xFF8000), ('LZ_FLUX', 0xFF8000)]
@@ -523,6 +589,7 @@ def write_live():
     modele = sections(open(f'{MODELE}/Live/live.ini', encoding='utf-8-sig').read())
     palette = apc_palette()
     pages_out, gpjs = [], set()
+    PAGES[0] = ('TABLEAUX', [TABLEAUX[k:k + 8] for k in range(0, 40, 8)])
     for p, (pname, lignes) in enumerate(PAGES, 1):
         dev = devs.get(p, '0')
         blocs = []
@@ -536,7 +603,7 @@ def write_live():
                     sys.exit(f'{pname} : scene inconnue {name}')
                 note = (5 - l) * 8 + c - 1
                 anime = fichier.endswith('.gpj') or len(SCENES[name]) > 1
-                title = name.replace('.gpj', '').replace('LZ_', '').replace('MV_', '').replace('COL_', '').replace('MODE_', '')
+                title = name.replace('.gpj', '').replace('LZ_T_', '').replace('LZ_', '').replace('MV_', '').replace('COL_', '').replace('MODE_', '')
                 rgb = couleur_de(name)
                 t = (rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255)
                 on, off = nearest_led(t, palette), nearest_led(tuple(v // 5 for v in t), palette)
