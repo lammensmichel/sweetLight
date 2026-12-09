@@ -10,16 +10,16 @@
   <Steps>
     <Step length="500">
       <Fixture id="1794000001">
-        <Channel index="13" name="pattern rotation around the Y-axis" value="64"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
       </Fixture>
       <Fixture id="1794000002">
-        <Channel index="13" name="pattern rotation around the Y-axis" value="64"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
       </Fixture>
       <Fixture id="1794000003">
-        <Channel index="13" name="pattern rotation around the Y-axis" value="64"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
       </Fixture>
       <Fixture id="1794000004">
-        <Channel index="13" name="pattern rotation around the Y-axis" value="64"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
       </Fixture>
     </Step>
   </Steps>

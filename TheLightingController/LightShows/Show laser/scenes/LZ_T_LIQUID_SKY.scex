@@ -11,18 +11,18 @@
     <Step length="500">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="255"/>
-        <Channel index="2" name="green" value="255"/>
+        <Channel index="1" name="red" value="60"/>
+        <Channel index="2" name="green" value="160"/>
         <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="111"/>
-        <Channel index="6" name="color flow speed" value="40"/>
-        <Channel index="7" name="pattern selection" value="16"/>
-        <Channel index="8" name="pattern group selection" value="137"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="6" name="color flow speed" value="0"/>
+        <Channel index="7" name="pattern selection" value="0"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="140"/>
         <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="128"/>
@@ -35,18 +35,18 @@
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="255"/>
-        <Channel index="2" name="green" value="255"/>
+        <Channel index="1" name="red" value="60"/>
+        <Channel index="2" name="green" value="160"/>
         <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="111"/>
-        <Channel index="6" name="color flow speed" value="40"/>
-        <Channel index="7" name="pattern selection" value="16"/>
-        <Channel index="8" name="pattern group selection" value="137"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="6" name="color flow speed" value="0"/>
+        <Channel index="7" name="pattern selection" value="0"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="140"/>
         <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="128"/>
@@ -59,18 +59,18 @@
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="255"/>
-        <Channel index="2" name="green" value="255"/>
+        <Channel index="1" name="red" value="60"/>
+        <Channel index="2" name="green" value="160"/>
         <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="92"/>
-        <Channel index="6" name="color flow speed" value="40"/>
-        <Channel index="7" name="pattern selection" value="16"/>
-        <Channel index="8" name="pattern group selection" value="137"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="6" name="color flow speed" value="0"/>
+        <Channel index="7" name="pattern selection" value="0"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="140"/>
         <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="128"/>
@@ -82,18 +82,18 @@
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="255"/>
-        <Channel index="2" name="green" value="255"/>
+        <Channel index="1" name="red" value="60"/>
+        <Channel index="2" name="green" value="160"/>
         <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="92"/>
-        <Channel index="6" name="color flow speed" value="40"/>
-        <Channel index="7" name="pattern selection" value="16"/>
-        <Channel index="8" name="pattern group selection" value="137"/>
+        <Channel index="5" name="color" value="2"/>
+        <Channel index="6" name="color flow speed" value="0"/>
+        <Channel index="7" name="pattern selection" value="0"/>
+        <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="140"/>
         <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="128"/>
