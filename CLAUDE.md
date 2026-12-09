@@ -130,6 +130,11 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   (Sweetlight fermé, D512S en mode artnet sur le Pi) + `play` d'une scène ; REMETTRE `d512s-mode.sh virtualhere` après.
   Banc de mesure : boutons via `POST localhost:8090/virtual/press` (pads sur canal 1, Clip Stop = note 52 canal k),
   lecture de la sortie Sweetlight (Art-Net) sur `http://192.168.8.192:9090/dmx`.
+  **Catalogue des dessins (caméra 09/12)** : les 2 modèles n'ont PAS le même contenu aux mêmes valeurs → `LOOKS`
+  (dessin → (groupe, motif) par modèle) + rôle `_look` traduit par `convertir()`. Tout le mouvement est fait par Sweetlight
+  (fondus d'angle/taille/pan-tilt/couleur : `anim_pos`) car les animations internes (zoom cyclique, vague, tracé, vitesses,
+  effets AUTO) diffèrent entre modèles. Pages : TABLEAUX, FORMES (dessin × mouvement × couleur), LASER LIVE, COULEUR, MOTIFS,
+  MOUVEMENT, EFFETS (Clip Stop 1-7). 21CH groupe 3 = lettres/chiffres, ILDA = dessins animés : évités.
 - **Migration vers TheLightingController II** (`/Applications/TheLightingController_II`, shows dans
   `~/TheLightingController_II/LightShows/`, format XML different, aucun import de l'ancien format) :
   `tools/convert_tlc2.py [show_v1] [show_v2]` convertit le **patch + fiches machines** (`fixtures.ini` +
