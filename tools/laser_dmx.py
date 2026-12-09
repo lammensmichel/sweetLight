@@ -11,6 +11,7 @@ Usage :
   laser_dmx.py raw 45=255 46=0                     # adresses DMX brutes
   laser_dmx.py base [1,2,3,4|all]                  # motif simple, vert, centre, rien d'autre
   laser_dmx.py scene LZ_T_TUNNEL                  # 1er pas d'une scene du show (comme le pad)
+  laser_dmx.py play LZ_T_NAPPE_MONTE 8            # joue la scene (pas + fondus) pendant 8 s
   laser_dmx.py noir | show
 """
 import json
@@ -34,13 +35,14 @@ def charger():
         return [0] * 512
 
 
-def envoyer(dmx):
+def envoyer(dmx, garder=True):
     pkt = b'Art-Net\x00' + (0x5000).to_bytes(2, 'little') + (14).to_bytes(2, 'big') + bytes([0, 0]) \
         + UNIVERS.to_bytes(2, 'little') + (512).to_bytes(2, 'big') + bytes(dmx)
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     for _ in range(3):
         s.sendto(pkt, (PI, 6454))
-    json.dump(dmx, open(ETAT, 'w'))
+    if garder:
+        json.dump(dmx, open(ETAT, 'w'))
 
 
 def lasers(sel):
@@ -52,6 +54,8 @@ def poser(dmx, i, role, val):
     if role not in L.INDEX[m]:
         print(f'  laser {i + 1} ({m}) : pas de canal {role}')
         return
+    if isinstance(val, tuple):
+        val = val[0]
     dmx[L.ADRESSES[i] - 1 + L.INDEX[m][role]] = max(0, min(255, int(val)))
 
 
@@ -61,6 +65,43 @@ def base(dmx, i):
     for role, v in {'dim': 255, 'g': 255, 'couleur': L.COULEUR_BLANCHE, 'taille': L.TAILLE['NORMALE'],
                     'pan': L.CENTRE, 'tilt': L.CENTRE, 'groupe': L.GROUPES[1], 'motif': 0}.items():
         poser(dmx, i, role, v)
+
+
+def trame(dmx, etats):
+    d = list(dmx)
+    for i, etat in enumerate(etats):
+        for role, v in L.convertir(L.MODELES[i], etat).items():
+            poser(d, i, role, v)
+    return d
+
+
+def play(dmx, nom, duree):
+    """Joue une scene comme Sweetlight : chaque pas dure ms ; les canaux en fondu glissent depuis le pas precedent."""
+    import time
+    L.build_scenes()
+    pas = L.SCENES[nom]
+    val = lambda v: v[0] if isinstance(v, tuple) else v   # noqa: E731
+    t0 = time.time()
+    k = 0
+    while time.time() - t0 < duree:
+        ms, etats = pas[k % len(pas)]
+        prec = pas[(k - 1) % len(pas)][1]
+        debut = time.time()
+        while (x := (time.time() - debut) * 1000 / ms) < 1:
+            cur = []
+            for i, e in enumerate(etats):
+                c = {}
+                for r, v in e.items():
+                    if isinstance(v, tuple) and r in prec[i]:
+                        a = val(prec[i][r])
+                        c[r] = round(a + (val(v) - a) * x)
+                    else:
+                        c[r] = val(v)
+                cur.append(c)
+            envoyer(trame(dmx, cur), garder=False)
+            time.sleep(1 / 30)
+        k += 1
+    envoyer(trame(dmx, [{r: val(v) for r, v in e.items()} for e in pas[0][1]]))
 
 
 def show(dmx):
@@ -86,6 +127,8 @@ def main():
         for i, etat in enumerate(L.SCENES[rest[0]][0][1]):
             for role, v in L.convertir(L.MODELES[i], etat).items():
                 poser(dmx, i, role, v[0] if isinstance(v, tuple) else v)
+    elif cmd == 'play':
+        return play(dmx, rest[0], float(rest[1]) if len(rest) > 1 else 8)
     elif cmd == 'raw':
         for kv in rest:
             a, v = kv.split('=')

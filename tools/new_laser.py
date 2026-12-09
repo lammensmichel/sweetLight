@@ -292,7 +292,7 @@ def build_scenes():
         r = 'flipx' if ax == 'X' else 'flipy'
         fixe(f'LZ_FLIP{ax}_LENT', {r: 150})
         fixe(f'LZ_FLIP{ax}_RAPIDE', {r: 240})
-        fixe(f'LZ_FLIP{ax}_90', {r: 64})
+        fixe(f'LZ_FLIP{ax}_90', {r: 32})
     fixe('LZ_FLIP_STOP', {'flipx': 0, 'flipy': 0, 'rot': 0})
     for n, p, t in (('CENTRE', CENTRE, CENTRE), ('GAUCHE', 70, CENTRE), ('DROITE', 186, CENTRE),
                     ('HAUT', CENTRE, 186), ('BAS', CENTRE, 70)):
@@ -383,49 +383,94 @@ def tableau(nom, etat):
     TABLEAUX.append(f'LZ_T_{nom}')
 
 
+FORME = {'CERCLE': 0, 'CARRE': 64}   # groupe 1 : identiques sur les 2 modeles (reperage camera 09/12)
+A90 = 32                             # rotation X/Y ou angle : 0-127 = un tour -> 32 = 90 deg (cercle -> ligne)
+
+
+def club(forme='CERCLE', couleur='CYAN', flux='STOP', **anim):
+    """Rendu club : cercle/carre du groupe 1 (meme dessin sur les 4 lasers) + animations du laser."""
+    e = tab(1, 0, couleur, flux, **anim)
+    e['motif'] = FORME[forme]
+    return e
+
+
+def nappe(couleur='CYAN', flux='STOP', **anim):
+    """Cercle bascule de 90 deg = ligne -> nappe dans la fumee."""
+    return club('CERCLE', couleur, flux, **{'flipx': A90, **anim})
+
+
+def rideau(couleur='CYAN', flux='STOP', **anim):
+    """Nappe tournee de 90 deg = rideau vertical."""
+    return nappe(couleur, flux, **{'rot': A90, **anim})
+
+
+def tableau_anim(nom, base, pas, ms=1500):
+    """Tableau anime : base (etat ou fonction(i)) + pas = liste d'ecarts (dict ou fonction(i)) enchaines en fondu
+    (la scene boucle ; vitesse = fader Vitesse)."""
+    def etape(d):
+        def f(i):
+            e = dict(base(i) if callable(base) else base)
+            for r, v in (d(i) if callable(d) else d).items():
+                e[r] = (v, True)
+            return e
+        return f
+    scene(f'LZ_T_{nom}', [(ms, etape(d)) for d in pas])
+    TABLEAUX.append(f'LZ_T_{nom}')
+
+
+HAUT_BAS = [{'tilt': 100}, {'tilt': 156}]
+GAUCHE_DROITE = [{'pan': 90}, {'pan': 166}]
+ROND = [{'pan': 128 + dx, 'tilt': 128 + dy} for dx, dy in ((22, 0), (0, 22), (-22, 0), (0, -22))]
+BALANCE = [{'rot': 56}, {'rot': 72}]     # ligne : +-22 deg autour de l'horizontale (64 = 180 deg = meme ligne)
+
+
 def build_tableaux():
     TABLEAUX.clear()
     gauche = lambda i: i < N / 2   # noqa: E731
-    # L1 : animations ILDA internes du laser (deja animees), couleurs qui coulent
-    for k, (g, m, c, f) in enumerate([('ILDA1', 0, 'SEG4', 'AVANT_LENT'), ('ILDA1', 2, 'ARC7', 'AVANT_RAPIDE'),
-                                      ('ILDA1', 4, 'SEG8', 'ARRIERE_LENT'), ('ILDA1', 6, 'DEGRADE', 'AVANT_LENT'),
-                                      ('ILDA2', 0, 'SEG3', 'AVANT_LENT'), ('ILDA2', 2, 'SEG16', 'AVANT_RAPIDE'),
-                                      ('ILDA2', 4, 'ARC7', 'ARRIERE_RAPIDE'), ('ILDA2', 6, 'ANALOGIQUE', 'AVANT_LENT')], 1):
-        tableau(f'ANIM_{k}', tab(g, m, c, f))
-    # L2 : vagues / ondes (vague X + rotation 3D + couleurs qui coulent)
-    tableau('VAGUE_DOUCE', tab(1, 0, 'SEG4', vague=60))
-    tableau('VAGUE_FORTE', tab(1, 1, 'ARC7', vague=200))
-    tableau('ONDE_3D', tab(1, 2, 'SEG8', vague=120, flipx=150))
-    tableau('HOULE', tab(2, 0, 'DEGRADE', vague=90, flipy=145))
-    tableau('SERPENT', tab(1, 3, 'SEG16', 'AVANT_RAPIDE', vague=170, trace=230))
-    tableau('NAPPE', tab(1, 0, 'CYAN', 'STOP', 'GRANDE', flipx=140, vague=40))
-    tableau('OCEAN', tab(2, 2, 'BLEU', 'STOP', vague=110, flipy=150, rot=140))
-    tableau('FEU', tab(3, 1, 'ROUGE', 'STOP', vague=210, zoom=195))
-    # L3 : tunnels, rotations, zooms, traces
-    tableau('TUNNEL', tab(1, 4, 'SEG8', zoom=35, rot=150))
-    tableau('TUNNEL_INV', tab(1, 4, 'SEG4', 'ARRIERE_LENT', zoom=75, rot=210))
-    tableau('SPIRALE', tab(2, 3, 'ARC7', rot=185, trace=140))
-    tableau('TOURBILLON', tab(2, 5, 'SEG16', 'AVANT_RAPIDE', rot=190, flipx=200, flipy=170))
-    tableau('PULSATION', tab(3, 0, 'SEG3', zoom=195))
-    tableau('DESSIN', tab(3, 4, 'DEGRADE', trace=230, rot=140))
-    tableau('GLOBE', tab(4, 0, 'SEG8', flipx=160, flipy=200))
-    tableau('KALEIDO', tab(4, 3, 'SEG32', 'AVANT_RAPIDE', 'GRANDE', rot=150, zoom=155))
-    # L4 : effets dynamiques internes (le laser enchaine tout seul ; vitesse = fader Vitesse effets)
+    ouvre = [lambda i: {'pan': 128}, lambda i: {'pan': spread(80, 176, i)}]
+    croise = [lambda i: {'pan': spread(80, 176, i)}, lambda i: {'pan': spread(176, 80, i)}]
+    # L1 : NAPPES (ligne dans la fumee), toujours en mouvement
+    tableau_anim('NAPPE_MONTE', nappe('CYAN'), HAUT_BAS, 1800)
+    tableau_anim('NAPPE_ONDULE', nappe('VERT', vague=60), HAUT_BAS, 2400)
+    tableau('LIQUID_SKY', nappe('BLEU_CIEL', flipx=140))
+    tableau_anim('NAPPE_VAGUE', nappe('VIOLET', vague=180), BALANCE, 1200)
+    tableau_anim('NAPPE_BALANCE', nappe('ROUGE'), BALANCE, 900)
+    tableau_anim('NAPPE_ARC', nappe('SEG4', 'AVANT_LENT'), HAUT_BAS, 1600)
+    tableau('NAPPE_3D', nappe('CYAN', flipy=145))
+    tableau_anim('NAPPE_EVENTAIL', nappe('VERT'), ouvre, 1400)
+    # L2 : TUNNELS (cercle face au public = cone dans la fumee)
+    tableau('TUNNEL_ZOOM', club('CERCLE', 'VERT', zoom=35))
+    tableau('TUNNEL_RESPIRE', club('CERCLE', 'CYAN', zoom=195))
+    tableau('TUNNEL_SEG', club('CERCLE', 'SEG4', 'AVANT_RAPIDE', rot=150))
+    tableau('TUNNEL_TRACE', club('CERCLE', 'BLEU', trace=230))
+    tableau_anim('TUNNEL_VAGUE', club('CERCLE', 'ROUGE', vague=100), HAUT_BAS, 1600)
+    tableau_anim('TUNNEL_ROND', club('CERCLE', 'MAGENTA'), ROND, 500)
+    tableau('TUNNEL_CARRE', club('CARRE', 'VERT', rot=150))
+    tableau('TUNNEL_3D', club('CERCLE', 'CYAN', flipy=150))
+    # L3 : LAMES, RIDEAUX, EVENTAILS
+    tableau('LAME_ROT', nappe('CYAN', rot=150))
+    tableau('LAME_RAPIDE', nappe('VERT', rot=185))
+    tableau_anim('RIDEAU_BALAYE', rideau('BLEU'), GAUCHE_DROITE, 1500)
+    tableau('RIDEAU_VAGUE', rideau('VIOLET', vague=120))
+    tableau_anim('EVENTAIL', nappe('CYAN'), [lambda i: {'pan': 128, 'tilt': 150},
+                                             lambda i: {'pan': spread(80, 176, i), 'tilt': 110}], 1400)
+    tableau_anim('CROISE', rideau('ROUGE'), croise, 1500)
+    tableau('CISEAUX', lambda i: nappe('VERT', rot=150 if gauche(i) else 210))
+    tableau('HELICE', nappe('CYAN', flipy=145, rot=140))
+    # L4 : FAISCEAUX AUTO (effets internes, le laser enchaine ; vitesse = fader Vitesse effets)
     for n, v in FX.items():
         tableau(f'AUTO_{n}', {**tab(1, 0, 'ARC7'), 'fx': v})
-    # L5 : les 4 ensemble / en miroir (gauche = lasers 1..N/2)
-    tableau('MIROIR_ROT', lambda i: tab(1, 4, 'SEG8', rot=150 if gauche(i) else 210))
-    tableau('MIROIR_VAGUE', lambda i: tab(1, 1, 'ARC7', vague=150, flipx=150 if gauche(i) else 0,
-                                          pan=spread(90, 166, i)))
-    tableau('CROISE', lambda i: tab(1, 0, 'CYAN' if gauche(i) else 'MAGENTA', 'STOP', pan=spread(166, 90, i),
-                                    flipx=150))
-    tableau('EVENTAIL', lambda i: tab(1, 2, 'SEG4', pan=spread(80, 176, i), vague=80))
-    tableau('ALTERNE', lambda i: tab(2, 1, 'ROUGE' if i % 2 else 'BLEU', 'STOP', rot=150 if i % 2 else 210, zoom=195))
-    tableau('ARC_EN_CIEL', lambda i: tab(1, 4, ['ROUGE', 'JAUNE', 'VERT', 'BLEU', 'VIOLET', 'CYAN'][i % 6], 'STOP',
-                                         rot=150))
-    tableau('TUNNEL_X4', lambda i: tab(1, 4, 'SEG8', zoom=35 if gauche(i) else 75, rot=150 if i % 2 else 210))
-    tableau('CHAOS', lambda i: {**tab('ILDA1', i * 2 % 8, 'SEG16', 'AVANT_RAPIDE'), 'vague': 120 + 30 * i})
+    # L5 : DROPS / IMPACTS
+    tableau_anim('NAPPE_STROBE', nappe('BLANC', strobe=STROBE['RAPIDE']), HAUT_BAS, 700)
+    tableau('TUNNEL_STROBE', club('CERCLE', 'BLANC', zoom=35, strobe=STROBE['RAPIDE']))
+    tableau('BUILD', club('CERCLE', 'BLANC', zoom=35, strobe=STROBE['MOYEN']))
+    tableau_anim('DROP_NAPPE', nappe('SEG8', 'AVANT_RAPIDE', vague=200), HAUT_BAS, 600)
+    tableau('DROP_TUNNEL', club('CERCLE', 'SEG8', 'AVANT_RAPIDE', zoom=35, rot=185))
+    tableau('DROP_CISEAUX', lambda i: nappe('ROUGE' if gauche(i) else 'BLEU', rot=185 if gauche(i) else 250))
+    tableau_anim('DROP_EVENTAIL', nappe('BLANC'), ouvre, 400)
+    tableau('NOIR', {'dim': 0, 'strobe': 0, 'fx': 0})
     assert len(TABLEAUX) == 40, len(TABLEAUX)
+    FLASH.update({'LZ_T_NAPPE_STROBE', 'LZ_T_TUNNEL_STROBE'})
 
 
 # ---------------------------------------------------------------- pages (5 x 8 pads)
@@ -473,7 +518,7 @@ PAGES = [
 
 COULEUR_BTN = {**{k: (r << 16) | (g << 8) | b for k, (r, g, b) in RGB.items()},
                'NOIR': 0x303030, 'BLACKOUT': 0x303030, 'POLICE': 0x4040FF, 'STROBE': 0xFFFFFF, 'FLASH': 0xFFFFFF}
-FAMILLE = [('LZ_T_ANIM', 0x00FFC0), ('LZ_T_AUTO', 0xFF00FF), ('LZ_T_', 0x00C0FF), ('LZ_G', 0x00C0FF), ('LZ_ILDA', 0x00FFC0), ('LZ_LOOK', 0x00C0FF), ('LZ_MV_', 0xFFB000),
+FAMILLE = [('LZ_T_AUTO', 0xFF00FF), ('LZ_T_NOIR', 0x303030), ('LZ_T_', 0x00C0FF), ('LZ_G', 0x00C0FF), ('LZ_ILDA', 0x00FFC0), ('LZ_LOOK', 0x00C0FF), ('LZ_MV_', 0xFFB000),
            ('LZ_POS', 0xFFB000), ('LZ_ROT', 0xFFB000), ('LZ_ANGLE', 0xFFB000), ('LZ_FLIP', 0xFFB000),
            ('LZ_MACRO', 0xFFB000), ('LZ_VAGUE_', 0xFFB000), ('LZ_FX', 0xFF00FF), ('LZ_TRACE', 0xFF00FF),
            ('LZ_ZOOM', 0xFF00FF), ('LZ_TAILLE', 0x8080FF), ('LZ_MODE', 0xFF8000), ('LZ_FLUX', 0xFF8000)]
