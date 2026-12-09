@@ -8,6 +8,7 @@ import new_laser as L
 L.build_scenes()
 L.PAGES[0] = ('TABLEAUX', [L.TABLEAUX[k:k + 8] for k in range(0, 40, 8)])
 L.PAGES[1] = ('FORMES', [L.FORMES[k:k + 8] for k in range(0, 40, 8)])
+L.PAGES[-1] = ('PRO', [L.PRO[k:k + 8] for k in range(0, 40, 8)])
 
 
 def titre(n):

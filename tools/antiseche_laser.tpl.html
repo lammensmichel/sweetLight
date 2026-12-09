@@ -96,12 +96,13 @@ ol b{font-family:"Barlow Condensed",sans-serif;font-size:19px}
     </div>
     <div>
       <h2>Déroulé conseillé</h2>
+      <p class="note" style="margin-top:0">Règles des pros : peu de lasers à l'intro, tout sur le drop ; un effet qui <em>voyage</em> d'un laser à l'autre plutôt que tous en même temps ; une respiration calme après chaque gros moment ; strobe en rafales courtes, jamais à chaque temps.</p>
       <ol>
         <li><b>Ouverture, salle qui se remplit</b><br>Page 3 <span class="k">SHOW CHILL</span> en automatique, Master à ~60 %. Ou à la main : <span class="k">NAPPE ONDULE</span>, <span class="k">LIQUID SKY</span>, <span class="k">NUAGE LIQUIDE</span>.</li>
         <li><b>Couplets / groove</b><br>Page 2 FORMES : une colonne = un dessin, une ligne = un mouvement. Change de pad toutes les 8 ou 16 mesures, en restant dans la même colonne pour garder une cohérence.</li>
-        <li><b>Montée (build-up)</b><br>Page 1 ligne 5 <span class="k">BUILD</span> (le cercle grandit, strobe), puis maintiens <span class="k">NAPPE STROBE</span> sur la dernière mesure.</li>
-        <li><b>Drop</b><br>Sur le « 1 » : <span class="k">DROP NAPPE</span>, <span class="k">DROP TUNNEL</span>, <span class="k">DROP CISEAUX</span> ou ligne 4 FAISCEAUX (<span class="k">NUAGE COULEURS</span>, <span class="k">FAISCEAUX ROT</span>). Ou page 3 <span class="k">SHOW PEAK</span>.</li>
-        <li><b>Breakdown</b><br><span class="k">TUNNEL RESPIRE</span>, <span class="k">NAPPE 3D</span>, FORMES ligne 2 (bascule 3D).</li>
+        <li><b>Montée (build-up)</b><br>Page 8 PRO ligne 5 : une montée de 8 mesures lancée sur le « 1 » (<span class="k">M TUNNEL 8</span>, <span class="k">M NAPPE MONTE 8</span>, <span class="k">M TOUT ENSEMBLE</span> allume les lasers un par un). Dernière mesure : maintiens <span class="k">I COUPURE</span> (noir).</li>
+        <li><b>Drop</b><br>Relâche la coupure sur le « 1 » avec un flash (page 8 ligne 4, à tenir 1 temps), puis un effet qui voyage (ligne 1 <span class="k">D …</span>) ou une alternance (ligne 2 <span class="k">A …</span>). Ou page 1 <span class="k">DROP …</span>, page 3 <span class="k">SHOW PEAK</span>.</li>
+        <li><b>Après le drop : respiration</b><br>Page 8 ligne 3 <span class="k">R …</span> (lent, une couleur, parfois 2 lasers seulement), puis <span class="k">TUNNEL RESPIRE</span> ou FORMES ligne 2.</li>
         <li><b>Mains prises / pause</b><br>Page 3 <span class="k">SHOW MIX</span> : 3 minutes qui tournent seules, puis boucle.</li>
         <li><b>Fin</b><br>Page 1 <span class="k">NOIR</span>.</li>
       </ol>
@@ -130,7 +131,7 @@ function show(i){
   grid.innerHTML=cells.join('');
   stops.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===i?'true':'false'));
 }
-stops.innerHTML=PAGES.map((p,i)=>`<button type="button" data-i="${i}">Clip Stop ${p.n}<small>${esc(p.nom)}</small></button>`).join('')+'<button type="button" disabled style="opacity:.35">Clip Stop 8<small>—</small></button>';
+stops.innerHTML=PAGES.map((p,i)=>`<button type="button" data-i="${i}">Clip Stop ${p.n}<small>${esc(p.nom)}</small></button>`).join('')+'';
 stops.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;history.replaceState(null,'','#'+slug(PAGES[i]));show(i)});
 const fromHash=()=>{const k=PAGES.findIndex(p=>'#'+slug(p)===location.hash);show(k<0?0:k)};
 window.addEventListener('hashchange',fromHash);fromHash();

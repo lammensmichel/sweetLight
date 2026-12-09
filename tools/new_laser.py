@@ -550,7 +550,84 @@ def build_tableaux():
     assert len(TABLEAUX) == 40, len(TABLEAUX)
     FLASH.update({'LZ_T_NAPPE_STROBE', 'LZ_T_TUNNEL_STROBE'})
     build_formes()
+    build_pro()
     build_shows()
+
+
+PRO = []   # page PRO (5 x 8) : techniques de shows pro (decalages, alternances, respirations, impacts, montees)
+
+
+def build_pro():
+    """Techniques relevees dans les guides de shows laser pro (recherche 10/12) :
+    effet DECALE d'un laser a l'autre (il « voyage »), alternances pair/impair, respirations apres les gros moments,
+    impacts (flash), montees longues. Tout en fondus Sweetlight -> identique sur les 2 modeles."""
+    import math
+    PRO.clear()
+    ph = lambda i: 2 * math.pi * i / N   # noqa: E731
+    pair = lambda i: i % 2 == 0           # noqa: E731
+
+    def pro(nom, *a, **k):
+        anim_pos(nom, *a, **k)
+        PRO.append(TABLEAUX.pop())
+
+    def pro_t(nom, *a):
+        tableau_anim(nom, *a)
+        PRO.append(TABLEAUX.pop())
+
+    # L1 : DECALES (l'effet traverse les lasers)
+    pro('D_VAGUE_NAPPES', nappe('CYAN'), 8, 4, lambda k, i: {'tilt': round(128 + 26 * math.sin(2 * math.pi * k / 8 + ph(i)))})
+    pro('D_LAMES_TOURNENT', nappe('VERT'), 8, 4, lambda k, i: {'rot': 16 * i + 8 * k}, tours=('rot',))   # ligne : 1/2 tour (64) = meme ligne
+    pro('D_EVENTAIL_VAGUE', forme('FAISCEAUX', 'MAGENTA'), 8, 4, lambda k, i: {'pan': round(128 + 30 * math.sin(2 * math.pi * k / 8 + ph(i)))})
+    pro('D_NUAGE_VAGUE', forme('NUAGE', 'BLEU_CIEL'), 8, 8, lambda k, i: {'tilt': round(128 + 24 * math.sin(2 * math.pi * k / 8 + ph(i)))})
+    pro('D_ETOILES', forme('ETOILE', 'JAUNE'), 8, 4, lambda k, i: {'rot': tour(k, 8, 1 if pair(i) else -1)}, tours=('rot',))
+    pro('D_TUNNELS', club('CERCLE', 'CYAN'), 8, 4, lambda k, i: {'taille': round(140 + 70 * math.sin(2 * math.pi * k / 8 + ph(i)))})
+    pro('D_ARC_EN_CIEL', nappe('ROUGE'), 8, 4, lambda k, i: {**rgb(ARC[(k + 2 * i) % 8]), 'tilt': round(128 + 20 * math.sin(2 * math.pi * k / 8 + ph(i)))})
+    pro('D_CHENILLARD', forme('FAISCEAUX', 'BLANC'), N, 2, lambda k, i: {'dim': 255 if k % N == i else 0})
+    # L2 : ALTERNANCES (pair / impair, 2 couleurs)
+    pro('A_NAPPES', nappe('CYAN'), 2, 1, lambda k, i: {'dim': 255 if (k % 2 == 0) == pair(i) else 0})
+    pro('A_FAISCEAUX', forme('FAISCEAUX', 'VERT'), 2, 1, lambda k, i: {'dim': 255 if (k % 2 == 0) == pair(i) else 0})
+    pro('A_PING_PONG', forme('NUAGE', 'MAGENTA'), 2 * N - 2, 2,
+        lambda k, i: {'dim': 255 if i == (list(range(N)) + list(range(N - 2, 0, -1)))[k % (2 * N - 2)] else 0})
+    pro('A_ROUGE_BLEU', nappe('ROUGE'), 2, 1, lambda k, i: rgb('ROUGE' if (k % 2 == 0) == pair(i) else 'BLEU'))
+    pro('A_CYAN_MAGENTA', forme('FAISCEAUX', 'CYAN'), 2, 1, lambda k, i: rgb('CYAN' if (k % 2 == 0) == pair(i) else 'MAGENTA'))
+    pro('A_VERT_BLANC', club('CERCLE', 'VERT'), 2, 1, lambda k, i: {**rgb('VERT' if (k % 2 == 0) == pair(i) else 'BLANC'),
+                                                                   'taille': 200 if k % 2 else 120})
+    pro('A_GAUCHE_DROITE', forme('POINTS', 'CYAN'), 2, 2, lambda k, i: {'dim': 255 if (k % 2 == 0) == (i < N / 2) else 0})
+    pro('A_STROBE_CHASE', forme('FAISCEAUX', 'BLANC', strobe=STROBE['LENT']), 2, 0.5,
+        lambda k, i: {'dim': 255 if (k % 2 == 0) == pair(i) else 0})
+    # L3 : RESPIRATIONS (calme apres un gros moment)
+    pro('R_NAPPE_BLEUE', nappe('BLEU'), 2, 16, lambda k, i: {'tilt': 136 if k % 2 else 120})
+    pro('R_TUNNEL_LENT', club('CERCLE', 'VIOLET'), 8, 16, lambda k, i: {'rot': tour(k, 8)}, tours=('rot',))
+    pro('R_NUAGE_LENT', forme('NUAGE', 'BLEU'), 8, 16, lambda k, i: {'flipx': tour(k, 8)}, tours=('flipx',))
+    pro('R_COURBE', forme('COURBE', 'CYAN'), 2, 16, lambda k, i: {'pan': 140 if k % 2 else 116})
+    pro('R_2_LASERS', nappe('CYAN'), 2, 8, lambda k, i: {'dim': 255 if i in (1, 2) else 0, 'tilt': 134 if k % 2 else 122})
+    pro('R_AMBRE', nappe('AMBRE'), 2, 16, lambda k, i: {'tilt': 136 if k % 2 else 120})
+    pro('R_ANNEAUX', forme('ANNEAUX', 'LAVANDE'), 2, 16, lambda k, i: {'taille': 170 if k % 2 else 110})
+    pro('R_POINTS', forme('POINTS', 'BLEU_CIEL'), 8, 16, lambda k, i: {'rot': tour(k, 8)}, tours=('rot',))
+    # L4 : IMPACTS (a tenir : flash) - « coupure puis un seul flash » sur le drop
+    pro('I_FLASH_NAPPE', nappe('BLANC'), 1, 1, lambda k, i: {})
+    pro('I_FLASH_TUNNEL', club('CERCLE', 'BLANC'), 1, 1, lambda k, i: {'taille': 230})
+    pro('I_FLASH_FAISCEAUX', forme('FAISCEAUX', 'BLANC'), 1, 1, lambda k, i: {})
+    pro('I_FLASH_NUAGE', forme('NUAGE', 'BLANC'), 1, 1, lambda k, i: {})
+    pro('I_FLASH_ROUGE', forme('FAISCEAUX', 'ROUGE'), 1, 1, lambda k, i: {})
+    pro('I_STROBE_8HZ', nappe('BLANC', strobe=STROBE['MOYEN']), 1, 1, lambda k, i: {})
+    pro('I_FLASH_CROISES', forme('CROISES', 'BLANC'), 1, 1, lambda k, i: {})
+    pro('I_COUPURE', {'dim': 0, 'strobe': 0, 'fx': 0}, 1, 1, lambda k, i: {})
+    FLASH.update(f'LZ_T_{n}' for n in ('I_FLASH_NAPPE', 'I_FLASH_TUNNEL', 'I_FLASH_FAISCEAUX', 'I_FLASH_NUAGE',
+                                       'I_FLASH_ROUGE', 'I_STROBE_8HZ', 'I_FLASH_CROISES', 'I_COUPURE'))
+    # L5 : MONTEES (builds longs : 4 ou 8 mesures, puis le drop)
+    pro('M_TUNNEL_8', club('CERCLE', 'BLANC'), 32, 32, lambda k, i: {'taille': 40 + 6 * k}, tours=('taille',))
+    pro('M_NAPPE_MONTE_8', nappe('CYAN'), 32, 32, lambda k, i: {'tilt': 100 + 2 * k}, tours=('tilt',))
+    pro('M_ROT_ACCELERE', nappe('VERT'), 30, 16,
+        lambda k, i: {'rot': round(TOUR * k * k / 900)}, tours=('rot',))
+    pro('M_FAISCEAUX_4', forme('FAISCEAUX', 'MAGENTA'), 16, 16, lambda k, i: {'tilt': 100 + 3 * k}, tours=('tilt',))
+    pro('M_STROBE_MONTE', club('CERCLE', 'BLANC', strobe=STROBE['LENT']), 4, 16,
+        lambda k, i: {'strobe': [60, 110, 160, 210][k % 4]})
+    pro('M_COULEURS_8', nappe('ROUGE'), 32, 32, lambda k, i: {**rgb(ARC[(k // 4) % 8]), 'tilt': 100 + 2 * k}, tours=('tilt',))
+    pro('M_NUAGE_SERRE', forme('NUAGE', 'BLANC'), 16, 16, lambda k, i: {'taille': 230 - 9 * k}, tours=('taille',))
+    pro('M_TOUT_ENSEMBLE', forme('FAISCEAUX', 'BLANC'), 16, 16,
+        lambda k, i: {'dim': 255 if i <= (k - 1) // 4 else 0, 'tilt': 100 + 3 * k}, tours=('tilt',))
+    assert len(PRO) == 40, len(PRO)
 
 
 FORMES_LOOKS = ['POINTILLES', 'COURBE', 'VAGUE', 'ETOILE', 'ANNEAUX', 'POINTS', 'FAISCEAUX', 'NUAGE']
@@ -683,6 +760,7 @@ PAGES = [
                     'BI_VERT_VIOLET']),
         row('LZ_', ['FX_LENT', 'FX_RAPIDE', 'TAILLE_PETITE', 'TAILLE_NORMALE', 'TAILLE_GRANDE', 'TEST_PATCH',
                     'LASERS_ON', 'NOIR_TOTAL'])]),
+    ('PRO', None),          # rempli apres build_scenes() : techniques de shows pro (page 8)
 ]
 
 COULEUR_BTN = {**{k: (r << 16) | (g << 8) | b for k, (r, g, b) in RGB.items()},
@@ -810,6 +888,7 @@ def write_live():
     pages_out, gpjs = [], set()
     PAGES[0] = ('TABLEAUX', [TABLEAUX[k:k + 8] for k in range(0, 40, 8)])
     PAGES[1] = ('FORMES', [FORMES[k:k + 8] for k in range(0, 40, 8)])
+    PAGES[-1] = ('PRO', [PRO[k:k + 8] for k in range(0, 40, 8)])
     for p, (pname, lignes) in enumerate(PAGES, 1):
         dev = devs.get(p, '0')
         blocs = []
