@@ -359,6 +359,7 @@ def build_scenes():
     scene('LZ_TEST_PATCH', [(2000, lambda i, k=k: {**col('BLANC', 255 if i == k else 0), **look(1, 0)})
                             for k in range(N)] + [(2000, {'dim': 0})])
     build_tableaux()
+    build_mouvements()
     noir = {'dim': 0, 'strobe': 0, 'fx': 0}
     fixe('LZ_BLACKOUT', noir)
     fixe('LZ_NOIR_TOTAL', noir)
@@ -383,6 +384,8 @@ def tableau(nom, etat):
     TABLEAUX.append(f'LZ_T_{nom}')
 
 
+BPM_REF = 128                        # tempo house : les mouvements durent 1, 2 ou 4 temps
+T = 60000 / BPM_REF                  # 1 temps = 469 ms
 FORME = {'CERCLE': 0, 'CARRE': 64}   # groupe 1 : identiques sur les 2 modeles (reperage camera 09/12)
 A90 = 32                             # rotation X/Y ou angle : 0-127 = un tour -> 32 = 90 deg (cercle -> ligne)
 
@@ -404,7 +407,7 @@ def rideau(couleur='CYAN', flux='STOP', **anim):
     return nappe(couleur, flux, **{'rot': A90, **anim})
 
 
-def tableau_anim(nom, base, pas, ms=1500):
+def tableau_anim(nom, base, pas, temps=4):
     """Tableau anime : base (etat ou fonction(i)) + pas = liste d'ecarts (dict ou fonction(i)) enchaines en fondu
     (la scene boucle ; vitesse = fader Vitesse)."""
     def etape(d):
@@ -414,7 +417,7 @@ def tableau_anim(nom, base, pas, ms=1500):
                 e[r] = (v, True)
             return e
         return f
-    scene(f'LZ_T_{nom}', [(ms, etape(d)) for d in pas])
+    scene(f'LZ_T_{nom}', [(round(temps * T), etape(d)) for d in pas])
     TABLEAUX.append(f'LZ_T_{nom}')
 
 
@@ -430,47 +433,107 @@ def build_tableaux():
     ouvre = [lambda i: {'pan': 128}, lambda i: {'pan': spread(80, 176, i)}]
     croise = [lambda i: {'pan': spread(80, 176, i)}, lambda i: {'pan': spread(176, 80, i)}]
     # L1 : NAPPES (ligne dans la fumee), toujours en mouvement
-    tableau_anim('NAPPE_MONTE', nappe('CYAN'), HAUT_BAS, 1800)
-    tableau_anim('NAPPE_ONDULE', nappe('VERT', vague=60), HAUT_BAS, 2400)
+    tableau_anim('NAPPE_MONTE', nappe('CYAN'), HAUT_BAS, 4)
+    tableau_anim('NAPPE_ONDULE', nappe('VERT', vague=60), HAUT_BAS, 8)
     tableau('LIQUID_SKY', nappe('BLEU_CIEL', flipx=140))
-    tableau_anim('NAPPE_VAGUE', nappe('VIOLET', vague=180), BALANCE, 1200)
-    tableau_anim('NAPPE_BALANCE', nappe('ROUGE'), BALANCE, 900)
-    tableau_anim('NAPPE_ARC', nappe('SEG4', 'AVANT_LENT'), HAUT_BAS, 1600)
+    tableau_anim('NAPPE_VAGUE', nappe('VIOLET', vague=180), BALANCE, 2)
+    tableau_anim('NAPPE_BALANCE', nappe('ROUGE'), BALANCE, 2)
+    tableau_anim('NAPPE_ARC', nappe('SEG4', 'AVANT_LENT'), HAUT_BAS, 4)
     tableau('NAPPE_3D', nappe('CYAN', flipy=145))
-    tableau_anim('NAPPE_EVENTAIL', nappe('VERT'), ouvre, 1400)
+    tableau_anim('NAPPE_EVENTAIL', nappe('VERT'), ouvre, 4)
     # L2 : TUNNELS (cercle face au public = cone dans la fumee)
     tableau('TUNNEL_ZOOM', club('CERCLE', 'VERT', zoom=35))
     tableau('TUNNEL_RESPIRE', club('CERCLE', 'CYAN', zoom=195))
     tableau('TUNNEL_SEG', club('CERCLE', 'SEG4', 'AVANT_RAPIDE', rot=150))
     tableau('TUNNEL_TRACE', club('CERCLE', 'BLEU', trace=230))
-    tableau_anim('TUNNEL_VAGUE', club('CERCLE', 'ROUGE', vague=100), HAUT_BAS, 1600)
-    tableau_anim('TUNNEL_ROND', club('CERCLE', 'MAGENTA'), ROND, 500)
+    tableau_anim('TUNNEL_VAGUE', club('CERCLE', 'ROUGE', vague=100), HAUT_BAS, 4)
+    tableau_anim('TUNNEL_ROND', club('CERCLE', 'MAGENTA'), ROND, 1)
     tableau('TUNNEL_CARRE', club('CARRE', 'VERT', rot=150))
     tableau('TUNNEL_3D', club('CERCLE', 'CYAN', flipy=150))
     # L3 : LAMES, RIDEAUX, EVENTAILS
     tableau('LAME_ROT', nappe('CYAN', rot=150))
     tableau('LAME_RAPIDE', nappe('VERT', rot=185))
-    tableau_anim('RIDEAU_BALAYE', rideau('BLEU'), GAUCHE_DROITE, 1500)
+    tableau_anim('RIDEAU_BALAYE', rideau('BLEU'), GAUCHE_DROITE, 4)
     tableau('RIDEAU_VAGUE', rideau('VIOLET', vague=120))
     tableau_anim('EVENTAIL', nappe('CYAN'), [lambda i: {'pan': 128, 'tilt': 150},
-                                             lambda i: {'pan': spread(80, 176, i), 'tilt': 110}], 1400)
-    tableau_anim('CROISE', rideau('ROUGE'), croise, 1500)
+                                             lambda i: {'pan': spread(80, 176, i), 'tilt': 110}], 4)
+    tableau_anim('CROISE', rideau('ROUGE'), croise, 4)
     tableau('CISEAUX', lambda i: nappe('VERT', rot=150 if gauche(i) else 210))
     tableau('HELICE', nappe('CYAN', flipy=145, rot=140))
     # L4 : FAISCEAUX AUTO (effets internes, le laser enchaine ; vitesse = fader Vitesse effets)
     for n, v in FX.items():
         tableau(f'AUTO_{n}', {**tab(1, 0, 'ARC7'), 'fx': v})
     # L5 : DROPS / IMPACTS
-    tableau_anim('NAPPE_STROBE', nappe('BLANC', strobe=STROBE['RAPIDE']), HAUT_BAS, 700)
+    tableau_anim('NAPPE_STROBE', nappe('BLANC', strobe=STROBE['RAPIDE']), HAUT_BAS, 1)
     tableau('TUNNEL_STROBE', club('CERCLE', 'BLANC', zoom=35, strobe=STROBE['RAPIDE']))
     tableau('BUILD', club('CERCLE', 'BLANC', zoom=35, strobe=STROBE['MOYEN']))
-    tableau_anim('DROP_NAPPE', nappe('SEG8', 'AVANT_RAPIDE', vague=200), HAUT_BAS, 600)
+    tableau_anim('DROP_NAPPE', nappe('SEG8', 'AVANT_RAPIDE', vague=200), HAUT_BAS, 1)
     tableau('DROP_TUNNEL', club('CERCLE', 'SEG8', 'AVANT_RAPIDE', zoom=35, rot=185))
     tableau('DROP_CISEAUX', lambda i: nappe('ROUGE' if gauche(i) else 'BLEU', rot=185 if gauche(i) else 250))
-    tableau_anim('DROP_EVENTAIL', nappe('BLANC'), ouvre, 400)
+    tableau_anim('DROP_EVENTAIL', nappe('BLANC'), ouvre, 1)
     tableau('NOIR', {'dim': 0, 'strobe': 0, 'fx': 0})
     assert len(TABLEAUX) == 40, len(TABLEAUX)
     FLASH.update({'LZ_T_NAPPE_STROBE', 'LZ_T_TUNNEL_STROBE'})
+    build_shows()
+
+
+SHOWS = {   # show automatique : tableaux enchaines, chacun tenu N mesures (4 temps a BPM_REF)
+    'CHILL': (8, ['NAPPE_ONDULE', 'TUNNEL_ZOOM', 'LIQUID_SKY', 'RIDEAU_BALAYE', 'NAPPE_ARC', 'TUNNEL_RESPIRE',
+                  'NAPPE_3D', 'HELICE']),
+    'MONTEE': (8, ['NAPPE_MONTE', 'TUNNEL_SEG', 'LAME_ROT', 'EVENTAIL', 'NAPPE_VAGUE', 'TUNNEL_ROND', 'CROISE',
+                   'TUNNEL_TRACE']),
+    'PEAK': (4, ['DROP_NAPPE', 'AUTO_LIGNES', 'DROP_CISEAUX', 'AUTO_ALEATOIRE', 'LAME_RAPIDE', 'DROP_TUNNEL',
+                 'CISEAUX', 'DROP_EVENTAIL']),
+}
+
+
+def build_shows():
+    for nom, (mesures, liste) in SHOWS.items():
+        SCENES[f'LZ_SHOW_{nom}'] = enchaine(liste, mesures)
+    mix = [t for nom in ('CHILL', 'MONTEE', 'PEAK') for t in SHOWS[nom][1]]
+    SCENES['LZ_SHOW_MIX'] = enchaine(mix, 4)
+
+
+def enchaine(liste, mesures):
+    """Pas des tableaux mis bout a bout ; un tableau anime est rejoue jusqu'a remplir ses mesures."""
+    cible = mesures * 4 * T
+    out = []
+    for t in liste:
+        pas = SCENES[f'LZ_T_{t}']
+        if len(pas) == 1:
+            out.append((round(cible), pas[0][1]))
+            continue
+        fait = 0
+        while fait < cible - 1:
+            for ms, e in pas:
+                out.append((ms, e))
+                fait += ms
+    return out
+
+
+def build_mouvements():
+    """Mouvements pan/tilt en scenes fondues (les .gpj ne tournent pas en v1, mesure 09/12) :
+    1 point = 1/2 temps a BPM_REF, amplitude +-A autour du centre ; ne touche qu'a pan/tilt."""
+    import math
+    A = 28
+    def pts(f, n):
+        return [f(2 * math.pi * k / n) for k in range(n)]
+    formes = {
+        'CERCLE': pts(lambda t: (math.cos(t), math.sin(t)), 8),
+        'HUIT': pts(lambda t: (math.sin(t), math.sin(2 * t)), 12),
+        'VAGUE': pts(lambda t: (math.sin(t), 0.5 * math.sin(3 * t)), 12),
+        'BALAYAGE': [(-1, 0), (1, 0)],
+        'ETOILE': [(math.cos(2 * math.pi * k / 5 + math.pi / 2), math.sin(2 * math.pi * k / 5 + math.pi / 2))
+                   for k in (0, 2, 4, 1, 3)],
+        'CARRE1': [(-1, -1), (1, -1), (1, 1), (-1, 1)],
+        'TRIANGLE': [(0, 1), (0.87, -0.5), (-0.87, -0.5)],
+        'LISSAJOUS': pts(lambda t: (math.sin(3 * t), math.sin(2 * t)), 16),
+    }
+    for nom, p in formes.items():
+        lent = nom in ('BALAYAGE', 'CARRE1', 'TRIANGLE', 'ETOILE')
+        scene(f'LZ_MV_{nom}', [(round((2 if lent else 0.5) * T), {'pan': (round(CENTRE + A * x), True),
+                                                                      'tilt': (round(CENTRE + A * y), True)})
+                               for x, y in p])
 
 
 # ---------------------------------------------------------------- pages (5 x 8 pads)
@@ -484,9 +547,10 @@ PAGES = [
     ('LASER LIVE', [
         row('LZ_COL_', ['BLANC', 'ROUGE', 'VERT', 'BLEU', 'JAUNE', 'CYAN', 'MAGENTA']) + ['LZ_MODE_ARC7'],
         row('LZ_LOOK_', range(1, 9)),
-        row('LZ_', ['CHENILLARD', 'ALLER_RETOUR', 'PAIR_IMPAIR', 'POLICE', 'ARC_EN_CIEL', 'PULSE', 'VAGUE', 'DISCO']),
-        row('LZ_', ['ROT_LENT', 'ROT_RAPIDE', 'FLIPX_LENT', 'FLIPY_LENT', 'VAGUE_MOYENNE']) + ['LZ_MV_CERCLE.gpj',
-                                                                                              'LZ_MV_HUIT.gpj', 'LZ_ZOOM_VA_VIENT'],
+        row('LZ_SHOW_', ['CHILL', 'MONTEE', 'PEAK', 'MIX']) + row('LZ_', ['RESET', 'TAILLE_PETITE', 'TAILLE_NORMALE',
+                                                                         'TAILLE_GRANDE']),
+        row('LZ_', ['ROT_LENT', 'ROT_RAPIDE', 'FLIPX_LENT', 'FLIPY_LENT', 'VAGUE_MOYENNE']) + ['LZ_MV_CERCLE',
+                                                                                              'LZ_MV_HUIT', 'LZ_ZOOM_VA_VIENT'],
         row('LZ_', ['HIT_BLANC', 'HIT_ROUGE', 'HIT_STROBE', 'FX_ALEATOIRE', 'FX_ANIMATIONS', 'TRACE_AUTO', 'RESET',
                     'BLACKOUT'])]),
     ('COULEUR', [
@@ -503,7 +567,7 @@ PAGES = [
         row('LZ_', ['FLIPX_LENT', 'FLIPX_RAPIDE', 'FLIPX_90', 'FLIPY_LENT', 'FLIPY_RAPIDE', 'FLIPY_90',
                     'VAGUE_LENTE', 'VAGUE_RAPIDE']),
         row('LZ_POS_', ['CENTRE', 'GAUCHE', 'DROITE', 'HAUT', 'BAS', 'EVENTAIL', 'CROISE']) + ['LZ_RESET'],
-        [f'LZ_MV_{m}.gpj' for m in MOUVEMENTS],
+        [f'LZ_MV_{m}' for m in MOUVEMENTS],
         row('LZ_MACRO_', ['X1', 'X2', 'X3', 'Y1', 'Y2', 'Y3', 'STOP']) + ['LZ_VAGUE_MOYENNE']]),
     ('EFFETS', [
         row('LZ_FX_', ['INTERNE_1', 'INTERNE_2', 'INTERNE_3', 'LIGNES', 'ANIMATIONS', 'PAYSAGES', 'ALEATOIRE', 'STOP']),
@@ -518,7 +582,7 @@ PAGES = [
 
 COULEUR_BTN = {**{k: (r << 16) | (g << 8) | b for k, (r, g, b) in RGB.items()},
                'NOIR': 0x303030, 'BLACKOUT': 0x303030, 'POLICE': 0x4040FF, 'STROBE': 0xFFFFFF, 'FLASH': 0xFFFFFF}
-FAMILLE = [('LZ_T_AUTO', 0xFF00FF), ('LZ_T_NOIR', 0x303030), ('LZ_T_', 0x00C0FF), ('LZ_G', 0x00C0FF), ('LZ_ILDA', 0x00FFC0), ('LZ_LOOK', 0x00C0FF), ('LZ_MV_', 0xFFB000),
+FAMILLE = [('LZ_SHOW', 0xFFFF00), ('LZ_T_AUTO', 0xFF00FF), ('LZ_T_NOIR', 0x303030), ('LZ_T_', 0x00C0FF), ('LZ_G', 0x00C0FF), ('LZ_ILDA', 0x00FFC0), ('LZ_LOOK', 0x00C0FF), ('LZ_MV_', 0xFFB000),
            ('LZ_POS', 0xFFB000), ('LZ_ROT', 0xFFB000), ('LZ_ANGLE', 0xFFB000), ('LZ_FLIP', 0xFFB000),
            ('LZ_MACRO', 0xFFB000), ('LZ_VAGUE_', 0xFFB000), ('LZ_FX', 0xFF00FF), ('LZ_TRACE', 0xFF00FF),
            ('LZ_ZOOM', 0xFF00FF), ('LZ_TAILLE', 0x8080FF), ('LZ_MODE', 0xFF8000), ('LZ_FLUX', 0xFF8000)]
@@ -571,11 +635,18 @@ def write_fixtures():
     groupes = [('a', 'TOUT', lambda i: True), ('b', 'LASERS_PAIRS', lambda i: i % 2 == 0),
                ('c', 'LASERS_IMPAIRS', lambda i: i % 2 == 1), ('d', 'GAUCHE', lambda i: i < N / 2),
                ('e', 'DROITE', lambda i: i >= N / 2)]
+    # reglages faits dans l'appli (ex. artnet_ip) : gardes, machine par machine (par id)
+    garde = {}
+    if os.path.exists(f'{DST}/fixtures.ini'):
+        for _, b in sections(open(f'{DST}/fixtures.ini', encoding='utf-8-sig').read()):
+            d = kv(b)
+            garde[d.get('id')] = [f'{k} = {v}' for k, v in d.items() if k.startswith('artnet')]
     t = ['']
     for i in range(N):
         g = ''.join(k for k, _, f in groupes if f(i))
         t += [f'[Fixture{i + 1}]', f'address = {ADRESSES[i]}', f'name = {NOMS[i]}', f'model = {MODELES[i]}',
-              'quantity = 1', f'group = {g}', f'id = {IDS[i]}', 'offset_pan = 0', 'offset_tilt = 0', 'zoom_pan = 0', 'zoom_tilt = 0']
+              'quantity = 1', f'group = {g}', f'id = {IDS[i]}', 'offset_pan = 0', 'offset_tilt = 0', 'zoom_pan = 0', 'zoom_tilt = 0'] \
+            + garde.get(str(IDS[i]), [])
     write_utf8_bom(f'{DST}/fixtures.ini', '\n'.join(t) + '\n')
     write_utf8_bom(f'{DST}/Editor/groups.ini', '\n[Groups]\n' + ''.join(f'{k} = {n}\n' for k, n, _ in groupes)
                    + '[NotUsedInLC]\n' + ''.join(f'{k} = 0\n' for k, _, _ in groupes))
@@ -590,7 +661,8 @@ def write_scenes():
         out += [f'    <Fixture id="{IDS[i]}" name="{NOMS[i]}" model="{MODELES[i]}"/>' for i in range(N)]
         out += ['  </Fixtures>', '  <Steps>']
         for ms, etats in steps:
-            out.append(f'    <Step length="{ms}">')
+            # Sweetlight v1 : length en CENTIEMES de seconde (mesure 09/12 : length=469 -> 4,69 s)
+            out.append(f'    <Step length="{max(1, round(ms / 10))}">')
             for i, e in enumerate(etats):
                 m = MODELES[i]
                 out.append(f'      <Fixture id="{IDS[i]}">')
@@ -624,13 +696,10 @@ def gpj(src_name):
 
 def write_live():
     gen = sections(open(f'{SRC}/Live/live.ini', encoding='utf-8-sig').read())
-    devs = {}   # n° de page Generaliste -> peripherique MIDI (port du pont pour cette page)
-    for s, b in gen:
-        m = re.fullmatch(r'page(\d+)_button\d+', s)
-        if m:
-            d = kv(b)
-            if d.get('trigger_midi_device') and d.get('trigger_midi_type', '0') == '0':
-                devs.setdefault(int(m[1]), d['trigger_midi_device'])
+    # page k -> peripherique MIDI Sweetlight du port « SweetLight-P<k>-... » du pont (Clip Stop k = page k)
+    with open(f'{HOME}/TheLightingController/param.ini', encoding='utf-8-sig', errors='replace') as f:
+        entrees = re.findall(r'(?m)^MIDIINDEVICE(?:#\d+)?\s*=\s*(.+?)\s*$', f.read())
+    devs = {int(m[1]): str(k) for k, nom in enumerate(entrees) if (m := re.match(r'SweetLight-P(\d+)-', nom))}
     modele = sections(open(f'{MODELE}/Live/live.ini', encoding='utf-8-sig').read())
     palette = apc_palette()
     pages_out, gpjs = [], set()
@@ -653,7 +722,7 @@ def write_live():
                 t = (rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255)
                 on, off = nearest_led(t, palette), nearest_led(tuple(v // 5 for v in t), palette)
                 x = [f'[page{p}_button{len(blocs) + 1}]', f'line = {l}', f'column = {c}', f'name = {fichier}',
-                     f'title = {title}', f'color = {rgb}', f'masterspeedfader = {1 if anime else 0}',
+                     f'title = {title}', f'color = {rgb}', 'masterspeedfader = 0',
                      f'trigger_midi_device = {dev}', 'trigger_midi_channel = 1', 'trigger_midi_type = 0',
                      f'trigger_midi_note = {note}', 'trigger_midi_control = 0', f'trigger_midiout_device = {dev}',
                      'trigger_midiout_channel = 1', 'trigger_midiout_type = 0', f'trigger_midiout_note = {note}',
@@ -669,7 +738,9 @@ def write_live():
     live = next(b for s, b in modele if s == 'live')
     live = '\n'.join(ln for ln in live.splitlines() if not ((m := re.match(r'buttonstab(\d+)_', ln)) and int(m[1]) > nb)) + '\n'
     params = re.sub(r'(?m)^ActiveTab = .*$', 'ActiveTab = 0', next(b for s, b in modele if s == 'Params'))
-    faders = {0: (0, 'Intensite lasers', 'dimmer'), 2: (1, 'Vitesse', None), 3: (0, 'Taille motif', 'pattern size'),
+    # pas de fader de type « vitesse » : en v1 il ralentit TOUT le show et reste en bas sans APC40
+    # (mesure 09/12 : ~10 % de la vitesse) -> les tableaux tournent a leur tempo (BPM_REF)
+    faders = {0: (0, 'Intensite lasers', 'dimmer'), 3: (0, 'Taille motif', 'pattern size'),
               4: (0, 'Vitesse effets laser', 'built-in dynamic effect speed'), 8: (0, 'Allumage general', 'dimmer')}
     out_mf = ['[master_faders]']
     for k in range(9):

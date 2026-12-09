@@ -119,6 +119,17 @@ Script linéaire et **idempotent** : il accumule des boutons dans `pages` puis r
   décalage 0 = centre). Couleurs = canaux red/green/blue avec `color` = 2 (blanc fixe) ; un motif (`LZ_G*_M*`, `LZ_LOOK_*`) remet la
   géométrie à zéro (recentre, coupe rotations/macros/effets). 5 pages : LASER LIVE, COULEUR, MOTIFS, MOUVEMENT, EFFETS. Écrit en v1
   puis converti en TLC II comme Buddha. Valeurs « à vérifier » dans le CONFIG (centre pan/tilt 128, sens de la taille, blanc fixe = 2).
+  **MAJ 09/12 (mesuré sur la sortie DMX et à la caméra)** : lasers 3-4 = fiche `laser rgb 21ch` (autre modèle, valeurs 22CH
+  traduites par `convertir()`). 1er onglet **TABLEAUX** (40 rendus club complets et animés : nappes, tunnels, lames, AUTO, drops ;
+  cercle = motif 0 et carré = 64 du groupe 1, identiques sur les 2 modèles ; rotation X 32 = 90° → nappe). LASER LIVE L3 =
+  shows automatiques `LZ_SHOW_*` (tableaux enchaînés). Durées calées sur `BPM_REF` = 128.
+  ⚠️ **`.scex` v1 : `Step length` en CENTIÈMES de seconde** (length 469 → 4,69 s mesuré) — le script divise les ms par 10.
+  ⚠️ **Pas de fader type *speed*** : en v1 il ralentit tout le show et reste en bas sans APC40. ⚠️ Les `.gpj` ne tournaient
+  pas en v1 → mouvements `LZ_MV_*` en scènes fondues. Page k = port `SweetLight-P<k>` du pont (Clip Stop k = page k).
+  `fixtures.ini` : les `artnet_*` réglés dans l'appli sont gardés. `tools/laser_dmx.py` = pilotage Art-Net direct des lasers
+  (Sweetlight fermé, D512S en mode artnet sur le Pi) + `play` d'une scène ; REMETTRE `d512s-mode.sh virtualhere` après.
+  Banc de mesure : boutons via `POST localhost:8090/virtual/press` (pads sur canal 1, Clip Stop = note 52 canal k),
+  lecture de la sortie Sweetlight (Art-Net) sur `http://192.168.8.192:9090/dmx`.
 - **Migration vers TheLightingController II** (`/Applications/TheLightingController_II`, shows dans
   `~/TheLightingController_II/LightShows/`, format XML different, aucun import de l'ancien format) :
   `tools/convert_tlc2.py [show_v1] [show_v2]` convertit le **patch + fiches machines** (`fixtures.ini` +
