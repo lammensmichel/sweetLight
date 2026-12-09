@@ -4,8 +4,8 @@
   <Fixtures>
     <Fixture id="1794000001" name="laser" model="laser rgb 22ch"/>
     <Fixture id="1794000002" name="laser #2" model="laser rgb 22ch"/>
-    <Fixture id="1794000003" name="laser #3" model="laser rgb 22ch"/>
-    <Fixture id="1794000004" name="laser #4" model="laser rgb 22ch"/>
+    <Fixture id="1794000003" name="laser #3" model="laser rgb 21ch"/>
+    <Fixture id="1794000004" name="laser #4" model="laser rgb 21ch"/>
   </Fixtures>
   <Steps>
     <Step length="500">
@@ -51,11 +51,10 @@
         <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="128"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
+        <Channel index="16" name="circular trajectory" value="0"/>
+        <Channel index="17" name="x direction wave" value="0"/>
+        <Channel index="18" name="pattern drawing" value="0"/>
+        <Channel index="19" name="built in dynamic effect" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="7" name="pattern selection" value="144"/>
@@ -67,11 +66,10 @@
         <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="128"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
+        <Channel index="16" name="circular trajectory" value="0"/>
+        <Channel index="17" name="x direction wave" value="0"/>
+        <Channel index="18" name="pattern drawing" value="0"/>
+        <Channel index="19" name="built in dynamic effect" value="0"/>
       </Fixture>
     </Step>
   </Steps>

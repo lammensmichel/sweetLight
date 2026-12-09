@@ -1,0 +1,70 @@
+﻿ViewType = VIEW_TYPE_NOTHING
+ViewPower = VIEW_POWER_LED30W
+ViewAnglePan = 120
+ViewAngleTilt = 90
+ViewAngleBeam = 16
+ViewReversePan = FALSE
+ViewReverseTilt = FALSE
+ViewReverseDimmer = FALSE
+ViewReverseIris = FALSE
+ViewColor = 65280
+3DViewShape = 
+2DViewImage = 
+
+Channel = dimmer
+
+Channel = red
+
+Channel = green
+
+Channel = blue
+
+Channel = strobe_speed
+ no strobe,0,9 strobe slow to fast,10,255 
+
+Channel = color
+ fixed colors white-red-blue-pink-cyan-yellow-green,0,35 overall color change,36,39 default color,40,44 colorful colors,45,48 2 segments,49,64 3 segments,65,84 4 segments,85,100 8 segments,101,116 16 segments,117,164 32 segments,165,212 color dynamic flow 1,213,219 color dynamic flow 2,220,226 color dynamic flow 3,227,233 color dynamic flow 4,234,240 color dynamic flow 5,241,247 color dynamic flow 6,248,255 
+
+Channel = color flow speed
+ no color flowing,0,9 color flow forward slow to fast,10,127 color flow reverse slow to fast,128,255 
+
+Channel = pattern selection
+
+Channel = pattern group selection
+ built-in group 1,0,24 built-in group 2,25,49 built-in group 3,50,74 built-in group 4,75,99 built-in group 5,100,124 ILDA animation 1,125,149 ILDA animation 2,150,174 ILDA animation 3,175,199 ILDA animation 4,200,224 ILDA animation 5,225,255 
+
+Channel = pattern size
+
+Channel = pattern zoom
+ pattern size selection,0,15 zoom small to large speed,16,55 zoom large to small speed,56,95 zoom speed,96,135 2-segment irregular cyclic zoom,136,175 3-segment irregular cyclic zoom,176,215 4-segment irregular cyclic zoom,216,255 
+
+Channel = pattern rotation around the center
+ rotation angle,0,127 forward rotation speed,128,191 reverse rotation speed,192,255 
+
+Channel = pattern rotation around the X-axis
+ pan rotation position,0,127 pan rotation speed,128,255 
+
+Channel = pattern rotation around the Y-axis
+ tilt rotation position,0,127 tilt rotation speed,128,255 
+
+Channel = pan
+ no function,0,1 pan move forward fast to slow,2,50 pan position,51,204 pan move back slow to fast,205,255 
+
+Channel = tilt
+ no function,0,1 tilt move forward fast to slow,2,50 tilt position,51,204 tilt move back slow to fast,205,255 
+
+Channel = circular trajectory
+ no function,0,1 circle forward speed increasing,2,127 circle reverse speed increasing,128,255 
+
+Channel = x direction wave
+ no wave,0,9 wave range and speed,10,255 
+
+Channel = pattern drawing
+ no drawing,0,1 manual drawing 1,2,63 manual drawing 2,64,127 auto drawing increase,128,153 auto drawing decrease,154,179 auto drawing in and out reverse,180,205 auto drawing in and out,206,255 
+
+Channel = built in dynamic effect
+ no function,0,1 built-in effects selection,2,253 random all effects,254,255 
+
+Channel = built-in dynamic effect speed
+ default speed,0,1 effect speed slow to fast,2,255 
+

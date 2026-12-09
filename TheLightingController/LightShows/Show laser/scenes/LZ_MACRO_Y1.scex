@@ -4,8 +4,8 @@
   <Fixtures>
     <Fixture id="1794000001" name="laser" model="laser rgb 22ch"/>
     <Fixture id="1794000002" name="laser #2" model="laser rgb 22ch"/>
-    <Fixture id="1794000003" name="laser #3" model="laser rgb 22ch"/>
-    <Fixture id="1794000004" name="laser #4" model="laser rgb 22ch"/>
+    <Fixture id="1794000003" name="laser #3" model="laser rgb 21ch"/>
+    <Fixture id="1794000004" name="laser #4" model="laser rgb 21ch"/>
   </Fixtures>
   <Steps>
     <Step length="500">
@@ -16,10 +16,10 @@
         <Channel index="17" name="y macro" value="55"/>
       </Fixture>
       <Fixture id="1794000003">
-        <Channel index="17" name="y macro" value="55"/>
+        <Channel index="16" name="circular trajectory" value="168"/>
       </Fixture>
       <Fixture id="1794000004">
-        <Channel index="17" name="y macro" value="55"/>
+        <Channel index="16" name="circular trajectory" value="168"/>
       </Fixture>
     </Step>
   </Steps>
