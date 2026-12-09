@@ -28,7 +28,7 @@
         <Channel index="15" name="tilt" value="100" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="100"/>
+        <Channel index="18" name="x direction wave" value="0"/>
         <Channel index="19" name="pattern drawing" value="0"/>
         <Channel index="20" name="built in dynamic effect" value="0"/>
         <Channel index="21" name="built-in dynamic effect speed" value="0"/>
@@ -52,7 +52,7 @@
         <Channel index="15" name="tilt" value="100" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="100"/>
+        <Channel index="18" name="x direction wave" value="0"/>
         <Channel index="19" name="pattern drawing" value="0"/>
         <Channel index="20" name="built in dynamic effect" value="0"/>
         <Channel index="21" name="built-in dynamic effect speed" value="0"/>
@@ -75,7 +75,7 @@
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="100" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="100"/>
+        <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
         <Channel index="19" name="built in dynamic effect" value="0"/>
         <Channel index="20" name="built-in dynamic effect speed" value="0"/>
@@ -98,7 +98,7 @@
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="100" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="100"/>
+        <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
         <Channel index="19" name="built in dynamic effect" value="0"/>
         <Channel index="20" name="built-in dynamic effect speed" value="0"/>
@@ -124,7 +124,7 @@
         <Channel index="15" name="tilt" value="156" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="100"/>
+        <Channel index="18" name="x direction wave" value="0"/>
         <Channel index="19" name="pattern drawing" value="0"/>
         <Channel index="20" name="built in dynamic effect" value="0"/>
         <Channel index="21" name="built-in dynamic effect speed" value="0"/>
@@ -148,7 +148,7 @@
         <Channel index="15" name="tilt" value="156" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="100"/>
+        <Channel index="18" name="x direction wave" value="0"/>
         <Channel index="19" name="pattern drawing" value="0"/>
         <Channel index="20" name="built in dynamic effect" value="0"/>
         <Channel index="21" name="built-in dynamic effect speed" value="0"/>
@@ -171,7 +171,7 @@
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="156" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="100"/>
+        <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
         <Channel index="19" name="built in dynamic effect" value="0"/>
         <Channel index="20" name="built-in dynamic effect speed" value="0"/>
@@ -194,7 +194,7 @@
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="156" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="100"/>
+        <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
         <Channel index="19" name="built in dynamic effect" value="0"/>
         <Channel index="20" name="built-in dynamic effect speed" value="0"/>
