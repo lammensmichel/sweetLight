@@ -8,7 +8,7 @@
     <Fixture id="1794000004" name="laser #4" model="laser rgb 21ch"/>
   </Fixtures>
   <Steps>
-    <Step length="500">
+    <Step length="50">
       <Fixture id="1794000001">
         <Channel index="7" name="pattern selection" value="176"/>
         <Channel index="8" name="pattern group selection" value="37"/>

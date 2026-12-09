@@ -8,7 +8,7 @@
     <Fixture id="1794000004" name="laser #4" model="laser rgb 21ch"/>
   </Fixtures>
   <Steps>
-    <Step length="200">
+    <Step length="20">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
         <Channel index="1" name="red" value="255"/>
@@ -42,7 +42,7 @@
         <Channel index="5" name="color" value="2"/>
       </Fixture>
     </Step>
-    <Step length="200">
+    <Step length="20">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
         <Channel index="1" name="red" value="0"/>
