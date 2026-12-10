@@ -16,10 +16,10 @@
         <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
       </Fixture>
       <Fixture id="1794000003">
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
       </Fixture>
       <Fixture id="1794000004">
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
       </Fixture>
     </Step>
   </Steps>

@@ -70,8 +70,8 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
         <Channel index="14" name="pan" value="128" fade="1"/>
         <Channel index="15" name="tilt" value="150" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
@@ -93,8 +93,8 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
         <Channel index="14" name="pan" value="128" fade="1"/>
         <Channel index="15" name="tilt" value="150" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
@@ -166,8 +166,8 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
         <Channel index="14" name="pan" value="144" fade="1"/>
         <Channel index="15" name="tilt" value="110" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
@@ -189,8 +189,8 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
         <Channel index="14" name="pan" value="176" fade="1"/>
         <Channel index="15" name="tilt" value="110" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
