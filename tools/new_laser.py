@@ -32,6 +32,9 @@ SHOW = 'Show laser'
 FICHE = 'laser rgb 22ch'
 FICHE_21 = 'laser rgb 21ch'
 MODELES = [FICHE, FICHE, FICHE_21, FICHE_21]   # modele de chaque laser, dans l'ordre des adresses
+# machine a brouillard (UKing Haze Machine, fiche « hazer » de Generaliste : fog, fan) - meme adresse que Generaliste
+HAZER = {'id': 1794000099, 'name': 'hazer', 'model': 'hazer', 'adresse': 205}
+HZ = {'LEGER': (60, 60), 'MOYEN': (125, 125), 'FORT': (255, 255), 'STOP': (0, 0)}
 NOM = 'laser'
 ID_DEPART = 1794000001
 
@@ -366,6 +369,10 @@ def build_scenes():
                             for k in range(N)] + [(2000, {'dim': 0})])
     build_tableaux()
     build_mouvements()
+    for n, (fog, fan) in HZ.items():
+        SCENES[f'HZ_{n}'] = [(500, [{'fog': fog, 'fan': fan}])]
+    SCENES['HZ_SHOT'] = [(500, [{'fog': 255, 'fan': 255}])]
+    FLASH.add('HZ_SHOT')
     noir = {'dim': 0, 'strobe': 0, 'fx': 0}
     fixe('LZ_BLACKOUT', noir)
     fixe('LZ_NOIR_TOTAL', noir)
@@ -729,8 +736,7 @@ PAGES = [
     ('LASER LIVE', [
         row('LZ_COL_', ['BLANC', 'ROUGE', 'VERT', 'BLEU', 'JAUNE', 'CYAN', 'MAGENTA']) + ['LZ_MODE_ARC7'],
         row('LZ_LOOK_', range(1, 9)),
-        row('LZ_SHOW_', ['CHILL', 'MONTEE', 'PEAK', 'MIX']) + row('LZ_', ['RESET', 'TAILLE_PETITE', 'TAILLE_NORMALE',
-                                                                         'TAILLE_GRANDE']),
+        row('LZ_SHOW_', ['CHILL', 'MONTEE', 'PEAK', 'MIX']) + row('HZ_', ['LEGER', 'MOYEN', 'SHOT', 'STOP']),
         row('LZ_', ['ROT_LENT', 'ROT_RAPIDE', 'FLIPX_LENT', 'FLIPY_LENT', 'VAGUE_MOYENNE']) + ['LZ_MV_CERCLE',
                                                                                               'LZ_MV_HUIT', 'LZ_ZOOM_VA_VIENT'],
         row('LZ_', ['HIT_BLANC', 'HIT_ROUGE', 'HIT_STROBE', 'FX_ALEATOIRE', 'FX_ANIMATIONS', 'TRACE_AUTO', 'RESET',
@@ -765,7 +771,7 @@ PAGES = [
 
 COULEUR_BTN = {**{k: (r << 16) | (g << 8) | b for k, (r, g, b) in RGB.items()},
                'NOIR': 0x303030, 'BLACKOUT': 0x303030, 'POLICE': 0x4040FF, 'STROBE': 0xFFFFFF, 'FLASH': 0xFFFFFF}
-FAMILLE = [('LZ_SHOW', 0xFFFF00), ('LZ_T_F_', 0x40FF80), ('LZ_T_AUTO', 0xFF00FF), ('LZ_T_NOIR', 0x303030), ('LZ_T_', 0x00C0FF), ('LZ_G', 0x00C0FF), ('LZ_ILDA', 0x00FFC0), ('LZ_LOOK', 0x00C0FF), ('LZ_MV_', 0xFFB000),
+FAMILLE = [('HZ_', 0xB0B0B0), ('LZ_SHOW', 0xFFFF00), ('LZ_T_F_', 0x40FF80), ('LZ_T_AUTO', 0xFF00FF), ('LZ_T_NOIR', 0x303030), ('LZ_T_', 0x00C0FF), ('LZ_G', 0x00C0FF), ('LZ_ILDA', 0x00FFC0), ('LZ_LOOK', 0x00C0FF), ('LZ_MV_', 0xFFB000),
            ('LZ_POS', 0xFFB000), ('LZ_ROT', 0xFFB000), ('LZ_ANGLE', 0xFFB000), ('LZ_FLIP', 0xFFB000),
            ('LZ_MACRO', 0xFFB000), ('LZ_VAGUE_', 0xFFB000), ('LZ_FX', 0xFF00FF), ('LZ_TRACE', 0xFF00FF),
            ('LZ_ZOOM', 0xFF00FF), ('LZ_TAILLE', 0x8080FF), ('LZ_MODE', 0xFF8000), ('LZ_FLUX', 0xFF8000)]
@@ -812,6 +818,7 @@ def write_fiches():
     shutil.rmtree(f'{DST}/fixtures', ignore_errors=True)
     for m in sorted(set(MODELES)):
         write_fiche(m, FICHES[m])
+    shutil.copy(f'{SRC}/fixtures/{HAZER["model"]}.txt', f'{DST}/fixtures/{HAZER["model"]}.txt')
 
 
 def write_fixtures():
@@ -830,6 +837,9 @@ def write_fixtures():
         t += [f'[Fixture{i + 1}]', f'address = {ADRESSES[i]}', f'name = {NOMS[i]}', f'model = {MODELES[i]}',
               'quantity = 1', f'group = {g}', f'id = {IDS[i]}', 'offset_pan = 0', 'offset_tilt = 0', 'zoom_pan = 0', 'zoom_tilt = 0'] \
             + garde.get(str(IDS[i]), [])
+    t += [f'[Fixture{N + 1}]', f'address = {HAZER["adresse"]}', f'name = {HAZER["name"]}', f'model = {HAZER["model"]}',
+          'quantity = 1', 'group = ', f'id = {HAZER["id"]}', 'offset_pan = 0', 'offset_tilt = 0', 'zoom_pan = 0',
+          'zoom_tilt = 0'] + garde.get(str(HAZER['id']), [])
     write_utf8_bom(f'{DST}/fixtures.ini', '\n'.join(t) + '\n')
     write_utf8_bom(f'{DST}/Editor/groups.ini', '\n[Groups]\n' + ''.join(f'{k} = {n}\n' for k, n, _ in groupes)
                    + '[NotUsedInLC]\n' + ''.join(f'{k} = 0\n' for k, _, _ in groupes))
@@ -840,6 +850,18 @@ def write_scenes():
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
     for name, steps in SCENES.items():
+        if name.startswith('HZ_'):   # machine a brouillard seule : canal 0 = fog (puissance), 1 = fan (ventilation)
+            h = HAZER
+            out = ['<?xml version="1.0" encoding="UTF-8"?>', '', '<Scene>', '  <Fixtures>',
+                   f'    <Fixture id="{h["id"]}" name="{h["name"]}" model="{h["model"]}"/>', '  </Fixtures>', '  <Steps>']
+            for ms, (e,) in steps:
+                out += [f'    <Step length="{max(1, round(ms / 10))}">', f'      <Fixture id="{h["id"]}">',
+                        f'        <Channel index="0" name="fog" value="{e["fog"]}"/>',
+                        f'        <Channel index="1" name="fan" value="{e["fan"]}"/>', '      </Fixture>', '    </Step>']
+            out += ['  </Steps>', '</Scene>', '']
+            with open(f'{d}/{name}.scex', 'w', encoding='utf-8') as f:
+                f.write('\n'.join(out))
+            continue
         out = ['<?xml version="1.0" encoding="UTF-8"?>', '', '<Scene>', '  <Fixtures>']
         out += [f'    <Fixture id="{IDS[i]}" name="{NOMS[i]}" model="{MODELES[i]}"/>' for i in range(N)]
         out += ['  </Fixtures>', '  <Steps>']
@@ -902,7 +924,7 @@ def write_live():
                     sys.exit(f'{pname} : scene inconnue {name}')
                 note = (5 - l) * 8 + c - 1
                 anime = fichier.endswith('.gpj') or len(SCENES[name]) > 1
-                title = name.replace('.gpj', '').replace('LZ_T_F_', '').replace('LZ_T_', '').replace('LZ_', '').replace('MV_', '').replace('COL_', '').replace('MODE_', '')
+                title = name.replace('.gpj', '').replace('HZ_', 'FUMEE_').replace('LZ_T_F_', '').replace('LZ_T_', '').replace('LZ_', '').replace('MV_', '').replace('COL_', '').replace('MODE_', '')
                 rgb = couleur_de(name)
                 t = (rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255)
                 on, off = nearest_led(t, palette), nearest_led(tuple(v // 5 for v in t), palette)
@@ -926,12 +948,14 @@ def write_live():
     # pas de fader de type « vitesse » : en v1 il ralentit TOUT le show et reste en bas sans APC40
     # (mesure 09/12 : ~10 % de la vitesse) -> les tableaux tournent a leur tempo (BPM_REF)
     faders = {0: (0, 'Intensite lasers', 'dimmer'), 3: (0, 'Taille motif', 'pattern size'),
+              5: (0, 'Hazer puissance', 'HZ:fog'), 6: (0, 'Hazer ventilation', 'HZ:fan'),
               4: (0, 'Vitesse effets laser', 'built-in dynamic effect speed'), 8: (0, 'Allumage general', 'dimmer')}
     out_mf = ['[master_faders]']
     for k in range(9):
         typ, cap, ch = faders.get(k, (0, f'Libre {k + 1}', None))
         out_mf += [f'type_fader{k} = {typ}', f'caption_fader{k} = {cap}',
-                   f'v8_master_fader{k} = ' + (''.join(f'{i},{ch}|' for i in IDS) if ch else '')]
+                   f'v8_master_fader{k} = ' + ((f'{HAZER["id"]},{ch[3:]}|' if ch.startswith('HZ:')
+                                                else ''.join(f'{i},{ch}|' for i in IDS)) if ch else '')]
     board = [f'[board]\nnumber = {nb}'] + [f'[board{k}]\nscreen = {k - 1}\npage = {k}' for k in range(1, nb + 1)]
     board += [f'[screen{k}]\ntitle = {PAGES[k][0]}\nwindow = no' for k in range(nb)]
     txt = f'\n[page]\nnumber = {nb}\n\n' + ''.join(pages_out) + '[live]\n' + live + '[Params]\n' + params \
