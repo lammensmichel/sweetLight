@@ -400,7 +400,9 @@ def tableau(nom, etat):
 # Dessins reperes a la camera (catalogue 09/12) : (groupe DMX, motif) pour chaque modele -> meme dessin sur les 4 lasers
 G = {1: 12, 2: 37, 3: 62, 4: 87, 5: 112}
 LOOKS = {
-    'CERCLE':      {FICHE: (G[1], 0),   FICHE_21: (G[1], 0)},
+    # ⚠️ 22CH groupe 1 motif 0 = LIGNE horizontale, son cercle est groupe 2 motif 0 (camera 10/12) ; 21CH = l'inverse
+    'CERCLE':      {FICHE: (G[2], 0),   FICHE_21: (G[1], 0)},
+    'LIGNE':       {FICHE: (G[1], 0),   FICHE_21: (G[2], 0)},
     'CARRE':       {FICHE: (G[1], 64),  FICHE_21: (G[1], 64)},
     'POINTILLES':  {FICHE: (G[4], 128), FICHE_21: (G[2], 128)},   # cercle en pointilles
     'COURBE':      {FICHE: (G[2], 64),  FICHE_21: (G[2], 112)},
@@ -419,15 +421,15 @@ A90 = 32                             # rotation X/Y ou angle : 0-127 = un tour -
 
 
 def club(forme='CERCLE', couleur='CYAN', flux='STOP', **anim):
-    """Rendu club : cercle/carre du groupe 1 (meme dessin sur les 4 lasers) + animations du laser."""
+    """Rendu club : dessin de LOOKS (bon groupe/motif selon le modele) + animations."""
     e = tab(1, 0, couleur, flux, **anim)
-    e['motif'] = FORME[forme]
+    e['_look'] = forme
     return e
 
 
 def nappe(couleur='CYAN', flux='STOP', **anim):
-    """Cercle bascule de 90 deg = ligne -> nappe dans la fumee."""
-    return club('CERCLE', couleur, flux, **{'flipx': A90, **anim})
+    """Ligne horizontale (vrai motif « ligne » de chaque modele) -> nappe dans la fumee."""
+    return club('LIGNE', couleur, flux, **anim)
 
 
 def rideau(couleur='CYAN', flux='STOP', **anim):
@@ -505,11 +507,11 @@ def build_tableaux():
     # L1 : NAPPES
     tableau_anim('NAPPE_MONTE', nappe('CYAN'), HAUT_BAS, 4)
     anim_pos('NAPPE_ONDULE', nappe('VERT'), 8, 8, lambda k, i: {'tilt': sinus(k, 8, 128, 26), 'pan': sinus(k, 8, 128, 18, 1.57)})
-    anim_pos('LIQUID_SKY', nappe('BLEU_CIEL'), 8, 8, lambda k, i: {'flipx': tour(k, 8)}, tours=('flipx',))
+    anim_pos('LIQUID_SKY', nappe('BLEU_CIEL'), 8, 8, lambda k, i: {'tilt': sinus(k, 8, 128, 20), 'rot': sinus(k, 8, 0 + 6, 6, 1.57)})
     anim_pos('NAPPE_VAGUE', nappe('VIOLET'), 8, 4, lambda k, i: {'rot': sinus(k, 8, 64, 9), 'tilt': sinus(k, 8, 128, 22, 1.57)})
     tableau_anim('NAPPE_BALANCE', nappe('ROUGE'), BALANCE, 2)
     anim_pos('NAPPE_ARC', nappe('ROUGE'), 8, 8, lambda k, i: {**rgb(ARC[k % 8]), 'tilt': sinus(k, 8, 128, 24)})
-    anim_pos('NAPPE_3D', nappe('CYAN'), 8, 8, lambda k, i: {'flipy': tour(k, 8)}, tours=('flipy',))
+    anim_pos('NAPPE_3D', nappe('CYAN'), 8, 8, lambda k, i: {'rot': sinus(k, 8, 64, 14), 'pan': sinus(k, 8, 128, 20, 1.57)})
     tableau_anim('NAPPE_EVENTAIL', nappe('VERT'), ouvre, 4)
     # L2 : TUNNELS (cercle face au public)
     anim_pos('TUNNEL_ZOOM', club('CERCLE', 'VERT'), 8, 4, lambda k, i: {'taille': 60 + 20 * (k % 8)}, tours=('taille',))
@@ -519,7 +521,7 @@ def build_tableaux():
     tableau_anim('TUNNEL_VAGUE', club('CERCLE', 'ROUGE'), HAUT_BAS, 4)
     tableau_anim('TUNNEL_ROND', club('CERCLE', 'MAGENTA'), ROND, 1)
     anim_pos('TUNNEL_CARRE', club('CARRE', 'VERT'), 8, 4, lambda k, i: {'rot': tour(k, 8)}, tours=('rot',))
-    anim_pos('TUNNEL_3D', club('CERCLE', 'CYAN'), 8, 4, lambda k, i: {'flipy': tour(k, 8)}, tours=('flipy',))
+    anim_pos('TUNNEL_3D', club('CERCLE', 'CYAN'), 8, 4, lambda k, i: {'taille': sinus(k, 8, 150, 60), 'pan': sinus(k, 8, 128, 18), 'tilt': sinus(k, 8, 128, 18, 1.57)})
     # L3 : LAMES, RIDEAUX, EVENTAILS
     anim_pos('LAME_ROT', nappe('CYAN'), 8, 4, lambda k, i: {'rot': tour(k, 8)}, tours=('rot',))
     anim_pos('LAME_RAPIDE', nappe('VERT'), 8, 1, lambda k, i: {'rot': tour(k, 8)}, tours=('rot',))
@@ -529,18 +531,18 @@ def build_tableaux():
                                              lambda i: {'pan': spread(80, 176, i), 'tilt': 110}], 4)
     tableau_anim('CROISE', rideau('ROUGE'), croise, 4)
     anim_pos('CISEAUX', nappe('VERT'), 8, 4, lambda k, i: {'rot': tour(k, 8, 1 if gauche(i) else -1)}, tours=('rot',))
-    anim_pos('HELICE', nappe('CYAN'), 8, 8, lambda k, i: {'flipy': tour(k, 8), 'rot': tour(k, 8)}, tours=('flipy', 'rot'))
+    anim_pos('HELICE', nappe('CYAN'), 8, 2, lambda k, i: {'rot': tour(k, 8), 'tilt': sinus(k, 8, 128, 16)}, tours=('rot',))
     # L4 : FAISCEAUX (eventails / nuages de points / croises dans la fumee) ; les effets AUTO internes
     # (differents selon le modele) restent sur la page EFFETS
     fx = lambda lk, c, **a: forme(lk, c, **a)   # noqa: E731
     anim_pos('FAISCEAUX_MONTE', fx('FAISCEAUX', 'VERT'), 2, 4, lambda k, i: {'tilt': 156 if k % 2 else 100})
     anim_pos('FAISCEAUX_ROT', fx('FAISCEAUX', 'CYAN'), 8, 4, lambda k, i: {'rot': tour(k, 8)}, tours=('rot',))
     tableau_anim('FAISCEAUX_EVENTAIL', fx('FAISCEAUX', 'MAGENTA'), ouvre, 4)
-    anim_pos('NUAGE_LIQUIDE', fx('NUAGE', 'BLEU_CIEL'), 8, 8, lambda k, i: {'flipx': tour(k, 8)}, tours=('flipx',))
+    anim_pos('NUAGE_LIQUIDE', fx('NUAGE', 'BLEU_CIEL'), 8, 8, lambda k, i: {'tilt': sinus(k, 8, 128, 24), 'pan': sinus(k, 8, 128, 14, 1.57)})
     anim_pos('NUAGE_COULEURS', fx('NUAGE', 'ROUGE'), 8, 4, lambda k, i: {**rgb(ARC[k % 8]), 'rot': tour(k, 8)}, tours=('rot',))
-    anim_pos('CROISES_3D', fx('CROISES', 'VERT'), 8, 4, lambda k, i: {'flipy': tour(k, 8)}, tours=('flipy',))
+    anim_pos('CROISES_3D', fx('CROISES', 'VERT'), 8, 4, lambda k, i: {'rot': tour(k, 8)}, tours=('rot',))
     anim_pos('POINTS_PLUIE', fx('POINTS', 'CYAN'), 8, 4, lambda k, i: {'tilt': sinus(k, 8, 128, 26), 'rot': tour(k, 8)}, tours=('rot',))
-    anim_pos('NUAGE_STROBE', fx('NUAGE', 'BLANC', strobe=STROBE['MOYEN']), 8, 8, lambda k, i: {'flipy': tour(k, 8)}, tours=('flipy',))
+    anim_pos('NUAGE_STROBE', fx('NUAGE', 'BLANC', strobe=STROBE['MOYEN']), 8, 8, lambda k, i: {'rot': tour(k, 8)}, tours=('rot',))
     # L5 : DROPS / IMPACTS
     tableau_anim('NAPPE_STROBE', nappe('BLANC', strobe=STROBE['RAPIDE']), HAUT_BAS, 1)
     anim_pos('TUNNEL_STROBE', club('CERCLE', 'BLANC', strobe=STROBE['RAPIDE']), 2, 1,
@@ -605,7 +607,7 @@ def build_pro():
     # L3 : RESPIRATIONS (calme apres un gros moment)
     pro('R_NAPPE_BLEUE', nappe('BLEU'), 2, 16, lambda k, i: {'tilt': 136 if k % 2 else 120})
     pro('R_TUNNEL_LENT', club('CERCLE', 'VIOLET'), 8, 16, lambda k, i: {'rot': tour(k, 8)}, tours=('rot',))
-    pro('R_NUAGE_LENT', forme('NUAGE', 'BLEU'), 8, 16, lambda k, i: {'flipx': tour(k, 8)}, tours=('flipx',))
+    pro('R_NUAGE_LENT', forme('NUAGE', 'BLEU'), 8, 16, lambda k, i: {'tilt': sinus(k, 8, 128, 16)})
     pro('R_COURBE', forme('COURBE', 'CYAN'), 2, 16, lambda k, i: {'pan': 140 if k % 2 else 116})
     pro('R_2_LASERS', nappe('CYAN'), 2, 8, lambda k, i: {'dim': 255 if i in (1, 2) else 0, 'tilt': 134 if k % 2 else 122})
     pro('R_AMBRE', nappe('AMBRE'), 2, 16, lambda k, i: {'tilt': 136 if k % 2 else 120})
@@ -643,9 +645,7 @@ FORMES = []    # 5 lignes x 8 (ligne = mouvement, colonne = dessin)
 
 
 def forme(lk, couleur, **anim):
-    e = club('CERCLE', couleur, **anim)
-    e['_look'] = lk
-    return e
+    return club(lk, couleur, **anim)
 
 
 def build_formes():
@@ -653,7 +653,7 @@ def build_formes():
     FORMES.clear()
     lignes = [
         ('ROT', 8, 4, lambda k, i, c: {'rot': tour(k, 8)}, ('rot',)),
-        ('3D', 8, 8, lambda k, i, c: {'flipy': tour(k, 8), **rgb(c if k < 4 else ARC[(ARC.index(c) + 4) % 8] if c in ARC else c)}, ('flipy',)),
+        ('INVERSE', 8, 8, lambda k, i, c: {'rot': tour(k, 8, -1), **rgb(c if k < 4 else ARC[(ARC.index(c) + 4) % 8] if c in ARC else c)}, ('rot',)),
         ('BALAYE', 8, 4, lambda k, i, c: {'pan': sinus(k, 8, 128, 34), 'tilt': sinus(k, 8, 128, 12, 1.57)}, ()),
         ('ZOOM', 4, 2, lambda k, i, c: {'taille': 220 if k % 2 else 90, **rgb(ARC[k % 8])}, ()),
         ('ROND', 8, 4, lambda k, i, c: {'pan': sinus(k, 8, 128, 24), 'tilt': sinus(k, 8, 128, 24, 1.57),
@@ -666,7 +666,7 @@ def build_formes():
 
 
 SHOWS = {   # show automatique : tableaux enchaines, chacun tenu N mesures (4 temps a BPM_REF)
-    'CHILL': (8, ['NAPPE_ONDULE', 'F_COURBE_3D', 'LIQUID_SKY', 'NUAGE_LIQUIDE', 'TUNNEL_RESPIRE', 'F_ANNEAUX_BALAYE',
+    'CHILL': (8, ['NAPPE_ONDULE', 'F_COURBE_INVERSE', 'LIQUID_SKY', 'NUAGE_LIQUIDE', 'TUNNEL_RESPIRE', 'F_ANNEAUX_BALAYE',
                   'NAPPE_3D', 'F_POINTILLES_ROT']),
     'MONTEE': (8, ['NAPPE_MONTE', 'FAISCEAUX_MONTE', 'TUNNEL_SEG', 'F_ETOILE_ROT', 'LAME_ROT', 'POINTS_PLUIE',
                    'F_VAGUE_BALAYE', 'CROISES_3D']),
