@@ -18,7 +18,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="46" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -42,7 +42,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="46" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -114,7 +114,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="52" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -138,7 +138,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="52" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -210,7 +210,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="58" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -234,7 +234,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="58" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -306,7 +306,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="64" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -330,7 +330,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="64" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -402,7 +402,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="70" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -426,7 +426,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="70" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -498,7 +498,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="76" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -522,7 +522,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="76" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -594,7 +594,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="82" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -618,7 +618,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="82" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -690,7 +690,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="88" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -714,7 +714,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="88" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -786,7 +786,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="94" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -810,7 +810,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="94" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -882,7 +882,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="100" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -906,7 +906,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="100" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -978,7 +978,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="106" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1002,7 +1002,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="106" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1074,7 +1074,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="112" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1098,7 +1098,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="112" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1170,7 +1170,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="118" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1194,7 +1194,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="118" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1266,7 +1266,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="124" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1290,7 +1290,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="124" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1362,7 +1362,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="130" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1386,7 +1386,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="130" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1458,7 +1458,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="136" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1482,7 +1482,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="136" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1554,7 +1554,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="142" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1578,7 +1578,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="142" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1650,7 +1650,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="148" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1674,7 +1674,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="148" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1746,7 +1746,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="154" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1770,7 +1770,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="154" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1842,7 +1842,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="160" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1866,7 +1866,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="160" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1938,7 +1938,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="166" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -1962,7 +1962,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="166" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2034,7 +2034,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="172" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2058,7 +2058,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="172" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2130,7 +2130,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="178" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2154,7 +2154,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="178" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2226,7 +2226,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="184" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2250,7 +2250,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="184" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2322,7 +2322,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="190" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2346,7 +2346,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="190" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2418,7 +2418,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="196" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2442,7 +2442,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="196" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2514,7 +2514,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="202" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2538,7 +2538,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="202" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2610,7 +2610,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="208" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2634,7 +2634,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="208" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2706,7 +2706,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="214" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2730,7 +2730,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="214" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2802,7 +2802,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="220" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2826,7 +2826,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="220" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2898,7 +2898,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="226" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2922,7 +2922,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="226" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -2994,7 +2994,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="232" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -3018,7 +3018,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="232" fade="1"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -3090,7 +3090,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="40"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
@@ -3114,7 +3114,7 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="40"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>

@@ -8,7 +8,7 @@
     <Fixture id="1794000004" name="laser #4" model="laser rgb 21ch"/>
   </Fixtures>
   <Steps>
-    <Step length="47">
+    <Step length="12">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
         <Channel index="1" name="red" value="0"/>
@@ -22,10 +22,10 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="16" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="16" fade="1"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="139" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
         <Channel index="18" name="x direction wave" value="0"/>
@@ -46,10 +46,10 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="16" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="16" fade="1"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="139" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
         <Channel index="18" name="x direction wave" value="0"/>
@@ -66,14 +66,14 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="16" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="16" fade="1"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="139" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
         <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
@@ -89,14 +89,14 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="16" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="16" fade="1"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="139" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
         <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
@@ -104,7 +104,7 @@
         <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
-    <Step length="47">
+    <Step length="12">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
         <Channel index="1" name="red" value="0"/>
@@ -118,10 +118,10 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="32" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32" fade="1"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="144" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
         <Channel index="18" name="x direction wave" value="0"/>
@@ -142,10 +142,10 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="32" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32" fade="1"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="144" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
         <Channel index="18" name="x direction wave" value="0"/>
@@ -162,14 +162,14 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="32" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32" fade="1"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="144" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
         <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
@@ -185,14 +185,14 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="32" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32" fade="1"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="144" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
         <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
@@ -200,7 +200,7 @@
         <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
-    <Step length="47">
+    <Step length="12">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
         <Channel index="1" name="red" value="0"/>
@@ -214,10 +214,10 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="48" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="48" fade="1"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="139" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
         <Channel index="18" name="x direction wave" value="0"/>
@@ -238,10 +238,10 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="48" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="48" fade="1"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="139" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
         <Channel index="18" name="x direction wave" value="0"/>
@@ -258,14 +258,14 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="48" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="48" fade="1"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="139" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
         <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
@@ -281,14 +281,14 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="48" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="48" fade="1"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="139" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
         <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
@@ -296,7 +296,7 @@
         <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
-    <Step length="47">
+    <Step length="12">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
         <Channel index="1" name="red" value="0"/>
@@ -310,10 +310,10 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="64" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="64" fade="1"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="128" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
         <Channel index="18" name="x direction wave" value="0"/>
@@ -334,10 +334,10 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="64" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="64" fade="1"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="128" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
         <Channel index="18" name="x direction wave" value="0"/>
@@ -354,14 +354,14 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="64" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="64" fade="1"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="128" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
         <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
@@ -377,14 +377,14 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="64" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="64" fade="1"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="128" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
         <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
@@ -392,7 +392,7 @@
         <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
-    <Step length="47">
+    <Step length="12">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
         <Channel index="1" name="red" value="0"/>
@@ -406,10 +406,10 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="79" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="79" fade="1"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="117" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
         <Channel index="18" name="x direction wave" value="0"/>
@@ -430,10 +430,10 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="79" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="79" fade="1"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="117" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
         <Channel index="18" name="x direction wave" value="0"/>
@@ -450,14 +450,14 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="79" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="79" fade="1"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="117" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
         <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
@@ -473,14 +473,14 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="79" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="79" fade="1"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="117" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
         <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
@@ -488,7 +488,7 @@
         <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
-    <Step length="47">
+    <Step length="12">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
         <Channel index="1" name="red" value="0"/>
@@ -502,10 +502,10 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="95" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="95" fade="1"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="112" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
         <Channel index="18" name="x direction wave" value="0"/>
@@ -526,10 +526,10 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="95" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="95" fade="1"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="112" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
         <Channel index="18" name="x direction wave" value="0"/>
@@ -546,14 +546,14 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="95" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="95" fade="1"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="112" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
         <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
@@ -569,14 +569,14 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="95" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="95" fade="1"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="112" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
         <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
@@ -584,7 +584,7 @@
         <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
-    <Step length="47">
+    <Step length="12">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
         <Channel index="1" name="red" value="0"/>
@@ -598,10 +598,10 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="111" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="111" fade="1"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="117" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
         <Channel index="18" name="x direction wave" value="0"/>
@@ -622,10 +622,10 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="111" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="111" fade="1"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="117" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
         <Channel index="18" name="x direction wave" value="0"/>
@@ -642,14 +642,14 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="111" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="111" fade="1"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="117" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
         <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
@@ -665,14 +665,14 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="111" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="111" fade="1"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="117" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
         <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
@@ -680,7 +680,7 @@
         <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
-    <Step length="47">
+    <Step length="12">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
         <Channel index="1" name="red" value="0"/>
@@ -694,10 +694,10 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="127" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="127" fade="1"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="128" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
         <Channel index="18" name="x direction wave" value="0"/>
@@ -718,10 +718,10 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="127" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="127" fade="1"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="128" fade="1"/>
         <Channel index="16" name="x macro" value="0"/>
         <Channel index="17" name="y macro" value="0"/>
         <Channel index="18" name="x direction wave" value="0"/>
@@ -738,14 +738,14 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="127" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="127" fade="1"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="128" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
         <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
@@ -761,14 +761,14 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="127" fade="1"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="127" fade="1"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
-        <Channel index="15" name="tilt" value="128"/>
+        <Channel index="15" name="tilt" value="128" fade="1"/>
         <Channel index="16" name="circular trajectory" value="0"/>
         <Channel index="17" name="x direction wave" value="0"/>
         <Channel index="18" name="pattern drawing" value="0"/>
@@ -790,7 +790,7 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
         <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="128"/>
@@ -814,7 +814,7 @@
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="32"/>
+        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
         <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="128"/>
@@ -834,12 +834,12 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
         <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="128"/>
         <Channel index="16" name="circular trajectory" value="0"/>
@@ -857,12 +857,12 @@
         <Channel index="5" name="color" value="2"/>
         <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
-        <Channel index="8" name="pattern group selection" value="12"/>
+        <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
         <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
         <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="32"/>
+        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="128"/>
         <Channel index="16" name="circular trajectory" value="0"/>
