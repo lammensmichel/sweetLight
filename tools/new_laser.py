@@ -561,6 +561,7 @@ def build_tableaux():
     build_formes()
     build_pro()
     build_shows()
+    build_drapeaux()
 
 
 PRO = []   # page PRO (5 x 8) : techniques de shows pro (decalages, alternances, respirations, impacts, montees)
@@ -725,6 +726,59 @@ def build_mouvements():
 
 
 # ---------------------------------------------------------------- pages (5 x 8 pads)
+
+# ---------------------------------------------------------------- page DRAPEAUX (page 9 = Stop All Clips)
+# (nom, forme, couleurs) : H = bandes horizontales -> nappes, V = bandes verticales -> rideaux, C = autre -> cercle
+DRAPEAUX_DEF = [
+    ('BELGIQUE', 'V', ['NOIR', 'JAUNE', 'ROUGE']), ('FRANCE', 'V', ['BLEU', 'BLANC', 'ROUGE']),
+    ('ITALIE', 'V', ['VERT', 'BLANC', 'ROUGE']), ('ALLEMAGNE', 'H', ['NOIR', 'ROUGE', 'JAUNE']),
+    ('PAYS_BAS', 'H', ['ROUGE', 'BLANC', 'BLEU']), ('LUXEMBOURG', 'H', ['ROUGE', 'BLANC', 'BLEU_CIEL']),
+    ('IRLANDE', 'V', ['VERT', 'BLANC', 'ORANGE']), ('ROYAUME_UNI', 'C', ['BLEU', 'BLANC', 'ROUGE']),
+    ('ESPAGNE', 'H', ['ROUGE', 'JAUNE', 'ROUGE']), ('PORTUGAL', 'V', ['VERT', 'ROUGE']),
+    ('SUISSE', 'C', ['ROUGE', 'BLANC']), ('AUTRICHE', 'H', ['ROUGE', 'BLANC', 'ROUGE']),
+    ('POLOGNE', 'H', ['BLANC', 'ROUGE']), ('UKRAINE', 'H', ['BLEU', 'JAUNE']),
+    ('SUEDE', 'C', ['BLEU', 'JAUNE']), ('DANEMARK', 'C', ['ROUGE', 'BLANC']),
+    ('NORVEGE', 'C', ['ROUGE', 'BLANC', 'BLEU']), ('FINLANDE', 'C', ['BLANC', 'BLEU']),
+    ('GRECE', 'H', ['BLEU', 'BLANC']), ('TCHEQUIE', 'H', ['BLANC', 'ROUGE', 'BLEU']),
+    ('HONGRIE', 'H', ['ROUGE', 'BLANC', 'VERT']), ('ROUMANIE', 'V', ['BLEU', 'JAUNE', 'ROUGE']),
+    ('BULGARIE', 'H', ['BLANC', 'VERT', 'ROUGE']), ('CROATIE', 'H', ['ROUGE', 'BLANC', 'BLEU']),
+    ('BRESIL', 'C', ['VERT', 'JAUNE', 'BLEU']), ('ARGENTINE', 'H', ['BLEU_CIEL', 'BLANC', 'BLEU_CIEL']),
+    ('ETATS_UNIS', 'H', ['ROUGE', 'BLANC', 'BLEU']), ('CANADA', 'V', ['ROUGE', 'BLANC', 'ROUGE']),
+    ('MEXIQUE', 'V', ['VERT', 'BLANC', 'ROUGE']), ('COLOMBIE', 'H', ['JAUNE', 'BLEU', 'ROUGE']),
+    ('JAPON', 'C', ['BLANC', 'ROUGE']), ('TURQUIE', 'C', ['ROUGE', 'BLANC']),
+    ('MAROC', 'C', ['ROUGE', 'VERT']), ('ALGERIE', 'V', ['VERT', 'BLANC', 'ROUGE']),
+    ('TUNISIE', 'C', ['ROUGE', 'BLANC']), ('SENEGAL', 'V', ['VERT', 'JAUNE', 'ROUGE']),
+    ('COTE_IVOIRE', 'V', ['ORANGE', 'BLANC', 'VERT']), ('CAMEROUN', 'V', ['VERT', 'ROUGE', 'JAUNE']),
+    ('RD_CONGO', 'C', ['BLEU_CIEL', 'ROUGE', 'JAUNE']), ('EUROPE', 'C', ['BLEU', 'JAUNE']),
+]
+assert len(DRAPEAUX_DEF) == 40
+DRAPEAUX = []
+BTN_DRAPEAU = {}
+
+
+def build_drapeaux():
+    """Chaque pad : les couleurs du drapeau l'une apres l'autre sur les 4 lasers (2 temps chacune, noir = coupure),
+    puis le drapeau « deploye » 4 temps : un laser par bande (nappes empilees, rideaux cote a cote ou cercles)."""
+    DRAPEAUX.clear()
+    for nom, f, cols in DRAPEAUX_DEF:
+        def etat(c, f=f):
+            base = nappe('BLANC') if f == 'H' else rideau('BLANC') if f == 'V' else club('CERCLE', 'BLANC')
+            return {**base, 'dim': 0} if c == 'NOIR' else {**base, **rgb(c)}
+        pas = [(round(2 * T), lambda i, c=c: etat(c)) for c in cols]
+
+        def deploye(i, cols=cols, f=f):
+            e = etat(cols[round(i * (len(cols) - 1) / (N - 1))] if N > 1 else cols[0])
+            if f == 'H':
+                e['tilt'] = spread(160, 96, i)
+            elif f == 'V':
+                e['pan'] = spread(96, 160, i)
+            return e
+        pas.append((round(4 * T), deploye))
+        scene(f'LZ_D_{nom}', pas)
+        DRAPEAUX.append(f'LZ_D_{nom}')
+        BTN_DRAPEAU[f'LZ_D_{nom}'] = COULEUR_BTN[next((c for c in cols if c not in ('NOIR', 'BLANC')), 'BLANC')]
+
+
 def row(prefix, names):
     return [f'{prefix}{n}' for n in names]
 
@@ -767,6 +821,7 @@ PAGES = [
         row('LZ_', ['FX_LENT', 'FX_RAPIDE', 'TAILLE_PETITE', 'TAILLE_NORMALE', 'TAILLE_GRANDE', 'TEST_PATCH',
                     'LASERS_ON', 'NOIR_TOTAL'])]),
     ('PRO', None),          # rempli apres build_scenes() : techniques de shows pro (page 8)
+    ('DRAPEAUX', None),     # rempli apres build_scenes() : 40 drapeaux (page 9 = Stop All Clips)
 ]
 
 COULEUR_BTN = {**{k: (r << 16) | (g << 8) | b for k, (r, g, b) in RGB.items()},
@@ -778,6 +833,8 @@ FAMILLE = [('HZ_', 0xB0B0B0), ('LZ_SHOW', 0xFFFF00), ('LZ_T_F_', 0x40FF80), ('LZ
 
 
 def couleur_de(name):
+    if name in BTN_DRAPEAU:
+        return BTN_DRAPEAU[name]
     base = name.replace('.gpj', '')
     for m in base.split('_'):
         if m in COULEUR_BTN:
@@ -910,7 +967,8 @@ def write_live():
     pages_out, gpjs = [], set()
     PAGES[0] = ('TABLEAUX', [TABLEAUX[k:k + 8] for k in range(0, 40, 8)])
     PAGES[1] = ('FORMES', [FORMES[k:k + 8] for k in range(0, 40, 8)])
-    PAGES[-1] = ('PRO', [PRO[k:k + 8] for k in range(0, 40, 8)])
+    PAGES[7] = ('PRO', [PRO[k:k + 8] for k in range(0, 40, 8)])
+    PAGES[8] = ('DRAPEAUX', [DRAPEAUX[k:k + 8] for k in range(0, 40, 8)])
     for p, (pname, lignes) in enumerate(PAGES, 1):
         dev = devs.get(p, '0')
         blocs = []
@@ -924,7 +982,7 @@ def write_live():
                     sys.exit(f'{pname} : scene inconnue {name}')
                 note = (5 - l) * 8 + c - 1
                 anime = fichier.endswith('.gpj') or len(SCENES[name]) > 1
-                title = name.replace('.gpj', '').replace('HZ_', 'FUMEE_').replace('LZ_T_F_', '').replace('LZ_T_', '').replace('LZ_', '').replace('MV_', '').replace('COL_', '').replace('MODE_', '')
+                title = name.replace('LZ_D_', '').replace('.gpj', '').replace('HZ_', 'FUMEE_').replace('LZ_T_F_', '').replace('LZ_T_', '').replace('LZ_', '').replace('MV_', '').replace('COL_', '').replace('MODE_', '')
                 rgb = couleur_de(name)
                 t = (rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255)
                 on, off = nearest_led(t, palette), nearest_led(tuple(v // 5 for v in t), palette)
