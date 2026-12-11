@@ -947,15 +947,25 @@ def write_live():
     params = re.sub(r'(?m)^ActiveTab = .*$', 'ActiveTab = 0', next(b for s, b in modele if s == 'Params'))
     # pas de fader de type « vitesse » : en v1 il ralentit TOUT le show et reste en bas sans APC40
     # (mesure 09/12 : ~10 % de la vitesse) -> les tableaux tournent a leur tempo (BPM_REF)
-    faders = {0: (0, 'Intensite lasers', 'dimmer'), 3: (0, 'Taille motif', 'pattern size'),
+    # master fader -> (type, titre, canal, liste de lasers) ; liaison MIDI APC40 dans FADERS_MIDI
+    faders = {0: (0, 'Intensite lasers', 'dimmer'), 1: (0, 'Taille (knob 1)', 'pattern size'),
+              2: (0, 'Laser 1 (knob 2)', 'dimmer', [0]), 3: (0, 'Laser 2 (knob 3)', 'dimmer', [1]),
+              4: (0, 'Lasers 3-4 (knob 4)', 'dimmer', [2, 3]),
               5: (0, 'Hazer puissance', 'HZ:fog'), 6: (0, 'Hazer ventilation', 'HZ:fan'),
-              4: (0, 'Vitesse effets laser', 'built-in dynamic effect speed'), 8: (0, 'Allumage general', 'dimmer')}
+              7: (0, 'Vitesse effets (knob 5)', 'built-in dynamic effect speed'), 8: (0, 'Allumage general', 'dimmer')}
+    # liaison MIDI de chaque master fader (APC40 mkII, device Sweetlight 7) : (canal, CC)
+    # Master = CC14 ; knobs du haut = CC16-23 canal 1 ; faders de piste = CC7 canal 1-8
+    FADERS_MIDI = {0: (1, 14), 1: (1, 16), 2: (1, 17), 3: (1, 18), 4: (1, 19), 5: (5, 7), 6: (6, 7), 7: (1, 20), 8: (8, 7)}
+    live = re.sub(r'(?m)^fader\d+_midi_(device|channel|type|note|control) = .*\n', '', live)
+    live = ''.join(f'fader{k}_midi_device = 7\nfader{k}_midi_channel = {c}\nfader{k}_midi_type = 1\n'
+                   f'fader{k}_midi_note = {cc}\nfader{k}_midi_control = 0\n' for k, (c, cc) in FADERS_MIDI.items()) + live
     out_mf = ['[master_faders]']
     for k in range(9):
-        typ, cap, ch = faders.get(k, (0, f'Libre {k + 1}', None))
+        typ, cap, ch, *qui = faders.get(k, (0, f'Libre {k + 1}', None))
+        ids = [IDS[i] for i in qui[0]] if qui else IDS
         out_mf += [f'type_fader{k} = {typ}', f'caption_fader{k} = {cap}',
                    f'v8_master_fader{k} = ' + ((f'{HAZER["id"]},{ch[3:]}|' if ch.startswith('HZ:')
-                                                else ''.join(f'{i},{ch}|' for i in IDS)) if ch else '')]
+                                                else ''.join(f'{i},{ch}|' for i in ids)) if ch else '')]
     board = [f'[board]\nnumber = {nb}'] + [f'[board{k}]\nscreen = {k - 1}\npage = {k}' for k in range(1, nb + 1)]
     board += [f'[screen{k}]\ntitle = {PAGES[k][0]}\nwindow = no' for k in range(nb)]
     txt = f'\n[page]\nnumber = {nb}\n\n' + ''.join(pages_out) + '[live]\n' + live + '[Params]\n' + params \
