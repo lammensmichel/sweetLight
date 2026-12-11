@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drapeaux du monde</title>
+<meta name="claude:search" content="Galerie de drapeaux nationaux dessinés en SVG : Belgique, France, Italie, Allemagne, pays nordiques, Afrique, Asie et Amériques. On clique un drapeau pour l'afficher en grand avec sa capitale, ses proportions et ses couleurs en hexadécimal, on filtre par continent ou par nom, et on joue à un quiz « devine le drapeau ».">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1013);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#5b5f66,#a3a7ae);--line:light-dark(#e3e4e6,#2a2c31);--card:light-dark(#f4f4f5,#1a1c20);--acc:#e4002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header.band{background:#16181d;color:#f4f4f4;padding-bottom:clamp(32px,5vw,64px)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 6px;font-weight:800;font-stretch:112%}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.05;margin:0 0 16px;font-weight:800;font-stretch:112%}
+.sub{color:#b9bcc2;margin:0 0 28px}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;display:flex;align-items:flex-start;gap:0}
+.pole{width:10px;align-self:stretch;min-height:240px;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#8d9199,#e6e8eb 45%,#6d7179)}
+.flagbox{position:relative;flex:1;margin-top:14px;box-shadow:0 18px 30px -12px #000a;line-height:0;overflow:hidden}
+.flagbox svg{width:100%;height:auto;display:block}
+.wave{position:absolute;inset:0;background:repeating-linear-gradient(100deg,#fff0 0,#ffffff2e 9%,#fff0 18%,#0000001f 27%,#fff0 36%);background-size:200% 100%;animation:w 5s linear infinite;pointer-events:none}
+@keyframes w{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.wave{animation:none}}
+.info h3{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0 0 14px;font-weight:800;font-stretch:112%}
+.info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0 0 20px}
+.info dt{color:#a3a7ae}.info dd{margin:0;font-weight:600}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{display:flex;align-items:center;gap:8px;background:#ffffff12;color:#f4f4f4;border:1px solid #ffffff26;border-radius:8px;padding:8px 12px 8px 8px;font:600 14px Archivo,sans-serif;cursor:pointer;min-height:44px}
+.sw i{width:26px;height:26px;border-radius:5px;border:1px solid #ffffff40}
+.sw button:focus-visible,.f button:focus-visible,.g button:focus-visible,input:focus-visible,.q button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tip{font-size:13px;color:#a3a7ae;margin-top:10px;min-height:20px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+input{font:16px Archivo,sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;flex:1 1 220px;max-width:340px}
+.f{display:flex;flex-wrap:wrap;gap:8px}
+.f button{font:600 15px Archivo,sans-serif;padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.f button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.g button{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:left;background:var(--card);border:2px solid transparent;border-radius:12px;padding:12px;cursor:pointer;color:var(--ink);font:600 15px Archivo,sans-serif}
+.g button[aria-current=true]{border-color:var(--acc)}
+.g .fw{height:84px;display:flex;align-items:center;justify-content:center}
+.g svg{max-width:100%;max-height:84px;width:auto;height:84px;box-shadow:0 0 0 1px #0000001f;display:block}
+.g small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.empty{color:var(--mute)}
+#quiz{background:var(--acc);color:#fff}
+.qz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:760px){.qz{grid-template-columns:minmax(0,1fr)}}
+.qflag{background:#fff;padding:14px;border-radius:12px;line-height:0;display:flex;justify-content:center}
+.qflag svg{width:100%;max-width:420px;height:auto;box-shadow:0 0 0 1px #0000001f}
+.q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.q button{font:700 17px Archivo,sans-serif;padding:14px;border-radius:10px;border:0;background:#fff;color:#111;cursor:pointer;min-height:54px}
+.q button.ok{background:#0b8a3e;color:#fff}.q button.ko{background:#111;color:#fff}
+.score{font-size:clamp(40px,6vw,64px);font-weight:800;font-stretch:112%;line-height:1}
+.qn{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.qn button{font:700 16px Archivo,sans-serif;padding:12px 18px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;min-height:44px}
+footer{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="in">
+  <h1>Drapeaux du monde</h1>
+  <p class="sub">Belgique, France, Italie et 40 autres, dessinés à leurs vraies proportions. Choisis un drapeau plus bas pour le hisser ici.</p>
+  <div class="hero">
+   <div class="stage"><div class="pole"></div><div class="flagbox" id="big"></div></div>
+   <div class="info" id="info"></div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="band"><div class="in">
+  <h2>Tous les drapeaux</h2>
+  <div class="bar">
+   <input id="s" type="search" placeholder="Chercher un pays ou une capitale" aria-label="Chercher">
+   <div class="f" id="f"></div>
+  </div>
+  <div class="g" id="g"></div>
+ </div></section>
+
+ <section class="band" id="quiz"><div class="in">
+  <h2>Quiz : devine le drapeau</h2>
+  <div class="qz">
+   <div class="qflag" id="qf"></div>
+   <div>
+    <div class="q" id="qa"></div>
+    <div class="qn"><span class="score" id="qs">0 / 0</span><button id="qnext">Drapeau suivant</button><button id="qreset">Remettre à zéro</button></div>
+   </div>
+  </div>
+ </div></section>
+</main>
+
+<footer class="band"><div class="in">Couleurs : valeurs officielles ou d'usage courant ; les drapeaux à armoiries détaillées (Espagne, Portugal, Mexique…) ne sont pas dessinés ici.</div></footer>
+
+<script>
+{
+const R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+const svg=(W,H,body,lbl)=>`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${lbl||''}">${body}</svg>`;
+const vert=(W,H,cs,ws)=>{ws=ws||cs.map(()=>1);const t=ws.reduce((a,b)=>a+b);let x=0;return cs.map((c,i)=>{const w=W*ws[i]/t,r=R(x,0,w+.5,H,c);x+=w;return r}).join('')};
+const hor=(W,H,cs,ws)=>{ws=ws||cs.map(()=>1);const t=ws.reduce((a,b)=>a+b);let y=0;return cs.map((c,i)=>{const h=H*ws[i]/t,r=R(0,y,W,h+.5,c);y+=h;return r}).join('')};
+const nord=(W,H,x,cw,y,bg,c1,c2)=>R(0,0,W,H,bg)+R(x,0,cw,H,c1)+R(0,y,W,cw,c1)+(c2?R(x+cw/4,0,cw/2,H,c2)+R(0,y+cw/4,W,cw/2,c2):'');
+const star=(cx,cy,r,c)=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.382:r;p.push((cx+q*Math.cos(a)).toFixed(2)+','+(cy+q*Math.sin(a)).toFixed(2))}return `<polygon points="${p.join(' ')}" fill="${c}"/>`};
+
+// [nom, capitale, continent, ratio affiché, largeur, hauteur, dessin, couleurs {nom:hex}]
+const F=[
+ ['Belgique','Bruxelles','Europe','13:15',15,13,(W,H)=>vert(W,H,['#000000','#FDDA24','#EF3340']),{Noir:'#000000',Jaune:'#FDDA24',Rouge:'#EF3340'}],
+ ['France','Paris','Europe','2:3',3,2,(W,H)=>vert(W,H,['#002395','#FFFFFF','#ED2939']),{Bleu:'#002395',Blanc:'#FFFFFF',Rouge:'#ED2939'}],
+ ['Italie','Rome','Europe','2:3',3,2,(W,H)=>vert(W,H,['#009246','#FFFFFF','#CE2B37']),{Vert:'#009246',Blanc:'#FFFFFF',Rouge:'#CE2B37'}],
+ ['Allemagne','Berlin','Europe','3:5',5,3,(W,H)=>hor(W,H,['#000000','#DD0000','#FFCE00']),{Noir:'#000000',Rouge:'#DD0000',Or:'#FFCE00'}],
+ ['Pays-Bas','Amsterdam','Europe','2:3',3,2,(W,H)=>hor(W,H,['#AE1C28','#FFFFFF','#21468B']),{Rouge:'#AE1C28',Blanc:'#FFFFFF',Bleu:'#21468B'}],
+ ['Luxembourg','Luxembourg','Europe','3:5',5,3,(W,H)=>hor(W,H,['#EA141D','#FFFFFF','#51ADDA']),{Rouge:'#EA141D',Blanc:'#FFFFFF','Bleu ciel':'#51ADDA'}],
+ ['Royaume-Uni','Londres','Europe','1:2',60,30,()=>`<clipPath id="uk-t"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath>${R(0,0,60,30,'#012169')}<path d="M0,0L60,30M60,0L0,30" stroke="#FFFFFF" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#FFFFFF" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/>`,{Bleu:'#012169',Blanc:'#FFFFFF',Rouge:'#C8102E'}],
+ ['Irlande','Dublin','Europe','1:2',2,1,(W,H)=>vert(W,H,['#169B62','#FFFFFF','#FF883E']),{Vert:'#169B62',Blanc:'#FFFFFF',Orange:'#FF883E'}],
+ ['Suisse','Berne','Europe','1:1',32,32,()=>R(0,0,32,32,'#DA291C')+R(13,6,6,20,'#FFFFFF')+R(6,13,20,6,'#FFFFFF'),{Rouge:'#DA291C',Blanc:'#FFFFFF'}],
+ ['Autriche','Vienne','Europe','2:3',3,2,(W,H)=>hor(W,H,['#C8102E','#FFFFFF','#C8102E']),{Rouge:'#C8102E',Blanc:'#FFFFFF'}],
+ ['Grèce','Athènes','Europe','2:3',27,18,()=>hor(27,18,['#0D5EAF','#FFFFFF','#0D5EAF','#FFFFFF','#0D5EAF','#FFFFFF','#0D5EAF','#FFFFFF','#0D5EAF'])+R(0,0,10,10,'#0D5EAF')+R(4,0,2,10,'#FFFFFF')+R(0,4,10,2,'#FFFFFF'),{Bleu:'#0D5EAF',Blanc:'#FFFFFF'}],
+ ['Pologne','Varsovie','Europe','5:8',8,5,(W,H)=>hor(W,H,['#FFFFFF','#DC143C']),{Blanc:'#FFFFFF',Rouge:'#DC143C'}],
+ ['Tchéquie','Prague','Europe','2:3',3,2,(W,H)=>hor(W,H,['#FFFFFF','#D7141A'])+`<polygon points="0,0 ${W/2},${H/2} 0,${H}" fill="#11457E"/>`,{Blanc:'#FFFFFF',Rouge:'#D7141A',Bleu:'#11457E'}],
+ ['Hongrie','Budapest','Europe','1:2',2,1,(W,H)=>hor(W,H,['#CE2939','#FFFFFF','#477050']),{Rouge:'#CE2939',Blanc:'#FFFFFF',Vert:'#477050'}],
+ ['Roumanie','Bucarest','Europe','2:3',3,2,(W,H)=>vert(W,H,['#002B7F','#FCD116','#CE1126']),{Bleu:'#002B7F',Jaune:'#FCD116',Rouge:'#CE1126'}],
+ ['Bulgarie','Sofia','Europe','3:5',5,3,(W,H)=>hor(W,H,['#FFFFFF','#00966E','#D62612']),{Blanc:'#FFFFFF',Vert:'#00966E',Rouge:'#D62612'}],
+ ['Ukraine','Kyiv','Europe','2:3',3,2,(W,H)=>hor(W,H,['#0057B7','#FFD700']),{Bleu:'#0057B7',Jaune:'#FFD700'}],
+ ['Monaco','Monaco','Europe','4:5',5,4,(W,H)=>hor(W,H,['#CE1126','#FFFFFF']),{Rouge:'#CE1126',Blanc:'#FFFFFF'}],
+ ['Danemark','Copenhague','Europe','28:37',37,28,()=>nord(37,28,12,4,12,'#C8102E','#FFFFFF'),{Rouge:'#C8102E',Blanc:'#FFFFFF'}],
+ ['Suède','Stockholm','Europe','5:8',16,10,()=>nord(16,10,5,2,4,'#006AA7','#FECC00'),{Bleu:'#006AA7',Jaune:'#FECC00'}],
+ ['Norvège','Oslo','Europe','8:11',22,16,()=>nord(22,16,6,4,6,'#BA0C2F','#FFFFFF','#00205B'),{Rouge:'#BA0C2F',Blanc:'#FFFFFF',Bleu:'#00205B'}],
+ ['Finlande','Helsinki','Europe','11:18',18,11,()=>nord(18,11,5,3,4,'#FFFFFF','#002F6C'),{Blanc:'#FFFFFF',Bleu:'#002F6C'}],
+ ['Islande','Reykjavik','Europe','18:25',25,18,()=>nord(25,18,7,4,7,'#02529C','#FFFFFF','#DC1E35'),{Bleu:'#02529C',Blanc:'#FFFFFF',Rouge:'#DC1E35'}],
+ ['Estonie','Tallinn','Europe','7:11',11,7,(W,H)=>hor(W,H,['#0072CE','#000000','#FFFFFF']),{Bleu:'#0072CE',Noir:'#000000',Blanc:'#FFFFFF'}],
+ ['Lettonie','Riga','Europe','1:2',20,10,(W,H)=>hor(W,H,['#9E3039','#FFFFFF','#9E3039'],[2,1,2]),{Carmin:'#9E3039',Blanc:'#FFFFFF'}],
+ ['Lituanie','Vilnius','Europe','3:5',5,3,(W,H)=>hor(W,H,['#FDB913','#006A44','#C1272D']),{Jaune:'#FDB913',Vert:'#006A44',Rouge:'#C1272D'}],
+ ['Russie','Moscou','Europe','2:3',3,2,(W,H)=>hor(W,H,['#FFFFFF','#0039A6','#D52B1E']),{Blanc:'#FFFFFF',Bleu:'#0039A6',Rouge:'#D52B1E'}],
+ ['Union européenne','Bruxelles (siège)','Europe','2:3',300,200,()=>R(0,0,300,200,'#003399')+Array.from({length:12},(_,i)=>star(150+66.7*Math.cos(i*Math.PI/6),100+66.7*Math.sin(i*Math.PI/6),11.1,'#FFCC00')).join(''),{Bleu:'#003399',Or:'#FFCC00'}],
+ ['Mali','Bamako','Afrique','2:3',3,2,(W,H)=>vert(W,H,['#14B53A','#FCD116','#CE1126']),{Vert:'#14B53A',Or:'#FCD116',Rouge:'#CE1126'}],
+ ['Guinée','Conakry','Afrique','2:3',3,2,(W,H)=>vert(W,H,['#CE1126','#FCD116','#009460']),{Rouge:'#CE1126',Jaune:'#FCD116',Vert:'#009460'}],
+ ["Côte d'Ivoire",'Yamoussoukro','Afrique','2:3',3,2,(W,H)=>vert(W,H,['#F77F00','#FFFFFF','#009E60']),{Orange:'#F77F00',Blanc:'#FFFFFF',Vert:'#009E60'}],
+ ['Tchad',"N'Djamena",'Afrique','2:3',3,2,(W,H)=>vert(W,H,['#002664','#FECB00','#C60C30']),{Bleu:'#002664',Jaune:'#FECB00',Rouge:'#C60C30'}],
+ ['Nigeria','Abuja','Afrique','1:2',2,1,(W,H)=>vert(W,H,['#008751','#FFFFFF','#008751']),{Vert:'#008751',Blanc:'#FFFFFF'}],
+ ['Bénin','Porto-Novo','Afrique','2:3',300,200,()=>R(0,0,300,100,'#FCD116')+R(0,100,300,100,'#E8112D')+R(0,0,120,200,'#008751'),{Vert:'#008751',Jaune:'#FCD116',Rouge:'#E8112D'}],
+ ['Madagascar','Antananarivo','Afrique','2:3',300,200,()=>R(0,0,300,100,'#FC3D32')+R(0,100,300,100,'#007E3A')+R(0,0,100,200,'#FFFFFF'),{Blanc:'#FFFFFF',Rouge:'#FC3D32',Vert:'#007E3A'}],
+ ['Sierra Leone','Freetown','Afrique','2:3',3,2,(W,H)=>hor(W,H,['#1EB53A','#FFFFFF','#0072C6']),{Vert:'#1EB53A',Blanc:'#FFFFFF',Bleu:'#0072C6'}],
+ ['Gabon','Libreville','Afrique','3:4',4,3,(W,H)=>hor(W,H,['#009E60','#FCD116','#3A75C4']),{Vert:'#009E60',Jaune:'#FCD116',Bleu:'#3A75C4'}],
+ ['Maurice','Port-Louis','Afrique','2:3',3,2,(W,H)=>hor(W,H,['#EA2839','#1A206D','#FFD500','#00A551']),{Rouge:'#EA2839',Bleu:'#1A206D',Jaune:'#FFD500',Vert:'#00A551'}],
+ ['Japon','Tokyo','Asie','2:3',300,200,()=>R(0,0,300,200,'#FFFFFF')+'<circle cx="150" cy="100" r="60" fill="#BC002D"/>',{Blanc:'#FFFFFF',Rouge:'#BC002D'}],
+ ['Bangladesh','Dacca','Asie','3:5',10,6,()=>R(0,0,10,6,'#006A4E')+'<circle cx="4.5" cy="3" r="2" fill="#F42A41"/>',{Vert:'#006A4E',Rouge:'#F42A41'}],
+ ['Indonésie','Jakarta','Asie','2:3',3,2,(W,H)=>hor(W,H,['#CE1126','#FFFFFF']),{Rouge:'#CE1126',Blanc:'#FFFFFF'}],
+ ['Thaïlande','Bangkok','Asie','2:3',3,2,(W,H)=>hor(W,H,['#A51931','#F4F5F8','#2D2A4A','#F4F5F8','#A51931'],[1,1,2,1,1]),{Rouge:'#A51931',Blanc:'#F4F5F8',Bleu:'#2D2A4A'}],
+ ['Laos','Vientiane','Asie','2:3',300,200,()=>hor(300,200,['#CE1126','#002868','#CE1126'],[1,2,1])+'<circle cx="150" cy="100" r="40" fill="#FFFFFF"/>',{Rouge:'#CE1126',Bleu:'#002868',Blanc:'#FFFFFF'}],
+ ['Arménie','Erevan','Asie','1:2',2,1,(W,H)=>hor(W,H,['#D90012','#0033A0','#F2A800']),{Rouge:'#D90012',Bleu:'#0033A0',Abricot:'#F2A800'}],
+ ['Yémen',"Sanaa",'Asie','2:3',3,2,(W,H)=>hor(W,H,['#CE1126','#FFFFFF','#000000']),{Rouge:'#CE1126',Blanc:'#FFFFFF',Noir:'#000000'}],
+ ['Colombie','Bogota','Amérique','2:3',3,2,(W,H)=>hor(W,H,['#FCD116','#003893','#CE1126'],[2,1,1]),{Jaune:'#FCD116',Bleu:'#003893',Rouge:'#CE1126'}],
+ ['Pérou','Lima','Amérique','2:3',3,2,(W,H)=>vert(W,H,['#D91023','#FFFFFF','#D91023']),{Rouge:'#D91023',Blanc:'#FFFFFF'}]
+].map(([n,cap,ct,ratio,W,H,draw,cols])=>({n,cap,ct,ratio,W,H,body:draw(W,H),cols}));
+const draw=(f)=>svg(f.W,f.H,f.body,'Drapeau : '+f.n);
+const $=id=>document.getElementById(id);
+
+let cur=0,cont='Tous',q='';
+const show=i=>{
+ cur=i;const f=F[i];
+ $('big').innerHTML=draw(f)+'<div class="wave"></div>';
+ $('info').innerHTML=`<h3>${f.n}</h3><dl><dt>Capitale</dt><dd>${f.cap}</dd><dt>Continent</dt><dd>${f.ct}</dd><dt>Proportions</dt><dd>${f.ratio} (hauteur : largeur)</dd></dl><div class="sw">${Object.entries(f.cols).map(([k,v])=>`<button data-hex="${v}" title="Copier ${v}"><i style="background:${v}"></i>${k} ${v}</button>`).join('')}</div><div class="tip" id="tip">Touche une couleur pour copier son code.</div>`;
+ document.querySelectorAll('.g button').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i));
+};
+$('info').addEventListener('click',async e=>{const b=e.target.closest('button[data-hex]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.hex);$('tip').textContent=b.dataset.hex+' copié.'}catch{$('tip').textContent='Copie refusée : '+b.dataset.hex}});
+
+const conts=['Tous','Europe','Afrique','Asie','Amérique'];
+const renderF=()=>{$('f').innerHTML=conts.map(c=>`<button data-c="${c}" aria-pressed="${c===cont}">${c}</button>`).join('')};
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const renderG=()=>{
+ const list=F.map((f,i)=>({f,i})).filter(({f})=>(cont==='Tous'||f.ct===cont)&&(!q||norm(f.n+' '+f.cap).includes(norm(q))));
+ $('g').innerHTML=list.length?list.map(({f,i})=>`<button data-i="${i}" aria-current="${i===cur}"><span class="fw">${draw(f)}</span><span>${f.n}<small>${f.cap}</small></span></button>`).join(''):'<p class="empty">Aucun drapeau ne correspond.</p>';
+};
+$('f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cont=b.dataset.c;renderF();renderG()});
+$('s').addEventListener('input',e=>{q=e.target.value;renderG()});
+$('g').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);document.querySelector('header').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+
+// Quiz
+let ok=0,tot=0,ans=-1,done=false;
+const pick=n=>{const a=[...F.keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
+const qNew=()=>{
+ const opts=pick(4);ans=opts[Math.floor(Math.random()*4)];done=false;
+ $('qf').innerHTML=svg(F[ans].W,F[ans].H,F[ans].body,'Drapeau mystère');
+ $('qa').innerHTML=opts.map(i=>`<button data-i="${i}">${F[i].n}</button>`).join('');
+};
+$('qa').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||done)return;done=true;tot++;
+ const good=+b.dataset.i===ans;if(good)ok++;
+ $('qa').querySelectorAll('button').forEach(x=>{if(+x.dataset.i===ans)x.className='ok';else if(x===b)x.className='ko'});
+ $('qs').textContent=ok+' / '+tot;
+});
+$('qnext').addEventListener('click',qNew);
+$('qreset').addEventListener('click',()=>{ok=0;tot=0;$('qs').textContent='0 / 0';qNew()});
+
+renderF();renderG();show(0);qNew();
+}
+</script>
+</body>
+</html>
