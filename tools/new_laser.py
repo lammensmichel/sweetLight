@@ -845,6 +845,7 @@ def build_drapeaux():
         scene(f'LZ_D_{nom}', pas)
         DRAPEAUX.append(f'LZ_D_{nom}')
         BTN_DRAPEAU[f'LZ_D_{nom}'] = COULEUR_BTN[next((c for c in cols if c not in ('NOIR', 'BLANC')), 'BLANC')]
+    FLASH.update(DRAPEAUX)   # pads drapeaux en flash : allumes tant que le pad est tenu
 
 
 def row(prefix, names):
