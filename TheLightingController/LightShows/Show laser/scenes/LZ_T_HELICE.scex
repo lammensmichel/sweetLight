@@ -11,12 +11,7 @@
     <Step length="12">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -35,12 +30,7 @@
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -59,12 +49,7 @@
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -82,12 +67,7 @@
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -107,12 +87,7 @@
     <Step length="12">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -131,12 +106,7 @@
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -155,12 +125,7 @@
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -178,12 +143,7 @@
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -203,12 +163,7 @@
     <Step length="12">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -227,12 +182,7 @@
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -251,12 +201,7 @@
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -274,12 +219,7 @@
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -299,12 +239,7 @@
     <Step length="12">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -323,12 +258,7 @@
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -347,12 +277,7 @@
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -370,12 +295,7 @@
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -395,12 +315,7 @@
     <Step length="12">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -419,12 +334,7 @@
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -443,12 +353,7 @@
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -466,12 +371,7 @@
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -491,12 +391,7 @@
     <Step length="12">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -515,12 +410,7 @@
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -539,12 +429,7 @@
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -562,12 +447,7 @@
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -587,12 +467,7 @@
     <Step length="12">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -611,12 +486,7 @@
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -635,12 +505,7 @@
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -658,12 +523,7 @@
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -683,12 +543,7 @@
     <Step length="12">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -707,12 +562,7 @@
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -731,12 +581,7 @@
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -754,12 +599,7 @@
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -779,12 +619,7 @@
     <Step length="1">
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -803,12 +638,7 @@
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -827,12 +657,7 @@
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
@@ -850,12 +675,7 @@
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
-        <Channel index="1" name="red" value="0"/>
-        <Channel index="2" name="green" value="255"/>
-        <Channel index="3" name="blue" value="255"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="5" name="color" value="2"/>
-        <Channel index="6" name="color flow speed" value="0"/>
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
