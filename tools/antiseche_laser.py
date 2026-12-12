@@ -9,11 +9,13 @@ L.build_scenes()
 L.PAGES[0] = ('TABLEAUX', [L.TABLEAUX[k:k + 8] for k in range(0, 40, 8)])
 L.PAGES[1] = ('FORMES', [L.FORMES[k:k + 8] for k in range(0, 40, 8)])
 L.PAGES[7] = ('PRO', [L.PRO[k:k + 8] for k in range(0, 40, 8)])
+_i = [n for n, _ in L.PAGES].index('FLASH LIVE')
+L.PAGES[_i] = ('FLASH LIVE', [L.FLASHP[k:k + 8] for k in range(0, 40, 8)])
 L.PAGES[8] = ('DRAPEAUX', [L.DRAPEAUX[k:k + 8] for k in range(0, 40, 8)])
 
 
 def titre(n):
-    return (n.replace('LZ_D_', '').replace('.gpj', '').replace('HZ_', 'FUMEE_').replace('LZ_T_F_', '').replace('LZ_T_', '').replace('LZ_', '')
+    return (n.replace('LZ_D_', '').replace('.gpj', '').replace('HZ_', 'FUMEE_').replace('LZ_FL_', '').replace('LZ_T_F_', '').replace('LZ_T_', '').replace('LZ_', '')
             .replace('MV_', '').replace('COL_', '').replace('MODE_', '').replace('_', ' '))
 
 

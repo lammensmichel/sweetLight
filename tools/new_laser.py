@@ -561,7 +561,56 @@ def build_tableaux():
     build_formes()
     build_pro()
     sans_couleur()
+    build_flash()
     build_shows()
+
+
+FLASHP = []   # page FLASH LIVE : tout est a tenir (flash) pour jouer avec les doigts sur la musique
+
+
+def build_flash():
+    """Page FLASH LIVE : chaque pad n'agit que tant qu'il est tenu, puis on retombe sur le tableau en cours.
+    Couleurs = RGB seul ; positions = pan/tilt seul ; formes = dessin seul (garde la couleur) ; impacts."""
+    FLASHP.clear()
+
+    def fl(nom, etapes):
+        n = f'LZ_FL_{nom}'
+        scene(n, etapes)
+        FLASHP.append(n)
+        FLASH.add(n)
+
+    def fx1(nom, etat):
+        fl(nom, [(500, etat)])
+
+    def fondu(d):
+        return {r: (v, True) for r, v in d.items()}
+    for c in ['ROUGE', 'ORANGE', 'JAUNE', 'VERT', 'CYAN', 'BLEU', 'VIOLET', 'BLANC',
+              'MAGENTA', 'ROSE', 'AMBRE', 'BLEU_CIEL', 'VERT_POMME', 'LAVANDE']:
+        fx1(c, {'couleur': COULEUR_BLANCHE, **rgb(c)})
+    fl('ARC_RAPIDE', [(round(T / 2), {'couleur': COULEUR_BLANCHE, **rgb(c)}) for c in ARC])
+    fl('ROUGE_BLEU', [(round(T / 2), lambda i, k=k: {'couleur': COULEUR_BLANCHE,
+                                                     **rgb('ROUGE' if (i + k) % 2 == 0 else 'BLEU')}) for k in range(2)])
+    for n, p_, t in (('HAUT', CENTRE, 170), ('BAS', CENTRE, 90), ('GAUCHE', 80, CENTRE), ('DROITE', 176, CENTRE),
+                     ('CENTRE', CENTRE, CENTRE)):
+        fx1(n, {'pan': p_, 'tilt': t})
+    fl('EVENTAIL', [(500, lambda i: {'pan': spread(70, 186, i), 'tilt': CENTRE})])
+    fl('CROISE', [(500, lambda i: {'pan': spread(186, 70, i), 'tilt': CENTRE})])
+    fl('ROND', [(round(T / 4), fondu({'pan': 128 + dx, 'tilt': 128 + dy}))
+                for dx, dy in ((26, 0), (0, 26), (-26, 0), (0, -26))])
+    for lk, nom in (('LIGNE', 'NAPPE'), ('CERCLE', 'TUNNEL'), ('FAISCEAUX', 'FAISCEAUX'), ('NUAGE', 'NUAGE'),
+                    ('ETOILE', 'ETOILE'), ('POINTS', 'POINTS'), ('ANNEAUX', 'ANNEAUX'), ('CROISES', 'CROISES')):
+        fx1(nom, {'_look': lk, 'dim': 255})
+    fx1('STROBE_LENT', {'dim': 255, 'strobe': STROBE['LENT']})
+    fx1('STROBE_RAPIDE', {'dim': 255, 'strobe': STROBE['RAPIDE']})
+    fx1('TUNNEL_STROBE', {'_look': 'CERCLE', 'dim': 255, 'strobe': STROBE['RAPIDE'], 'couleur': COULEUR_BLANCHE,
+                          **rgb('BLANC'), 'taille': 220})
+    fx1('NAPPE_STROBE', {'_look': 'LIGNE', 'dim': 255, 'strobe': STROBE['RAPIDE'], 'couleur': COULEUR_BLANCHE,
+                         **rgb('BLANC')})
+    fx1('NOIR', {'dim': 0})
+    fx1('FLASH_BLANC', {'dim': 255, 'strobe': 0, 'couleur': COULEUR_BLANCHE, **rgb('BLANC'), 'taille': 230})
+    fx1('ZOOM_MAX', {'taille': 245})
+    fl('ROTATION', [(round(T / 8), fondu({'rot': tour(k, 8)})) for k in range(1, 9)] + [(10, {'rot': 0})])
+    assert len(FLASHP) == 40, len(FLASHP)
 
 
 # pads dont la COULEUR est l'effet : ils gardent leurs couleurs ; tous les autres dessins / mouvements ne touchent
@@ -820,8 +869,7 @@ PAGES = [
         row('LZ_MODE_', ['ARC7', 'SEG2', 'SEG3', 'SEG4', 'SEG8', 'SEG16', 'SEG32', 'DEGRADE']),
         row('LZ_FLUX_', FLUX) + ['LZ_MODE_ANALOGIQUE', 'LZ_MULTI', 'LZ_BI_ROUGE_BLEU'],
         row('LZ_SEUL_', range(1, N + 1))[:4] + row('LZ_', ['PAIRES', 'IMPAIRES', 'GAUCHE', 'DROITE'])]),
-    ('MOTIFS', [row(f'LZ_G{g}_M', range(1, 9)) for g in (1, 2, 3, 4)]
-     + [row('LZ_ILDA1_A', range(1, 5)) + row('LZ_ILDA2_A', range(1, 5))]),
+    ('FLASH LIVE', None),   # rempli apres build_scenes() : tout a tenir (couleurs, positions, formes, impacts)
     ('MOUVEMENT', [
         row('LZ_', ['ANGLE_0', 'ANGLE_45', 'ANGLE_90', 'ROT_LENT', 'ROT_RAPIDE', 'ROT_INV_LENT', 'ROT_INV_RAPIDE',
                     'FLIP_STOP']),
@@ -987,6 +1035,8 @@ def write_live():
     PAGES[0] = ('TABLEAUX', [TABLEAUX[k:k + 8] for k in range(0, 40, 8)])
     PAGES[1] = ('FORMES', [FORMES[k:k + 8] for k in range(0, 40, 8)])
     PAGES[7] = ('PRO', [PRO[k:k + 8] for k in range(0, 40, 8)])
+    i = [n for n, _ in PAGES].index('FLASH LIVE')
+    PAGES[i] = ('FLASH LIVE', [FLASHP[k:k + 8] for k in range(0, 40, 8)])
     PAGES[8] = ('DRAPEAUX', [DRAPEAUX[k:k + 8] for k in range(0, 40, 8)])
     for p, (pname, lignes) in enumerate(PAGES, 1):
         dev = devs.get(p, '0')
@@ -1001,7 +1051,7 @@ def write_live():
                     sys.exit(f'{pname} : scene inconnue {name}')
                 note = (5 - l) * 8 + c - 1
                 anime = fichier.endswith('.gpj') or len(SCENES[name]) > 1
-                title = name.replace('LZ_D_', '').replace('.gpj', '').replace('HZ_', 'FUMEE_').replace('LZ_T_F_', '').replace('LZ_T_', '').replace('LZ_', '').replace('MV_', '').replace('COL_', '').replace('MODE_', '')
+                title = name.replace('LZ_D_', '').replace('.gpj', '').replace('HZ_', 'FUMEE_').replace('LZ_FL_', '').replace('LZ_T_F_', '').replace('LZ_T_', '').replace('LZ_', '').replace('MV_', '').replace('COL_', '').replace('MODE_', '')
                 rgb = couleur_de(name)
                 t = (rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255)
                 on, off = nearest_led(t, palette), nearest_led(tuple(v // 5 for v in t), palette)
