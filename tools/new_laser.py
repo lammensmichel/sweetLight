@@ -560,7 +560,26 @@ def build_tableaux():
     FLASH.update({'LZ_T_NAPPE_STROBE', 'LZ_T_TUNNEL_STROBE'})
     build_formes()
     build_pro()
+    sans_couleur()
     build_shows()
+
+
+# pads dont la COULEUR est l'effet : ils gardent leurs couleurs ; tous les autres dessins / mouvements ne touchent
+# plus a la couleur -> on garde celle choisie sur la page COULEUR (demande de Michel, 12/12)
+COULEUR_EFFET = {'NAPPE_ARC', 'TUNNEL_SEG', 'NUAGE_COULEURS', 'DROP_NAPPE', 'DROP_TUNNEL', 'DROP_CISEAUX',
+                 'NAPPE_STROBE', 'TUNNEL_STROBE', 'BUILD', 'DROP_EVENTAIL', 'D_ARC_EN_CIEL', 'A_ROUGE_BLEU',
+                 'A_CYAN_MAGENTA', 'A_VERT_BLANC', 'A_STROBE_CHASE', 'M_COULEURS_8', 'M_TUNNEL_8', 'M_STROBE_MONTE',
+                 'I_FLASH_NAPPE', 'I_FLASH_TUNNEL', 'I_FLASH_FAISCEAUX', 'I_FLASH_NUAGE', 'I_FLASH_ROUGE',
+                 'I_STROBE_8HZ', 'I_FLASH_CROISES', 'D_CHENILLARD'}
+ROLES_COULEUR = ('r', 'g', 'b', 'couleur', 'flux')
+
+
+def sans_couleur():
+    for n in TABLEAUX + FORMES + PRO:
+        if n[len('LZ_T_'):] in COULEUR_EFFET:
+            continue
+        SCENES[n] = [(ms, [{r: v for r, v in e.items() if r not in ROLES_COULEUR} for e in etats])
+                     for ms, etats in SCENES[n]]
     build_drapeaux()
 
 
@@ -996,6 +1015,8 @@ def write_live():
                     x.append('speed_slider = yes')
                 if name in FLASH:
                     x.append('flash = yes')
+                if pname == 'COULEUR' and name == 'LZ_COL_BLANC':
+                    x.append('auto_start = yes')   # couleur de depart (les dessins ne fixent plus la couleur) - a verifier
                 blocs.append('\n'.join(x))
         pages_out.append(f'[page{p}]\nname = {pname}\nnb_buttons = {len(blocs)}\n' + '\n'.join(blocs) + '\n')
 
