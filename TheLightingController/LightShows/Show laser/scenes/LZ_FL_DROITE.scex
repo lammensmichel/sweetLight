@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1794000001" name="laser" model="laser rgb 22ch"/>
+    <Fixture id="1794000002" name="laser #2" model="laser rgb 22ch"/>
+    <Fixture id="1794000003" name="laser #3" model="laser rgb 21ch"/>
+    <Fixture id="1794000004" name="laser #4" model="laser rgb 21ch"/>
+  </Fixtures>
+  <Steps>
+    <Step length="50">
+      <Fixture id="1794000001">
+        <Channel index="14" name="pan" value="176"/>
+        <Channel index="15" name="tilt" value="128"/>
+      </Fixture>
+      <Fixture id="1794000002">
+        <Channel index="14" name="pan" value="176"/>
+        <Channel index="15" name="tilt" value="128"/>
+      </Fixture>
+      <Fixture id="1794000003">
+        <Channel index="14" name="pan" value="176"/>
+        <Channel index="15" name="tilt" value="128"/>
+      </Fixture>
+      <Fixture id="1794000004">
+        <Channel index="14" name="pan" value="176"/>
+        <Channel index="15" name="tilt" value="128"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>

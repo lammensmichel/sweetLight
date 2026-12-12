@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Scene>
+  <Fixtures>
+    <Fixture id="1794000001" name="laser" model="laser rgb 22ch"/>
+    <Fixture id="1794000002" name="laser #2" model="laser rgb 22ch"/>
+    <Fixture id="1794000003" name="laser #3" model="laser rgb 21ch"/>
+    <Fixture id="1794000004" name="laser #4" model="laser rgb 21ch"/>
+  </Fixtures>
+  <Steps>
+    <Step length="50">
+      <Fixture id="1794000001">
+        <Channel index="1" name="red" value="0"/>
+        <Channel index="2" name="green" value="0"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="5" name="color" value="2"/>
+      </Fixture>
+      <Fixture id="1794000002">
+        <Channel index="1" name="red" value="0"/>
+        <Channel index="2" name="green" value="0"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="5" name="color" value="2"/>
+      </Fixture>
+      <Fixture id="1794000003">
+        <Channel index="1" name="red" value="0"/>
+        <Channel index="2" name="green" value="0"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="5" name="color" value="2"/>
+      </Fixture>
+      <Fixture id="1794000004">
+        <Channel index="1" name="red" value="0"/>
+        <Channel index="2" name="green" value="0"/>
+        <Channel index="3" name="blue" value="255"/>
+        <Channel index="5" name="color" value="2"/>
+      </Fixture>
+    </Step>
+  </Steps>
+</Scene>
