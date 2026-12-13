@@ -292,6 +292,10 @@ def build_scenes():
             fixe(f'LZ_{g}_A{k + 1}', look(g, k * 2))
     for n, (g, k) in enumerate([(1, 0), (1, 3), (2, 1), (2, 5), (3, 2), (3, 6), (4, 1), ('ILDA1', 0)], 1):
         fixe(f'LZ_LOOK_{n}', look(g, k))
+    # pads « dessin » : seulement le dessin (+ allume) -> ils ne remettent plus a zero mouvements / effets (13/12)
+    for n in [n for n in SCENES if n.startswith(('LZ_G1_', 'LZ_G2_', 'LZ_G3_', 'LZ_G4_', 'LZ_ILDA', 'LZ_LOOK_'))]:
+        SCENES[n] = [(ms, [{'dim': 255, **{r: v for r, v in e.items() if r in ROLES_FORME}} for e in etats])
+                     for ms, etats in SCENES[n]]
 
     # --- mouvement (fonctions du laser)
     for n, v in (('ANGLE_0', 0), ('ANGLE_45', 16), ('ANGLE_90', 32), ('ROT_LENT', 140), ('ROT_RAPIDE', 185),
@@ -320,7 +324,7 @@ def build_scenes():
 
     # --- effets internes, trace, zoom, taille
     for n, v in FX.items():
-        fixe(f'LZ_FX_{n}', {'dim': 255, 'fx': v})
+        fixe(f'LZ_FX_{n}', {'fx': v})   # sans dimmer : ne coupe plus chenillards / SEUL / PAIRES (13/12)
     fixe('LZ_FX_STOP', {'fx': 0})
     fixe('LZ_FX_LENT', {'fxv': 40})
     fixe('LZ_FX_RAPIDE', {'fxv': 220})
@@ -334,7 +338,7 @@ def build_scenes():
 
     # --- strobes, chenillards, effets de couleur entre lasers
     for n, v in STROBE.items():
-        fixe(f'LZ_STROBE_{n}', {'dim': 255, 'strobe': v})
+        fixe(f'LZ_STROBE_{n}', {'strobe': v})
     fixe('LZ_STROBE_STOP', {'strobe': 0})
     scene('LZ_STROBE_PAIRES', [(500, lambda i: {'dim': 255 if i % 2 == 0 else 0, 'strobe': STROBE['MOYEN']})])
     scene('LZ_STROBE_IMPAIRES', [(500, lambda i: {'dim': 255 if i % 2 else 0, 'strobe': STROBE['MOYEN']})])
@@ -367,6 +371,10 @@ def build_scenes():
     # un laser a la fois, 2 s chacun, motif simple au centre : verifier adresses et ordre
     scene('LZ_TEST_PATCH', [(2000, lambda i, k=k: {**col('BLANC', 255 if i == k else 0), **look(1, 0)})
                             for k in range(N)] + [(2000, {'dim': 0})])
+    # couleurs = r/g/b/couleur seulement : plus de dim/strobe qui coupaient strobes, chenillards, SEUL (13/12)
+    for n in [n for n in SCENES if n.startswith(COULEUR_PURE)]:
+        SCENES[n] = [(ms, [{r: v for r, v in e.items() if r not in ('dim', 'strobe')} for e in etats])
+                     for ms, etats in SCENES[n]]
     build_tableaux()
     build_mouvements()
     for n, (fog, fan) in HZ.items():
@@ -561,6 +569,7 @@ def build_tableaux():
     build_formes()
     build_pro()
     sans_couleur()
+    couches()
     build_flash()
     build_shows()
 
@@ -621,6 +630,29 @@ COULEUR_EFFET = {'NAPPE_ARC', 'TUNNEL_SEG', 'NUAGE_COULEURS', 'DROP_NAPPE', 'DRO
                  'I_FLASH_NAPPE', 'I_FLASH_TUNNEL', 'I_FLASH_FAISCEAUX', 'I_FLASH_NUAGE', 'I_FLASH_ROUGE',
                  'I_STROBE_8HZ', 'I_FLASH_CROISES', 'D_CHENILLARD'}
 ROLES_COULEUR = ('r', 'g', 'b', 'couleur', 'flux')
+ROLES_FORME = ('groupe', 'motif', 'taille')
+COULEUR_PURE = ('LZ_COL_', 'LZ_MODE_', 'LZ_BI_', 'LZ_MULTI', 'LZ_POLICE', 'LZ_ARC_EN_CIEL', 'LZ_ARC_DECALE', 'LZ_DISCO')
+# canaux qu'un tableau ne doit pas figer a leur valeur neutre (sinon il ecrase la page MOUVEMENT / EFFETS)
+NEUTRE = {'strobe': 0, 'fx': 0, 'fxv': 0, 'zoom': 0, 'trace': 0, 'rot': 0, 'flipx': 0, 'flipy': 0,
+          'macrox': 0, 'macroy': 0, 'vague': 0}
+
+
+def couches():
+    """Calques (demande de Michel 13/12 : « les couleurs / formes / effets / mouvements s'ecrasent ») :
+    un canal qu'AUCUN tableau (TABLEAUX/FORMES/PRO/DRAPEAUX, hors flashs) ne met hors neutre est retire de tous
+    les tableaux -> changer de tableau ne coupe plus effets internes, trace, zoom, bascules, macros, vagues.
+    Les canaux qu'au moins un tableau anime (rot, strobe, pan/tilt...) restent ecrits partout : sinon le tableau
+    precedent laisserait sa valeur (meme si Sweetlight ne coupe pas l'ancien bouton de la page)."""
+    famille = TABLEAUX + FORMES + PRO + DRAPEAUX
+    def valeur(v):
+        return v[0] if isinstance(v, tuple) else v
+    utilises = {r for n in famille if n not in FLASH for _, etats in SCENES[n] for e in etats
+                for r, v in e.items() if r in NEUTRE and valeur(v) != NEUTRE[r]}
+    retires = set(NEUTRE) - utilises
+    for n in famille:
+        SCENES[n] = [(ms, [{r: v for r, v in e.items() if not (r in retires and valeur(v) == NEUTRE[r])}
+                           for e in etats]) for ms, etats in SCENES[n]]
+    return retires
 
 
 def sans_couleur():
