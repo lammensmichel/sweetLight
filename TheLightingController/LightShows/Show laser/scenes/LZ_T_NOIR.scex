@@ -12,22 +12,18 @@
       <Fixture id="1794000001">
         <Channel index="0" name="dimmer" value="0"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="0"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="0"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="0"/>
         <Channel index="4" name="strobe_speed" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
       </Fixture>
     </Step>
   </Steps>

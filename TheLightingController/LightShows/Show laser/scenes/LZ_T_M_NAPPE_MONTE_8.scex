@@ -15,18 +15,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="102" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -34,18 +25,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="102" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -53,17 +35,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="102" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -71,17 +45,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="102" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -91,18 +57,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="104" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -110,18 +67,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="104" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -129,17 +77,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="104" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -147,17 +87,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="104" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -167,18 +99,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="106" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -186,18 +109,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="106" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -205,17 +119,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="106" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -223,17 +129,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="106" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -243,18 +141,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="108" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -262,18 +151,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="108" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -281,17 +161,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="108" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -299,17 +171,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="108" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -319,18 +183,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="110" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -338,18 +193,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="110" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -357,17 +203,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="110" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -375,17 +213,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="110" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -395,18 +225,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="112" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -414,18 +235,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="112" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -433,17 +245,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="112" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -451,17 +255,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="112" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -471,18 +267,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="114" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -490,18 +277,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="114" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -509,17 +287,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="114" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -527,17 +297,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="114" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -547,18 +309,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="116" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -566,18 +319,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="116" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -585,17 +329,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="116" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -603,17 +339,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="116" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -623,18 +351,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="118" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -642,18 +361,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="118" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -661,17 +371,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="118" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -679,17 +381,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="118" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -699,18 +393,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="120" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -718,18 +403,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="120" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -737,17 +413,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="120" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -755,17 +423,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="120" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -775,18 +435,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="122" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -794,18 +445,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="122" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -813,17 +455,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="122" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -831,17 +465,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="122" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -851,18 +477,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="124" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -870,18 +487,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="124" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -889,17 +497,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="124" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -907,17 +507,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="124" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -927,18 +519,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="126" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -946,18 +529,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="126" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -965,17 +539,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="126" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -983,17 +549,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="126" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -1003,18 +561,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="128" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1022,18 +571,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="128" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1041,17 +581,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="128" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1059,17 +591,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="128" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -1079,18 +603,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="130" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1098,18 +613,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="130" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1117,17 +623,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="130" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1135,17 +633,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="130" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -1155,18 +645,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="132" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1174,18 +655,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="132" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1193,17 +665,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="132" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1211,17 +675,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="132" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -1231,18 +687,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="134" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1250,18 +697,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="134" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1269,17 +707,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="134" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1287,17 +717,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="134" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -1307,18 +729,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="136" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1326,18 +739,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="136" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1345,17 +749,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="136" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1363,17 +759,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="136" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -1383,18 +771,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="138" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1402,18 +781,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="138" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1421,17 +791,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="138" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1439,17 +801,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="138" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -1459,18 +813,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="140" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1478,18 +823,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="140" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1497,17 +833,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="140" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1515,17 +843,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="140" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -1535,18 +855,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="142" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1554,18 +865,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="142" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1573,17 +875,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="142" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1591,17 +885,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="142" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -1611,18 +897,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="144" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1630,18 +907,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="144" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1649,17 +917,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="144" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1667,17 +927,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="144" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -1687,18 +939,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="146" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1706,18 +949,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="146" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1725,17 +959,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="146" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1743,17 +969,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="146" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -1763,18 +981,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="148" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1782,18 +991,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="148" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1801,17 +1001,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="148" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1819,17 +1011,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="148" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -1839,18 +1023,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="150" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1858,18 +1033,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="150" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1877,17 +1043,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="150" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1895,17 +1053,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="150" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -1915,18 +1065,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="152" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1934,18 +1075,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="152" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1953,17 +1085,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="152" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -1971,17 +1095,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="152" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -1991,18 +1107,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="154" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2010,18 +1117,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="154" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2029,17 +1127,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="154" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2047,17 +1137,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="154" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -2067,18 +1149,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="156" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2086,18 +1159,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="156" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2105,17 +1169,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="156" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2123,17 +1179,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="156" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -2143,18 +1191,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="158" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2162,18 +1201,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="158" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2181,17 +1211,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="158" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2199,17 +1221,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="158" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -2219,18 +1233,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="160" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2238,18 +1243,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="160" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2257,17 +1253,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="160" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2275,17 +1263,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="160" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -2295,18 +1275,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="162" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2314,18 +1285,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="162" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2333,17 +1295,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="162" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2351,17 +1305,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="162" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="47">
@@ -2371,18 +1317,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="164" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2390,18 +1327,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="164" fade="1"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2409,17 +1337,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="164" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2427,17 +1347,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="164" fade="1"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
     <Step length="1">
@@ -2447,18 +1359,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="100"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000002">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2466,18 +1369,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="12"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="100"/>
-        <Channel index="16" name="x macro" value="0"/>
-        <Channel index="17" name="y macro" value="0"/>
-        <Channel index="18" name="x direction wave" value="0"/>
-        <Channel index="19" name="pattern drawing" value="0"/>
-        <Channel index="20" name="built in dynamic effect" value="0"/>
-        <Channel index="21" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000003">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2485,17 +1379,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="100"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
       <Fixture id="1794000004">
         <Channel index="0" name="dimmer" value="255"/>
@@ -2503,17 +1389,9 @@
         <Channel index="7" name="pattern selection" value="0"/>
         <Channel index="8" name="pattern group selection" value="37"/>
         <Channel index="9" name="pattern size" value="140"/>
-        <Channel index="10" name="pattern zoom" value="0"/>
         <Channel index="11" name="pattern rotation around the center" value="0"/>
-        <Channel index="12" name="pattern rotation around the X-axis" value="0"/>
-        <Channel index="13" name="pattern rotation around the Y-axis" value="0"/>
         <Channel index="14" name="pan" value="128"/>
         <Channel index="15" name="tilt" value="100"/>
-        <Channel index="16" name="circular trajectory" value="0"/>
-        <Channel index="17" name="x direction wave" value="0"/>
-        <Channel index="18" name="pattern drawing" value="0"/>
-        <Channel index="19" name="built in dynamic effect" value="0"/>
-        <Channel index="20" name="built-in dynamic effect speed" value="0"/>
       </Fixture>
     </Step>
   </Steps>
