@@ -1,0 +1,12 @@
+[Unit]
+Description=Adresse Art-Net en 2.x pour dot2 / grandMA
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/artnet-ma.sh
+ExecStopPost=/usr/local/bin/artnet-ma.sh retire
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
